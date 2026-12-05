@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.playwright-output/
+.carga/
+.agents/
+.aws/
+.codex/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.dump
+
+# Internal material and local workspace files
+interno/
+AGENTES.md
+.claude/
+*.log
+*.sql.gz
+*.tar.gz

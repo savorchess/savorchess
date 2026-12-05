@@ -1,0 +1,76 @@
+name: SavorChess Web
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify and package application
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: savor_ci
+          POSTGRES_PASSWORD: savor_ci_ephemeral
+          POSTGRES_DB: savor_ci
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U savor_ci -d savor_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.x
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - name: Verify library and session
+        run: node --experimental-strip-types scripts/verify-portal-library.mjs
+      - name: Verify PGN portability
+        run: |
+          pgn_dir=$(mktemp -d)
+          trap 'rm -rf "$pgn_dir"' EXIT
+          for locale in en pt; do
+            node --experimental-strip-types scripts/verify-lichess-pgn.mjs generate "$pgn_dir/$locale.pgn" "$locale"
+            node --experimental-strip-types scripts/verify-lichess-pgn.mjs check-round-trip "$pgn_dir/$locale.pgn" "$locale"
+          done
+      - name: Apply migrations and verify PostgreSQL isolation
+        env:
+          TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/migrations/001-library.sql
+          docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/migrations/002-library-revision.sql
+          docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/check-isolation.sql
+      - name: Verify application files
+        run: |
+          test -s dist/index.html
+          test -s dist/stockfish-19-lite-single.js
+          test -s dist/stockfish-19-lite-single.wasm
+          test -s landing/assets/icon.png
+      - name: Build delivery package
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir delivery
+          package_name="savorchess-web-${GITHUB_SHA}.tar.gz"
+          tar -czf "delivery/$package_name" dist landing server package.json package-lock.json LICENSE THIRD-PARTY-NOTICES.md
+          cd delivery
+          sha256sum "$package_name" > "$package_name.sha256"
+      - uses: actions/upload-artifact@v6
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: savorchess-web-${{ github.sha }}
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <title>SavorChess — Study chess with pleasure and rigor</title>
+    <meta
+      name="description"
+      content="SavorChess: study complete chess games with a frozen board, zero spoilers, classic Grandmaster methods and an engine that scores your decisions. Free and open source."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Subtle checkerboard background -->
+    <div class="bg-board" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="pt">PT</button>
+        </div>
+        <button type="button" class="btn btn-login" id="login-open" aria-haspopup="dialog" aria-controls="login-dialog" data-i18n="portal.open">
+          Sign in
+        </button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <a class="brand brand-intro" href="#" aria-label="SavorChess">
+          <img class="brand-mark" src="./assets/icon.png" alt="" width="70" height="70" />
+          <span class="brand-name">Savor<span class="brand-accent">Chess</span></span>
+        </a>
+
+        <h1 class="headline">
+          <span data-i18n="headline.1">Study chess the way a Grandmaster</span>
+          <span class="hl" data-i18n="headline.2">savors a game.</span>
+        </h1>
+
+        <p class="lede" data-i18n="lede">
+          Replay complete games with pleasure and rigor. Think on a frozen board with
+          zero spoilers, train with classic Grandmaster methods, and let the engine be
+          your evaluator — never your crutch.
+        </p>
+
+        <ul class="features">
+          <li>
+            <span class="feat-icon" aria-hidden="true">❄</span>
+            <div>
+              <h3 data-i18n="feat1.title">Frozen board</h3>
+              <p data-i18n="feat1.body">
+                Write pure coordinates without hints. Validation comes later — and
+                reveals your visualization blind spots.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="feat-icon" aria-hidden="true">♜</span>
+            <div>
+              <h3 data-i18n="feat2.title">Grandmaster methods</h3>
+              <p data-i18n="feat2.body">
+                Guess the Move scoring and the Sorcerer's Moves method: film,
+                memory, second pass.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="feat-icon" aria-hidden="true">≡</span>
+            <div>
+              <h3 data-i18n="feat3.title">Engine as evaluator</h3>
+              <p data-i18n="feat3.body">
+                Stockfish scores your choices against the master's — it grades your
+                decisions, it doesn't play for you.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="feat-icon" aria-hidden="true">↔</span>
+            <div>
+              <h3 data-i18n="feat4.title">Take your studies with you</h3>
+              <p data-i18n="feat4.body">
+                SavorChess uses PGN. Import and export your games and notes across
+                programs that support the format.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <dialog class="login-dialog" id="login-dialog" aria-labelledby="portal-title" aria-describedby="portal-foot">
+      <h2 id="portal-title" data-i18n="portal.title">Enter SavorChess</h2>
+      <a class="btn btn-oauth" href="/auth/lichess" autofocus>
+        <span class="oauth-mark" aria-hidden="true">♞</span>
+        <span data-i18n="portal.oauth">Continue with Lichess</span>
+      </a>
+      <p class="portal-foot" id="portal-foot" data-i18n="portal.foot">
+        Sign in on lichess.org. Your password stays with Lichess.
+      </p>
+      <p class="form-note" id="form-note" role="status" hidden></p>
+      <button type="button" class="login-close" id="login-close" data-i18n="portal.close">Back</button>
+    </dialog>
+
+    <!-- Open-source and license section -->
+    <section class="oss" aria-labelledby="oss-title">
+      <div class="oss-inner">
+        <div class="oss-copy">
+          <h2 id="oss-title" data-i18n="oss.title">
+            Open source, standing on the shoulders of Lichess
+          </h2>
+          <p data-i18n="oss.body">
+            SavorChess is built with open-source libraries created by the Lichess
+            project — chessground (the board) and chessops (the rules) — both licensed
+            under GPL-3.0-or-later. In return, SavorChess is — and will always remain —
+            free software under the same license. The source code is public.
+          </p>
+          <div class="oss-badges">
+            <span class="badge">GPL-3.0-or-later</span>
+            <span class="badge" data-i18n="oss.badge.open">Open source</span>
+            <span class="badge" data-i18n="oss.badge.free">Free forever</span>
+          </div>
+        </div>
+
+        <ul class="oss-links">
+          <li>
+            <a class="link" href="https://github.com/lichess-org" target="_blank" rel="noopener">
+              Lichess <span class="ext" aria-hidden="true">↗</span>
+            </a>
+            <span class="link-note" data-i18n="oss.link.lichess">The project we build upon</span>
+          </li>
+          <li>
+            <a class="link" href="https://github.com/lichess-org/chessground" target="_blank" rel="noopener">
+              chessground <span class="ext" aria-hidden="true">↗</span>
+            </a>
+            <span class="link-note" data-i18n="oss.link.cg">The board library</span>
+          </li>
+          <li>
+            <a class="link" href="https://github.com/lichess-org/chessops" target="_blank" rel="noopener">
+              chessops <span class="ext" aria-hidden="true">↗</span>
+            </a>
+            <span class="link-note" data-i18n="oss.link.co">The rules engine</span>
+          </li>
+          <li>
+            <a class="link" href="https://github.com/savorchess/savorchess" target="_blank" rel="noopener">
+              SavorChess <span class="ext" aria-hidden="true">↗</span>
+            </a>
+            <span class="link-note" data-i18n="oss.link.src">Source code repository</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p data-i18n="footer.legal">
+        Not affiliated with, or endorsed by, Lichess. Built with love for the game.
+      </p>
+      <p class="footer-small">
+        <span data-i18n="footer.license">Released under GPL-3.0-or-later.</span>
+        <span> © <span id="year"></span> SavorChess</span>
+      </p>
+    </footer>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

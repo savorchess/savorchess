@@ -1,0 +1,341 @@
+/* SavorChess — landing / entry portal
+   Dark palette and chessboard motif.
+   Minimalist styling inspired by Lichess. */
+
+:root {
+  --bg: #121620;
+  --bg-2: #171c26;
+  --surface: #1c2230;
+  --surface-2: #232c3b;
+  --line: #313c4d;
+  --text: #eef1f7;
+  --muted: #a3aec1;
+  --muted-2: #7e8a9c;
+  --accent: #e0b24a;      /* ouro "savor" */
+  --accent-2: #37b7a6;    /* secondary teal */
+  --danger: #e06a6a;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.75);
+  --maxw: 1560px;
+  --content-maxw: 1220px;
+  --pad: clamp(20px, 3vw, 48px);
+  --font: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-brand: "Cinzel", "Times New Roman", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 80% -10%, #1b2331 0%, var(--bg) 55%);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* Subtle checkerboard and background glow */
+.bg-board {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(45deg, rgba(224, 178, 74, 0.045) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(224, 178, 74, 0.045) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(224, 178, 74, 0.045) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(224, 178, 74, 0.045) 75%);
+  background-size: 96px 96px;
+  background-position: 0 0, 0 48px, 48px -48px, -48px 0;
+  opacity: 0.5;
+  mask-image: radial-gradient(1200px 700px at 70% 0%, #000 0%, transparent 75%);
+}
+.bg-glow {
+  position: fixed;
+  top: -280px;
+  right: -220px;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(55, 183, 166, 0.18), transparent 62%);
+  filter: blur(20px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+a { color: inherit; }
+
+/* ---------- header ---------- */
+.site-header {
+  max-width: var(--content-maxw);
+  margin: 0 auto;
+  padding: 18px var(--pad) 4px;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand-mark {
+  display: block;
+  width: 140px;
+  height: 140px;
+  border-radius: 34px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.9);
+}
+.brand-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  margin: 0 0 34px;
+}
+.brand-name {
+  font-family: var(--font-brand);
+  font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.brand-accent { color: var(--accent); }
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  background: rgba(20, 25, 34, 0.7);
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.lang-btn.is-active { background: var(--accent); color: #1a1405; }
+.lang-btn:not(.is-active):hover { color: var(--text); }
+
+/* ---------- layout ---------- */
+.layout {
+  max-width: var(--content-maxw);
+  margin: 0 auto;
+  padding: 24px var(--pad);
+}
+
+/* ---------- intro ---------- */
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 18px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  border: 1px solid rgba(55, 183, 166, 0.3);
+  background: rgba(55, 183, 166, 0.07);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.headline {
+  margin: 0 0 18px;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.headline .hl {
+  display: block;
+  color: var(--accent);
+}
+.lede {
+  margin: 0 0 34px;
+  max-width: 84ch;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(28px, 4vw, 64px);
+}
+.features li { display: flex; gap: 15px; align-items: flex-start; }
+.feat-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 18px;
+}
+.features h3 { margin: 0 0 3px; font-size: 1rem; letter-spacing: -0.01em; }
+.features p { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 62ch; }
+
+/* ---------- login ---------- */
+.login-dialog {
+  width: min(420px, calc(100% - 32px));
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.login-dialog::backdrop { background: rgba(8, 11, 16, 0.72); }
+.login-dialog h2 { margin: 0 0 20px; font-size: 1.35rem; letter-spacing: -0.02em; }
+.login-close {
+  margin-top: 16px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.login-close:hover { color: var(--text); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: 0.15s;
+  text-decoration: none;
+}
+.btn-login {
+  width: auto;
+  min-width: 100px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: #1a1405;
+}
+.btn-login:hover { background: #ecc56b; }
+.btn:focus-visible, .login-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.btn-oauth {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--text);
+}
+.btn-oauth:hover { border-color: var(--accent); }
+.oauth-mark {
+  color: var(--accent);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.link { color: var(--accent-2); text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+.form-note {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+}
+.portal-foot {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin: 14px 0 0;
+}
+
+/* ---------- Open-source section ---------- */
+.oss {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(20, 25, 34, 0.6);
+  margin-top: 40px;
+}
+.oss-inner {
+  max-width: var(--content-maxw);
+  margin: 0 auto;
+  padding: 44px var(--pad);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: clamp(40px, 5vw, 80px);
+  align-items: start;
+}
+.oss-copy h2 { margin: 0 0 12px; font-size: 1.5rem; letter-spacing: -0.02em; }
+.oss-copy p { margin: 0; color: var(--muted); max-width: 78ch; }
+.oss-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid rgba(224, 178, 74, 0.35);
+  background: rgba(224, 178, 74, 0.07);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.oss-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.oss-links li { display: grid; gap: 2px; }
+.oss-links .link { font-weight: 600; }
+.link-note { font-size: 0.8rem; color: var(--muted-2); }
+.ext { font-size: 0.8em; opacity: 0.7; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 30px var(--pad) 48px;
+  text-align: center;
+  color: var(--muted-2);
+  font-size: 0.85rem;
+}
+.site-footer p { margin: 0 0 6px; }
+.footer-small { font-size: 0.78rem; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 880px) {
+  .layout { padding-top: 8px; }
+  .features { grid-template-columns: 1fr; }
+  .oss-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
+@media (max-width: 700px) {
+  .brand-mark { width: 96px; height: 96px; border-radius: 24px; }
+  .brand-name { font-size: 2rem; }
+  .brand-intro { gap: 14px; margin-bottom: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
