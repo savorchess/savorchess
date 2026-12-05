@@ -45,7 +45,7 @@ BEGIN
     END IF;
     IF EXISTS (SELECT FROM savor.studies) OR EXISTS (SELECT FROM savor.chapters)
        OR EXISTS (SELECT FROM savor.library_revisions) THEN
-        RAISE EXCEPTION 'Another account read account A's library';
+        RAISE EXCEPTION 'Another account read account A''s library';
     END IF;
     UPDATE savor.chapters SET pgn = '1. e4 *';
     IF FOUND THEN RAISE EXCEPTION 'Another account updated a chapter'; END IF;
