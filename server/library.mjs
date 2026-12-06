@@ -41,11 +41,11 @@ function validCatalog(data) {
   return true;
 }
 
-export async function saveLocalGift(store, account, language) {
+export async function saveWelcomeGift(store, account, language) {
   const english = language === 'en';
   const title = english ? 'A gift from SavorChess' : 'Um presente do SavorChess';
   const filename = english ? 'tutorial_EN.pgn' : 'tutorial_PT.pgn';
-  const collection = await readFile(new URL(`./local-gift/${filename}`, import.meta.url), 'utf8');
+  const collection = await readFile(new URL(`./gift/${filename}`, import.meta.url), 'utf8');
   const chapters = collection.trim().split(/(?=^\[Event ")/m).map((text) => {
     const pgn = text.trim();
     const [chapter] = parsePgn(pgn);
@@ -53,7 +53,7 @@ export async function saveLocalGift(store, account, language) {
   });
   const gift = { id: randomUUID(), name: title, chapters };
   if (chapters.length !== 25 || !validCatalog({ revision: '0', studies: [gift] })) {
-    throw new Error('Invalid local welcome gift PGN.');
+    throw new Error('Invalid welcome gift PGN.');
   }
   for (let attempt = 0; attempt < 2; attempt++) {
     const { revision, studies } = await store.catalog(account);

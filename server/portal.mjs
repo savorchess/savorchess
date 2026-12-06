@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { extname } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { createAuthRoutes } from './auth.mjs';
-import { createLibraryRoutes, saveLocalGift } from './library.mjs';
+import { createLibraryRoutes, saveWelcomeGift } from './library.mjs';
 
 const files = new Map([
   ['/landing/', '../landing/index.html'],
@@ -56,7 +56,7 @@ export function createPortalServer(origin, { authStore, libraryStore, allowLocal
       const { pathname } = new URL(req.url, origin);
       if (await auth(req, res, () => serveFile(req, res, '../dist/index.html'))) return;
       if (library && await library(req, res, pathname)) return;
-      if (allowLocal && libraryStore && req.method === 'POST' && /^\/presente\/(pt|en)$/.test(pathname)) {
+      if (libraryStore && req.method === 'POST' && /^\/presente\/(pt|en)$/.test(pathname)) {
         res.setHeader('Cache-Control', 'no-store');
         if (req.headers.origin !== origin || req.headers.host !== new URL(origin).host) {
           res.writeHead(403).end();
@@ -66,7 +66,7 @@ export function createPortalServer(origin, { authStore, libraryStore, allowLocal
         if (!account) res.writeHead(303, { Location: '/landing/' }).end();
         else {
           const language = pathname.slice(-2);
-          const { status, studyId } = await saveLocalGift(libraryStore, account.id, language);
+          const { status, studyId } = await saveWelcomeGift(libraryStore, account.id, language);
           if (status === 200) {
             const query = new URLSearchParams({ 'gift-language': language, 'gift-study': studyId });
             res.writeHead(303, { Location: `/portal/?${query}` }).end();
@@ -78,9 +78,13 @@ export function createPortalServer(origin, { authStore, libraryStore, allowLocal
         res.writeHead(405, { Allow: 'GET, HEAD' }).end();
         return;
       }
-      if (allowLocal && pathname === '/presente/') {
+      if (libraryStore && pathname === '/presente/') {
         res.setHeader('Cache-Control', 'no-store');
-        await serveFile(req, res, './local-gift-preview.html');
+        const account = await auth.sessionFor(req);
+        if (!account) res.writeHead(303, { Location: '/landing/' }).end();
+        else if ((await libraryStore.catalog(account.id)).studies.some(({ chapters }) => chapters.length)) {
+          res.writeHead(303, { Location: '/portal/' }).end();
+        } else await serveFile(req, res, './gift.html');
         return;
       }
       if (pathname === '/' || pathname === '/index.html' || pathname === '/landing' || pathname === '/landing/index.html') {
