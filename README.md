@@ -16,7 +16,7 @@ Open `http://127.0.0.1:4173/landing/`. The script creates a dedicated test datab
 
 ## Build and deployment
 
-GitHub Actions builds the application, checks the portal and PGN round trip, and runs the PostgreSQL isolation checks. Successful builds of `main` publish a delivery package with a SHA-256 checksum. Deployments run on Node.js and PostgreSQL. [Workflow](.github/workflows/web.yml) · [HTTPS staging](server/db/README.md#https-staging)
+GitHub Actions builds the application, checks the portal and PGN round trip, and runs the PostgreSQL isolation checks. Successful builds of `main` publish a delivery package with a SHA-256 checksum. Pushing a version tag (`vX.Y.Z`) on `main` deploys that commit to the server after an approval in the `production` environment, and running the deploy workflow with an older tag rolls back. Deployments run on Node.js and PostgreSQL. [CI workflow](.github/workflows/web.yml) · [Deploy workflow](.github/workflows/deploy.yml) · [Deploy setup](deploy/README.md) · [HTTPS staging](server/db/README.md#https-staging)
 
 ## Project credits
 

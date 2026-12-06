@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# Installed as /usr/local/sbin/savorchess-deploy on the kxia2 server and run as root
+# by savorchess-deploy-entry. Usage:
+#   savorchess-deploy <vX.Y.Z> <40-hex-commit>   deploy a tag from GitHub
+#   savorchess-deploy --status                   print the running version
+# Rolls back to the previous commit when the new version does not pass the health checks.
+set -Eeuo pipefail
+
+APP=/srv/savorchess
+NODE_DIR=/opt/node-v22.23.5-linux-x64/bin
+SERVICE=savorchess
+ENV_FILE=/etc/savorchess/portal.env
+LOG=/var/log/savorchess-deploy.log
+LOCK=/run/savorchess-deploy.lock
+export PATH="$NODE_DIR:$PATH"
+
+git() { command git -C "$APP" "$@"; }
+log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" | tee -a "$LOG"; }
+port() { local value; value=$(sed -n 's/^SAVORCHESS_PORT=//p' "$ENV_FILE" | head -n 1); printf '%s' "${value:-4173}"; }
+
+status() {
+  printf 'version: %s\ncommit:  %s\nservice: %s\n' \
+    "$(git describe --tags --always)" "$(git rev-parse HEAD)" "$(systemctl is-active "$SERVICE" || true)"
+  printf 'last deploys:\n'
+  tail -n 5 "$LOG" 2>/dev/null || true
+}
+
+if [[ ${1:-} == --status ]]; then status; exit 0; fi
+
+tag=${1:-}
+want=${2:-}
+if [[ ! $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ || ! $want =~ ^[0-9a-f]{40}$ ]]; then
+  echo "Usage: savorchess-deploy <vX.Y.Z> <40-hex-commit>" >&2
+  exit 64
+fi
+
+touch "$LOG"
+chmod 0640 "$LOG"
+exec 9>"$LOCK"
+flock -n 9 || { echo "Another deploy is running." >&2; exit 75; }
+
+check() {
+  local base="http://127.0.0.1:$(port)" i code
+  for i in $(seq 1 30); do
+    code=$(curl -s -o /dev/null -w '%{http_code}' "$base/landing/" || true)
+    [[ $code == 200 ]] && break
+    [[ $i == 30 ]] && { echo "Health: /landing/ answered ${code:-nothing}" >&2; return 1; }
+    sleep 1
+  done
+  code=$(curl -s -o /dev/null -w '%{http_code}' "$base/api/library" || true)
+  [[ $code == 401 ]] || { echo "Health: /api/library answered $code, expected 401" >&2; return 1; }
+  code=$(curl -s -o /dev/null -w '%{http_code}' https://savorchess.com/landing/ || true)
+  [[ $code == 200 ]] || { echo "Health: public /landing/ answered $code" >&2; return 1; }
+  systemctl is-active --quiet "$SERVICE"
+}
+
+apply() {
+  git checkout -q --detach "$1" &&
+    (cd "$APP" && npm ci --no-audit --no-fund --loglevel=error && npm run build) &&
+    systemctl restart "$SERVICE" &&
+    check
+}
+
+if [[ -n $(git status --porcelain) ]]; then
+  log "REFUSED $tag: the working tree in $APP has local changes"
+  exit 66
+fi
+
+previous=$(git rev-parse HEAD)
+previous_name=$(git describe --tags --always)
+git fetch --tags origin
+found=$(git rev-parse --verify --quiet "refs/tags/$tag^{commit}" || true)
+if [[ -z $found ]]; then log "REFUSED $tag: tag not found on GitHub"; exit 65; fi
+if [[ $found != "$want" ]]; then
+  log "REFUSED $tag: GitHub resolves it to $found, but the workflow verified $want"
+  exit 65
+fi
+
+if [[ $found == "$previous" ]]; then
+  log "$tag ($found) is already deployed; checking health only"
+  check && { echo "DEPLOY_OK $tag $found (unchanged)"; exit 0; }
+  log "HEALTH CHECK FAILED on the running version"
+  exit 70
+fi
+
+if ! git diff --quiet "$previous" "$found" -- server/db/migrations; then
+  log "REFUSED $tag: database migrations differ from $previous_name; apply them by hand first"
+  exit 67
+fi
+
+log "DEPLOY $previous_name ($previous) -> $tag ($found)"
+if apply "$found"; then
+  log "OK $tag ($found)"
+  echo "DEPLOY_OK $tag $found"
+  exit 0
+fi
+
+log "FAILED $tag; rolling back to $previous_name ($previous)"
+if apply "$previous"; then
+  log "ROLLED BACK to $previous_name"
+  echo "DEPLOY_FAILED_ROLLED_BACK $tag" >&2
+  exit 70
+fi
+log "ROLLBACK FAILED; manual intervention needed"
+echo "DEPLOY_FAILED_ROLLBACK_FAILED $tag" >&2
+exit 71

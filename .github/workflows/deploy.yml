@@ -1,0 +1,84 @@
+name: Deploy to kxia2
+
+# A version tag (vX.Y.Z) deploys that exact commit. Run it by hand with an older tag to roll back.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to deploy (use an older tag to roll back)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-kxia2
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Check tag and CI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      checks: read
+    outputs:
+      tag: ${{ steps.ref.outputs.tag }}
+      sha: ${{ steps.ref.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: ref
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=${INPUT_TAG:-$GITHUB_REF_NAME}
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::'$tag' is not a version tag"; exit 1; }
+          sha=$(git rev-parse --verify "refs/tags/$tag^{commit}")
+          git merge-base --is-ancestor "$sha" origin/main ||
+            { echo "::error::$tag ($sha) is not on main"; exit 1; }
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs" \
+            --jq '[.check_runs[] | select(.name == "Verify and package application") | .conclusion] | index("success")')
+          [[ $passed != null ]] || { echo "::error::No successful CI run for $sha"; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Deploying $tag at $sha" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Deploy to the server
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://savorchess.com/landing/
+    steps:
+      - name: Deploy over SSH (forced command)
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST_KEY: ${{ vars.DEPLOY_HOST_KEY }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+        run: |
+          set -o pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
+            "$DEPLOY_USER@$DEPLOY_HOST" "deploy $TAG $SHA" 2>&1 | tee deploy.log
+          rm -f ~/.ssh/deploy_key
+          { echo '```'; tail -n 20 deploy.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the public site
+        run: |
+          [[ $(curl -s -o /dev/null -w '%{http_code}' https://savorchess.com/landing/) == 200 ]]
+          [[ $(curl -s -o /dev/null -w '%{http_code}' https://savorchess.com/api/library) == 401 ]]
