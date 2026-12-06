@@ -1,0 +1,224 @@
+[Event "Partida informal"]
+[Site "Londres, Inglaterra"]
+[Date "1851.06.21"]
+[Round "?"]
+[White "Adolf Anderssen"]
+[Black "Lionel Kieseritzky"]
+[Result "1-0"]
+[StudyName "Tutoriais"]
+[ChapterName "Tutorial 1 · Lance do Mestre — A Imortal"]
+[Orientation "white"]
+[Annotator "SavorChess · tutorial"]
+[Source "https://www.chessage.com/famous-games/immortal-game"]
+
+{ Um presente do SavorChess
+
+Comece por três partidas memoráveis. Saboreie cada uma enquanto aprende a usar o aplicativo e experimenta métodos de estudo de grandes mestres, entre eles o de David Bronstein. Depois das três primeiras, o presente continua com uma partida selecionada de cada campeão mundial, para saborear e inspirar seus próprios estudos.
+
+Você pode importar arquivos PGN com até 64 partidas por estudo, inclusive estudos do Lichess exportados em PGN. Também pode exportar em PGN tudo o que criar aqui, incluindo suas variantes e anotações.
+
+Objetivo: escolher o seu lance antes de ver o do mestre.
+1. Abra Lance do Mestre, pelo ícone da coruja.
+2. Mova uma peça branca no tabuleiro: é a sua sugestão.
+3. Aperte → para registrá-la e ver o lance de Anderssen. Outro → mostra a resposta das pretas; ← volta.
+4. Para passar sem sugerir: Ctrl+→ ou Ctrl+Espaço.
+5. Depois do mate, clique em Apurar partida.
+Avaliar a posição é opcional. As dicas de cada momento aparecem abaixo do tabuleiro. }
+1. e4 e5
+{ Antes de ver o 2º lance das brancas, pense no centro. Jogue sua escolha no tabuleiro e aperte → para comparar. }
+2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5
+{ Experimente pular esta decisão com Ctrl+→: o lance de Anderssen aparece e nada é apurado. Na resposta das pretas, siga com →. }
+8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5
+14. Qf3 Ng8
+{ Opcional: aperte ↻, revele o lance das brancas com → e sugira a resposta das pretas. Depois volte com ↻. }
+15. Bxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2
+{ A dama preta está em b2. Antes de escolher, procure xeques, capturas e ameaças dos dois lados. Se girou o tabuleiro, volte com ↻. }
+18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6 21. Nxg7+ Kd8
+{ O rei preto está em d8 e há mate em dois. Calcule cada xeque e todas as respostas antes de mover. }
+22. Qf6+ Nxf6
+{ Agora é mate em um. Jogue-o no tabuleiro e aperte → para conferir. }
+23. Be7#
+{ Clique em Apurar partida. Veja os pontos e o aproveitamento; em Ver lance a lance, compare cada escolha com a de Anderssen. } 1-0
+%GameSavor Study 2
+% {
+%   "method": "guess_the_move",
+%   "entries": {},
+%   "sorcerer": {
+%     "phase": "first_pass",
+%     "markedPlies": [],
+%     "reflectionText": "",
+%     "notesByPly": {},
+%     "improvementsByPly": {}
+%   },
+%   "notebookNotes": {
+%     "2": "Antes de ver o 2º lance das brancas, pense no centro. Jogue sua es
+%+colha no tabuleiro e aperte → para comparar.",
+%     "14": "Experimente pular esta decisão com Ctrl+→: o lance de Anderssen a
+%+parece e nada é apurado. Na resposta das pretas, siga com →.",
+%     "28": "Opcional: aperte ↻, revele o lance das brancas com → e sugira a r
+%+esposta das pretas. Depois volte com ↻.",
+%     "34": "A dama preta está em b2. Antes de escolher, procure xeques, captu
+%+ras e ameaças dos dois lados. Se girou o tabuleiro, volte com ↻.",
+%     "42": "O rei preto está em d8 e há mate em dois. Calcule cada xeque e to
+%+das as respostas antes de mover.",
+%     "44": "Agora é mate em um. Jogue-o no tabuleiro e aperte → para conferir
+%+.",
+%     "45": "Clique em Apurar partida. Veja os pontos e o aproveitamento; em V
+%+er lance a lance, compare cada escolha com a de Anderssen."
+%   },
+%   "gameNoteBefore": "Um presente do SavorChess\n\nComece por três partid
+%+as memoráveis. Saboreie cada uma enquanto aprende a usar o aplicativo e
+%+ experimenta métodos de estudo de grandes mestres, entre eles o de David
+%+ Bronstein. Depois das três primeiras, o presente continua com uma partid
+%+a selecionada de cada campeão mundial, para saborear e inspirar seus pró
+%+prios estudos.\n\nVocê pode importar arquivos PGN com até 64 partidas po
+%+r estudo, inclusive estudos do Lichess exportados em PGN. Também pode ex
+%+portar em PGN tudo o que criar aqui, incluindo suas variantes e anotaçõe
+%+s.\n\nObjetivo: escolher o seu lance antes de ver o do mestre.\n1. Abra
+%+ Lance do Mestre, pelo ícone da coruja.\n2. Mova uma peça branca no tabul
+%+eiro: é a sua sugestão.\n3. Aperte → para registrá-la e ver o lance de A
+%+nderssen. Outro → mostra a resposta das pretas; ← volta.\n4. Para passar
+%+ sem sugerir: Ctrl+→ ou Ctrl+Espaço.\n5. Depois do mate, clique em Apura
+%+r partida.\nAvaliar a posição é opcional. As dicas de cada momento apare
+%+cem abaixo do tabuleiro.",
+%   "gameNoteAfter": "",
+%   "oneSentenceSummary": "",
+%   "updatedAt": "2026-12-04T00:00:00.000Z"
+% }
+%GameSavor End
+
+[Event "Partida informal"]
+[Site "Berlim, Alemanha"]
+[Date "1852.??.??"]
+[Round "?"]
+[White "Adolf Anderssen"]
+[Black "Jean Dufresne"]
+[Result "1-0"]
+[StudyName "Tutoriais"]
+[ChapterName "Tutorial 2 · Lance do Mago: 1ª passada — A Sempre-Viva"]
+[Orientation "white"]
+[Annotator "SavorChess · tutorial"]
+[Source "https://www.chessage.com/famous-games/evergreen-game"]
+
+{ Objetivo: ver a partida inteira e guardar o que chamou sua atenção. O método é o de David Bronstein.
+1. Abra Lance do Mago, pelo ícone do chapéu, em 1ª passada.
+2. Clique em Reproduzir (um lance a cada 10 segundos) ou avance com →. ← volta; Pausar interrompe.
+3. Curiosidade, dúvida ou espanto? Aperte Espaço para marcar a lápis o lance que acabou de aparecer. Espaço de novo desmarca.
+Não se prenda a cada lance. As dicas aparecem abaixo do tabuleiro. }
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5
+4. b4
+{ Um peão oferecido cedo. O que as brancas querem em troca? Se este momento lhe chamou a atenção, marque-o com Espaço. }
+4... Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d3 8. Qb3 Qf6 9. e5 Qg6
+10. Re1 Nge7 11. Ba3 b5
+{ Há ameaças dos dois lados. Diga em uma frase como a partida chegou até aqui e siga sem perder o ritmo. }
+12. Qxb5 Rb8 13. Qa4 Bb6 14. Nbd2 Bb7 15. Ne4 Qf5 16. Bxd3 Qh5
+17. Nf6+
+{ Xeque de cavalo. Sua impressão da partida mudou? Marque com Espaço. Você também pode voltar com ← e marcar outro lance. }
+17... gxf6 18. exf6 Rg8 19. Rad1 Qxf3
+{ A dama preta capturou em f3. Antes de avançar: quem parece chegar primeiro ao rei adversário? }
+20. Rxe7+ Nxe7 21. Qxd7+ Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8
+24. Bxe7#
+{ Mate! → abre Memória: refaça os lances dos dois lados (Ctrl+→ pula). Depois, em Anotação, conte a partida e uma dúvida. } {[%gamesavor-text]
+Etapa do Lance do Mago: primeira passada} 1-0
+%GameSavor Study 2
+% {
+%   "method": "sorcerer",
+%   "entries": {},
+%   "sorcerer": {
+%     "phase": "first_pass",
+%     "markedPlies": [],
+%     "reflectionText": "",
+%     "notesByPly": {},
+%     "improvementsByPly": {}
+%   },
+%   "notebookNotes": {
+%     "7": "Um peão oferecido cedo. O que as brancas querem em troca? Se este
+%+ momento lhe chamou a atenção, marque-o com Espaço.",
+%     "22": "Há ameaças dos dois lados. Diga em uma frase como a partida chego
+%+u até aqui e siga sem perder o ritmo.",
+%     "33": "Xeque de cavalo. Sua impressão da partida mudou? Marque com Espaç
+%+o. Você também pode voltar com ← e marcar outro lance.",
+%     "38": "A dama preta capturou em f3. Antes de avançar: quem parece chegar
+%+ primeiro ao rei adversário?",
+%     "47": "Mate! → abre Memória: refaça os lances dos dois lados (Ctrl+→ pul
+%+a). Depois, em Anotação, conte a partida e uma dúvida."
+%   },
+%   "gameNoteBefore": "Objetivo: ver a partida inteira e guardar o que chamou
+%+ sua atenção. O método é o de David Bronstein.\n1. Abra Lance do Mago, pelo í
+%+cone do chapéu, em 1ª passada.\n2. Clique em Reproduzir (um lance a cada 10
+%+ segundos) ou avance com →. ← volta; Pausar interrompe.\n3. Curiosidade, dúvi
+%+da ou espanto? Aperte Espaço para marcar a lápis o lance que acabou de apare
+%+cer. Espaço de novo desmarca.\nNão se prenda a cada lance. As dicas aparecem
+%+ abaixo do tabuleiro.",
+%   "gameNoteAfter": "",
+%   "oneSentenceSummary": "",
+%   "updatedAt": "2026-12-04T00:00:00.000Z"
+% }
+%GameSavor End
+
+[Event "Hoogovens Tournament"]
+[Site "Wijk aan Zee, Países Baixos"]
+[Date "1999.01.20"]
+[Round "4"]
+[White "Garry Kasparov"]
+[Black "Veselin Topalov"]
+[Result "1-0"]
+[StudyName "Tutoriais"]
+[ChapterName "Tutorial 3 · Lance do Mago: 2ª passada — Kasparov–Topalov"]
+[Orientation "white"]
+[Annotator "SavorChess · tutorial"]
+[Source "https://en.chessbase.com/newsroom/post/throwback-thursday-kasparov-wijjk-1999"]
+
+{ Objetivo: investigar um momento da partida com suas próprias variantes.
+1. O capítulo abre na 2ª passada do Lance do Mago, com 24.♖xd4 já marcado.
+2. Aperte ← para voltar à posição anterior e testar outro lance.
+3. Para retornar ao lance marcado, escolha 24.Rxd4 em Lances marcados (R é a torre).
+4. Siga os comentários da lista de lances. Você trabalha em uma cópia editável da partida. }
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5
+7. Nge2 Nbd7 8. Bh6 Bxh6 9. Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7
+12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16. Rd1 Nb6
+17. g3 Kb8 18. Na5 Ba8 19. Bh3 d5 20. Qf4+ Ka7 21. Rhe1 d4
+22. Nd5 Nbxd5 23. exd5 Qd6
+{ Jogam as brancas. Teste outro lance no lugar de 24.♖xd4: jogue, por exemplo, 24.♕xd4 no tabuleiro. A variante aparece na lista, separada da linha da partida. Acrescente a resposta das pretas que você considera mais forte. }
+24. Rxd4
+{ O sacrifício de torre está marcado. Calcule o que ele rende; ← volta um lance para testar outro. } {[%gamesavor-text]
+Marca a lápis}
+24... cxd4
+{ Posição após a captura da torre. Que xeques as brancas têm? Jogue um diferente do lance da partida e analise a continuação. Para voltar, clique em um lance da partida. }
+25. Re7+
+{ Compare sua linha com 25.♖e7+. Volte a ela, escolha uma avaliação em Avalie, ao lado do último lance, e explique o porquê em Comentário deste lance no PGN, abaixo do tabuleiro. }
+25... Kb6 26. Qxd4+ Kxa5 27. b4+ Ka4 28. Qc3 Qxd5 29. Ra7 Bb7
+30. Rxb7 Qc4 31. Qxf6 Kxa3 32. Qxa6+ Kxb4 33. c3+ Kxc3
+34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7 Rxd7 38. Bxc4 bxc4
+39. Qxh8 Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2
+44. Qa7
+{ Fim da partida. Reveja sua variante: que ameaça explica a diferença para a linha de Kasparov? Escreva a conclusão em Anotações Finais. Para abrir a análise em outro programa, baixe o PGN deste capítulo na lista de capítulos. } {[%gamesavor-text]
+Etapa do Lance do Mago: segunda passada} 1-0
+%GameSavor Study 2
+% {
+%   "method": "sorcerer",
+%   "entries": {},
+%   "sorcerer": {
+%     "phase": "second_pass",
+%     "markedPlies": [
+%       47
+%     ],
+%     "reflectionText": "",
+%     "notesByPly": {},
+%     "improvementsByPly": {}
+%   },
+%   "notebookNotes": {
+%     "47": "O sacrifício de torre está marcado. Calcule o que ele rende;
+%+ ← volta um lance para testar outro."
+%   },
+%   "gameNoteBefore": "Objetivo: investigar um momento da partida com suas
+%+ próprias variantes.\n1. O capítulo abre na 2ª passada do Lance do Mago,
+%+ com 24.♖xd4 já marcado.\n2. Aperte ← para voltar à posição anterior e t
+%+estar outro lance.\n3. Para retornar ao lance marcado, escolha 24.Rxd4 e
+%+m Lances marcados (R é a torre).\n4. Siga os comentários da lista de lan
+%+ces. Você trabalha em uma cópia editável da partida.",
+%   "gameNoteAfter": "",
+%   "oneSentenceSummary": "",
+%   "updatedAt": "2026-12-04T00:00:00.000Z"
+% }
+%GameSavor End

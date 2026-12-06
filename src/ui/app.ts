@@ -102,9 +102,9 @@ function renderDeleteButton(label: string, remove: () => void): VNode {
   ])]);
 }
 
-export function startApp(rootEl: HTMLElement): void {
+export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   const availableGames = [...loadImportedGames(), ...(isPortalWorkspace() ? [] : loadSampleGames().map(loadSavedGame))];
-  let catalog = loadStudyCatalog(availableGames);
+  let catalog = loadStudyCatalog(availableGames, requestedStudyId);
   const deleted = new Set(catalog.deletedGameIds);
   const games = availableGames.filter(({ id }) => !deleted.has(id));
   const initialId = activeChapter()?.gameId ?? '';

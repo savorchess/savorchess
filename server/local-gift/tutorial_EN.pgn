@@ -1,0 +1,222 @@
+[Event "Casual game"]
+[Site "London, England"]
+[Date "1851.06.21"]
+[Round "?"]
+[White "Adolf Anderssen"]
+[Black "Lionel Kieseritzky"]
+[Result "1-0"]
+[StudyName "Tutorials"]
+[ChapterName "Tutorial 1 · Guess the Move — The Immortal Game"]
+[Orientation "white"]
+[Annotator "SavorChess · tutorial"]
+[Source "https://www.chessage.com/famous-games/immortal-game"]
+
+{ A gift from SavorChess
+
+Start with three memorable games. Savor each one as you learn to use the app and try grandmaster study methods, including David Bronstein's. After those first three games, the gift continues with a game selected from each world champion, for you to savor and draw inspiration from in your own studies.
+
+You can import PGN files with up to 64 games per study, including Lichess studies exported as PGN. You can also export everything you create here as PGN, including your variations and notes.
+
+Goal: choose your own move before you see the master's.
+1. Open Guess the Move with the owl icon.
+2. Move a white piece on the board: that is your suggestion.
+3. Press → to record it and see Anderssen's move. Another → shows Black's reply; ← goes back.
+4. To skip without suggesting: Ctrl+→ or Ctrl+Space.
+5. After the mate, click Score game.
+Evaluating the position is optional. Tips for each moment appear below the board. }
+1. e4 e5
+{ Before you see White's 2nd move, think about the centre. Play your choice on the board and press → to compare. }
+2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5
+{ Try skipping this decision with Ctrl+→: Anderssen's move appears and nothing is scored. After Black's reply, carry on with →. }
+8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5
+14. Qf3 Ng8
+{ Optional: press ↻, reveal White's move with → and suggest Black's reply. Then press ↻ to turn back. }
+15. Bxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2
+{ The black queen is on b2. Before choosing, look for checks, captures and threats by both sides. Flipped the board? Press ↻. }
+18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6 21. Nxg7+ Kd8
+{ The black king is on d8 and there is a mate in two. Calculate every check and every reply before moving. }
+22. Qf6+ Nxf6
+{ Now it is mate in one. Play it on the board and press → to check. }
+23. Be7#
+{ Click Score game. See your points and performance; under Show move by move, compare each choice with Anderssen's. } 1-0
+%GameSavor Study 2
+% {
+%   "method": "guess_the_move",
+%   "entries": {},
+%   "sorcerer": {
+%     "phase": "first_pass",
+%     "markedPlies": [],
+%     "reflectionText": "",
+%     "notesByPly": {},
+%     "improvementsByPly": {}
+%   },
+%   "notebookNotes": {
+%     "2": "Before you see White's 2nd move, think about the centre. Play your
+%+ choice on the board and press → to compare.",
+%     "14": "Try skipping this decision with Ctrl+→: Anderssen's move appears
+%+ and nothing is scored. After Black's reply, carry on with →.",
+%     "28": "Optional: press ↻, reveal White's move with → and suggest Black's
+%+ reply. Then press ↻ to turn back.",
+%     "34": "The black queen is on b2. Before choosing, look for checks, captu
+%+res and threats by both sides. Flipped the board? Press ↻.",
+%     "42": "The black king is on d8 and there is a mate in two. Calculate eve
+%+ry check and every reply before moving.",
+%     "44": "Now it is mate in one. Play it on the board and press → to check.
+%+",
+%     "45": "Click Score game. See your points and performance; under Show mov
+%+e by move, compare each choice with Anderssen's."
+%   },
+%   "gameNoteBefore": "A gift from SavorChess\n\nStart with three memorabl
+%+e games. Savor each one as you learn to use the app and try grandmaster
+%+ study methods, including David Bronstein's. After those first three game
+%+s, the gift continues with a game selected from each world champion, for
+%+ you to savor and draw inspiration from in your own studies.\n\nYou can
+%+ import PGN files with up to 64 games per study, including Lichess studie
+%+s exported as PGN. You can also export everything you create here as PGN
+%+, including your variations and notes.\n\nGoal: choose your own move bef
+%+ore you see the master's.\n1. Open Guess the Move with the owl icon.\n2.
+%+ Move a white piece on the board: that is your suggestion.\n3. Press → t
+%+o record it and see Anderssen's move. Another → shows Black's reply; ← g
+%+oes back.\n4. To skip without suggesting: Ctrl+→ or Ctrl+Space.\n5. Afte
+%+r the mate, click Score game.\nEvaluating the position is optional. Tips
+%+ for each moment appear below the board.",
+%   "gameNoteAfter": "",
+%   "oneSentenceSummary": "",
+%   "updatedAt": "2026-12-04T00:00:00.000Z"
+% }
+%GameSavor End
+
+[Event "Casual game"]
+[Site "Berlin, Germany"]
+[Date "1852.??.??"]
+[Round "?"]
+[White "Adolf Anderssen"]
+[Black "Jean Dufresne"]
+[Result "1-0"]
+[StudyName "Tutorials"]
+[ChapterName "Tutorial 2 · Sorcerer's Moves: 1st pass — The Evergreen Game"]
+[Orientation "white"]
+[Annotator "SavorChess · tutorial"]
+[Source "https://www.chessage.com/famous-games/evergreen-game"]
+
+{ Goal: see the whole game and keep what caught your attention. The method is David Bronstein's.
+1. Open Sorcerer's Moves with the hat icon, on 1st pass.
+2. Click Play (one move every 10 seconds) or advance with →. ← goes back; Pause stops.
+3. Curiosity, doubt or astonishment? Press Space to pencil-mark the move that has just appeared. Space again removes the mark.
+Do not linger on every move. Tips appear below the board. }
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5
+4. b4
+{ A pawn offered early. What does White want in return? If this moment caught your attention, mark it with Space. }
+4... Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d3 8. Qb3 Qf6 9. e5 Qg6
+10. Re1 Nge7 11. Ba3 b5
+{ There are threats on both sides. Say in one sentence how the game got here, then carry on without losing the rhythm. }
+12. Qxb5 Rb8 13. Qa4 Bb6 14. Nbd2 Bb7 15. Ne4 Qf5 16. Bxd3 Qh5
+17. Nf6+
+{ A knight check. Has your impression of the game changed? Mark it with Space. You can also go back with ← and mark another move. }
+17... gxf6 18. exf6 Rg8 19. Rad1 Qxf3
+{ The black queen has captured on f3. Before going on: who seems to reach the enemy king first? }
+20. Rxe7+ Nxe7 21. Qxd7+ Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8
+24. Bxe7#
+{ Mate! → opens Memory: replay both sides' moves (Ctrl+→ skips). Then, under Reflection, tell the game and note a doubt. } {[%gamesavor-text]
+Sorcerer's Moves stage: first pass} 1-0
+%GameSavor Study 2
+% {
+%   "method": "sorcerer",
+%   "entries": {},
+%   "sorcerer": {
+%     "phase": "first_pass",
+%     "markedPlies": [],
+%     "reflectionText": "",
+%     "notesByPly": {},
+%     "improvementsByPly": {}
+%   },
+%   "notebookNotes": {
+%     "7": "A pawn offered early. What does White want in return? If this mome
+%+nt caught your attention, mark it with Space.",
+%     "22": "There are threats on both sides. Say in one sentence how the game
+%+ got here, then carry on without losing the rhythm.",
+%     "33": "A knight check. Has your impression of the game changed? Mark it
+%+ with Space. You can also go back with ← and mark another move.",
+%     "38": "The black queen has captured on f3. Before going on: who seems to
+%+ reach the enemy king first?",
+%     "47": "Mate! → opens Memory: replay both sides' moves (Ctrl+→ skips). Th
+%+en, under Reflection, tell the game and note a doubt."
+%   },
+%   "gameNoteBefore": "Goal: see the whole game and keep what caught your atte
+%+ntion. The method is David Bronstein's.\n1. Open Sorcerer's Moves with the h
+%+at icon, on 1st pass.\n2. Click Play (one move every 10 seconds) or advance
+%+ with →. ← goes back; Pause stops.\n3. Curiosity, doubt or astonishment? Pres
+%+s Space to pencil-mark the move that has just appeared. Space again removes
+%+ the mark.\nDo not linger on every move. Tips appear below the board.",
+%   "gameNoteAfter": "",
+%   "oneSentenceSummary": "",
+%   "updatedAt": "2026-12-04T00:00:00.000Z"
+% }
+%GameSavor End
+
+[Event "Hoogovens Tournament"]
+[Site "Wijk aan Zee, Netherlands"]
+[Date "1999.01.20"]
+[Round "4"]
+[White "Garry Kasparov"]
+[Black "Veselin Topalov"]
+[Result "1-0"]
+[StudyName "Tutorials"]
+[ChapterName "Tutorial 3 · Sorcerer's Moves: 2nd pass — Kasparov–Topalov"]
+[Orientation "white"]
+[Annotator "SavorChess · tutorial"]
+[Source "https://en.chessbase.com/newsroom/post/throwback-thursday-kasparov-wijjk-1999"]
+
+{ Goal: investigate one moment of the game with your own variations.
+1. The chapter opens in the 2nd pass of Sorcerer's Moves, with 24.♖xd4 already marked.
+2. Press ← to go back to the previous position and try another move.
+3. To return to the marked move, choose 24.Rxd4 under Marked moves (R is the rook).
+4. Follow the comments in the move list. You are working on an editable copy of the game. }
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5
+7. Nge2 Nbd7 8. Bh6 Bxh6 9. Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7
+12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16. Rd1 Nb6
+17. g3 Kb8 18. Na5 Ba8 19. Bh3 d5 20. Qf4+ Ka7 21. Rhe1 d4
+22. Nd5 Nbxd5 23. exd5 Qd6
+{ White to move. Try another move instead of 24.♖xd4: for example, play 24.♕xd4 on the board. The variation appears in the list, apart from the game line. Add the black reply you think is strongest. }
+24. Rxd4
+{ The rook sacrifice is marked. Work out what it gets; ← goes back a move to try another. } {[%gamesavor-text]
+Pencil mark}
+24... cxd4
+{ The position after the rook is captured. Which checks does White have? Play one that differs from the game and analyse what follows. To return, click a move of the game. }
+25. Re7+
+{ Compare your line with 25.♖e7+. Go back to it, pick an assessment under Evaluate, beside the last move, and explain why in PGN comment on this move, below the board. }
+25... Kb6 26. Qxd4+ Kxa5 27. b4+ Ka4 28. Qc3 Qxd5 29. Ra7 Bb7
+30. Rxb7 Qc4 31. Qxf6 Kxa3 32. Qxa6+ Kxb4 33. c3+ Kxc3
+34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7 Rxd7 38. Bxc4 bxc4
+39. Qxh8 Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2
+44. Qa7
+{ End of the game. Review your variation: which threat explains the difference from Kasparov's line? Write your conclusion in Closing Notes. To analyse in another program, download this chapter's PGN from the chapter list. } {[%gamesavor-text]
+Sorcerer's Moves stage: second pass} 1-0
+%GameSavor Study 2
+% {
+%   "method": "sorcerer",
+%   "entries": {},
+%   "sorcerer": {
+%     "phase": "second_pass",
+%     "markedPlies": [
+%       47
+%     ],
+%     "reflectionText": "",
+%     "notesByPly": {},
+%     "improvementsByPly": {}
+%   },
+%   "notebookNotes": {
+%     "47": "The rook sacrifice is marked. Work out what it gets; ← goes b
+%+ack a move to try another."
+%   },
+%   "gameNoteBefore": "Goal: investigate one moment of the game with your
+%+ own variations.\n1. The chapter opens in the 2nd pass of Sorcerer's Move
+%+s, with 24.♖xd4 already marked.\n2. Press ← to go back to the previous p
+%+osition and try another move.\n3. To return to the marked move, choose 2
+%+4.Rxd4 under Marked moves (R is the rook).\n4. Follow the comments in th
+%+e move list. You are working on an editable copy of the game.",
+%   "gameNoteAfter": "",
+%   "oneSentenceSummary": "",
+%   "updatedAt": "2026-12-04T00:00:00.000Z"
+% }
+%GameSavor End

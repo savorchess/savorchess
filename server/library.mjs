@@ -1,4 +1,6 @@
-import { PgnParser, startingPosition } from 'chessops/pgn';
+import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { parsePgn, PgnParser, startingPosition } from 'chessops/pgn';
 
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const MAX_PGN = 2 * 1024 * 1024;
@@ -37,6 +39,36 @@ function validCatalog(data) {
     }
   }
   return true;
+}
+
+export async function saveLocalGift(store, account, language) {
+  const english = language === 'en';
+  const title = english ? 'A gift from SavorChess' : 'Um presente do SavorChess';
+  const filename = english ? 'tutorial_EN.pgn' : 'tutorial_PT.pgn';
+  const collection = await readFile(new URL(`./local-gift/${filename}`, import.meta.url), 'utf8');
+  const chapters = collection.trim().split(/(?=^\[Event ")/m).map((text) => {
+    const pgn = text.trim();
+    const [chapter] = parsePgn(pgn);
+    return { id: randomUUID(), name: chapter?.headers.get('ChapterName'), pgn };
+  });
+  const gift = { id: randomUUID(), name: title, chapters };
+  if (chapters.length !== 3 || !validCatalog({ revision: '0', studies: [gift] })) {
+    throw new Error('Invalid local welcome gift PGN.');
+  }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const { revision, studies } = await store.catalog(account);
+    const existing = studies.find((study) => study.name === title && study.chapters.length);
+    if (existing) return { status: 200, studyId: existing.id };
+
+    const [first] = studies;
+    const placeholder = studies.length === 1 && !first.chapters.length &&
+      (first.name === 'Study 1' || first.name === 'Estudo 1');
+    const data = { revision, studies: placeholder ? [gift] : [...studies, gift] };
+    if (!validCatalog(data)) return { status: 413 };
+    const { status } = await store.saveCatalog(account, data);
+    if (status !== 409) return { status, studyId: gift.id };
+  }
+  return { status: 409 };
 }
 
 async function readJson(req, limit) {

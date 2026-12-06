@@ -22,7 +22,11 @@ The portal verifies roles, cross-role permissions, and RLS using its own connect
 
 ## Local staging
 
-With PostgreSQL installed locally, build the frontend with `npm run build` and run `bash scripts/start-local-portal.sh`. The script creates a test database in `${XDG_STATE_HOME:-$HOME/.local/state}/savorchess-portal`, applies the migrations, checks isolation, and starts the portal. PostgreSQL listens only on a socket in a private directory. Open `http://127.0.0.1:4173/landing/`.
+With PostgreSQL installed locally, build the frontend with `npm run build` and run `bash scripts/start-local-portal.sh`. The script creates and reuses a test database under `interno/portal-local/`, which Git ignores. It applies the migrations, checks isolation, and starts the portal. PostgreSQL listens only on a socket in a private directory. Open `http://127.0.0.1:4173/landing/`.
+
+To repeat a first-login test, stop the running portal and point the launcher at a fresh directory inside the project, for example `SAVORCHESS_LOCAL_DB_DIR=interno/portal-primeiro-login bash scripts/start-local-portal.sh`. The default test library is preserved. Reusing a directory reopens its existing accounts and studies. PostgreSQL can be stopped with `pg_ctl -D interno/portal-local/data -m fast -w stop`, using the data directory for the instance you started.
+
+The local portal opens the bilingual welcome gift preview after sign-in. It is also available directly at `http://127.0.0.1:4173/presente/`. Each language opens its edition of the three draft tutorials at the first chapter. A test account can keep both editions. An empty default study is replaced when it is the only study in the library.
 
 ### Manual setup
 

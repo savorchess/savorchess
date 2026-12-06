@@ -37,7 +37,7 @@ export function newStudy(number: number, name = ''): Study {
   return { id: isPortalWorkspace() ? crypto.randomUUID() : `study-${Date.now()}-${Math.random().toString(36).slice(2)}`, name: name.trim() || msg.study.defaultName(number), chapters: [] };
 }
 
-export function loadStudyCatalog(games: ParsedGame[]): StudyCatalog {
+export function loadStudyCatalog(games: ParsedGame[], requestedStudyId?: string): StudyCatalog {
   let saved: Partial<Omit<StudyCatalog, 'studies'>> & { studies?: StoredStudy[]; chapters?: StoredChapter[] } = {};
   try { saved = JSON.parse(studyStorage().getItem(workspaceKey(CHAPTERS_KEY)) ?? '{}') ?? {}; } catch { /* Start with the available games. */ }
   const studies: Study[] = [];
@@ -91,8 +91,10 @@ export function loadStudyCatalog(games: ParsedGame[]): StudyCatalog {
     }
     study.chapters.push(newChapter(game));
   }
-  const activeStudy = studies.find((study) => study.chapters.some(({ id }) => id === selectedId)) ??
+  const requestedStudy = studies.find(({ id }) => id === requestedStudyId);
+  const activeStudy = requestedStudy ?? studies.find((study) => study.chapters.some(({ id }) => id === selectedId)) ??
     studies.find(({ id }) => id === saved.activeStudyId) ?? studies[0];
+  if (requestedStudy) selectedId = undefined;
   const activeId = activeStudy.chapters.find(({ id }) => id === selectedId)?.id ?? activeStudy.chapters[0]?.id ?? '';
   return { studies, deletedGameIds, activeStudyId: activeStudy.id, activeId };
 }
