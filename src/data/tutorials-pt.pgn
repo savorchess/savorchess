@@ -63,8 +63,8 @@ Avaliar a posição é opcional. As dicas de cada momento aparecem abaixo do tab
 %   "gameNoteBefore": "Objetivo: escolher o seu lance antes de ver o do mestre
 %+.\n1. Abra Lance do Mestre, pelo ícone da coruja.\n2. Mova uma peça branca n
 %+o tabuleiro: é a sua sugestão.\n3. Aperte → para registrá-la e ver o lance d
-%+e Anderssen. Outro → mostra a resposta das pretas; ← volta.\n4. Para passar 
-%+sem sugerir: Ctrl+→ ou Ctrl+Espaço.\n5. Depois do mate, clique em Apurar par
+%+e Anderssen. Outro → mostra a resposta das pretas; ← volta.\n4. Para passar
+%+ sem sugerir: Ctrl+→ ou Ctrl+Espaço.\n5. Depois do mate, clique em Apurar par
 %+tida.\nAvaliar a posição é opcional. As dicas de cada momento aparecem abaix
 %+o do tabuleiro.",
 %   "gameNoteAfter": "",
@@ -104,10 +104,11 @@ Não se prenda a cada lance. As dicas aparecem abaixo do tabuleiro. }
 { A dama preta capturou em f3. Antes de avançar: quem parece chegar primeiro ao rei adversário? }
 20. Rxe7+ Nxe7 21. Qxd7+ Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8
 24. Bxe7#
-{ Mate! → abre Memória: refaça os lances dos dois lados (Ctrl+→ pula). Depois, em Anotação, conte a partida e uma dúvida. } 1-0
+{ Mate! → abre Memória: refaça os lances dos dois lados (Ctrl+→ pula). Depois, em Anotação, conte a partida e uma dúvida. } {[%gamesavor-text]
+Etapa do Lance do Mago: primeira passada} 1-0
 %GameSavor Study 2
 % {
-%   "method": "guess_the_move",
+%   "method": "sorcerer",
 %   "entries": {},
 %   "sorcerer": {
 %     "phase": "first_pass",
@@ -117,8 +118,8 @@ Não se prenda a cada lance. As dicas aparecem abaixo do tabuleiro. }
 %     "improvementsByPly": {}
 %   },
 %   "notebookNotes": {
-%     "7": "Um peão oferecido cedo. O que as brancas querem em troca? Se este 
-%+momento lhe chamou a atenção, marque-o com Espaço.",
+%     "7": "Um peão oferecido cedo. O que as brancas querem em troca? Se este
+%+ momento lhe chamou a atenção, marque-o com Espaço.",
 %     "22": "Há ameaças dos dois lados. Diga em uma frase como a partida chego
 %+u até aqui e siga sem perder o ritmo.",
 %     "33": "Xeque de cavalo. Sua impressão da partida mudou? Marque com Espaç
@@ -128,10 +129,10 @@ Não se prenda a cada lance. As dicas aparecem abaixo do tabuleiro. }
 %     "47": "Mate! → abre Memória: refaça os lances dos dois lados (Ctrl+→ pul
 %+a). Depois, em Anotação, conte a partida e uma dúvida."
 %   },
-%   "gameNoteBefore": "Objetivo: ver a partida inteira e guardar o que chamou 
-%+sua atenção. O método é o de David Bronstein.\n1. Abra Lance do Mago, pelo í
-%+cone do chapéu, em 1ª passada.\n2. Clique em Reproduzir (um lance a cada 10 
-%+segundos) ou avance com →. ← volta; Pausar interrompe.\n3. Curiosidade, dúvi
+%   "gameNoteBefore": "Objetivo: ver a partida inteira e guardar o que chamou
+%+ sua atenção. O método é o de David Bronstein.\n1. Abra Lance do Mago, pelo í
+%+cone do chapéu, em 1ª passada.\n2. Clique em Reproduzir (um lance a cada 10
+%+ segundos) ou avance com →. ← volta; Pausar interrompe.\n3. Curiosidade, dúvi
 %+da ou espanto? Aperte Espaço para marcar a lápis o lance que acabou de apare
 %+cer. Espaço de novo desmarca.\nNão se prenda a cada lance. As dicas aparecem
 %+ abaixo do tabuleiro.",
@@ -155,11 +156,10 @@ Não se prenda a cada lance. As dicas aparecem abaixo do tabuleiro. }
 [Source "https://en.chessbase.com/newsroom/post/throwback-thursday-kasparov-wijjk-1999"]
 
 { Objetivo: investigar um momento da partida com suas próprias variantes.
-1. Abra Lance do Mago, pelo ícone do chapéu.
-2. Na 1ª passada, avance com → até 24.♖xd4 e marque o lance com Espaço.
-3. Clique na aba 2ª passada. Não é preciso fazer Memória nem Anotação.
-4. Se for preciso, escolha 24.Rxd4 em Lances marcados (essa lista usa letras em inglês: R é a torre).
-5. Siga os comentários da lista de lances. Você trabalha em uma cópia editável da partida. }
+1. O capítulo abre na 2ª passada do Lance do Mago, com 24.♖xd4 já marcado.
+2. Aperte ← para voltar à posição anterior e testar outro lance.
+3. Para retornar ao lance marcado, escolha 24.Rxd4 em Lances marcados (R é a torre).
+4. Siga os comentários da lista de lances. Você trabalha em uma cópia editável da partida. }
 1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5
 7. Nge2 Nbd7 8. Bh6 Bxh6 9. Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7
 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16. Rd1 Nb6
@@ -167,7 +167,8 @@ Não se prenda a cada lance. As dicas aparecem abaixo do tabuleiro. }
 22. Nd5 Nbxd5 23. exd5 Qd6
 { Jogam as brancas. Teste outro lance no lugar de 24.♖xd4: jogue, por exemplo, 24.♕xd4 no tabuleiro. A variante aparece na lista, separada da linha da partida. Acrescente a resposta das pretas que você considera mais forte. }
 24. Rxd4
-{ Marque com Espaço e abra a 2ª passada. Lá, calcule o que a torre entregue rende; ← volta um lance para testar outro. }
+{ O sacrifício de torre está marcado. Calcule o que ele rende; ← volta um lance para testar outro. } {[%gamesavor-text]
+Marca a lápis}
 24... cxd4
 { Posição após a captura da torre. Que xeques as brancas têm? Jogue um diferente do lance da partida e analise a continuação. Para voltar, clique em um lance da partida. }
 25. Re7+
@@ -177,29 +178,31 @@ Não se prenda a cada lance. As dicas aparecem abaixo do tabuleiro. }
 34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7 Rxd7 38. Bxc4 bxc4
 39. Qxh8 Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2
 44. Qa7
-{ Fim da partida. Reveja sua variante: que ameaça explica a diferença para a linha de Kasparov? Escreva a conclusão em Anotações Finais. Para abrir a análise em outro programa, baixe o PGN deste capítulo na lista de capítulos. } 1-0
+{ Fim da partida. Reveja sua variante: que ameaça explica a diferença para a linha de Kasparov? Escreva a conclusão em Anotações Finais. Para abrir a análise em outro programa, baixe o PGN deste capítulo na lista de capítulos. } {[%gamesavor-text]
+Etapa do Lance do Mago: segunda passada} 1-0
 %GameSavor Study 2
 % {
-%   "method": "guess_the_move",
+%   "method": "sorcerer",
 %   "entries": {},
 %   "sorcerer": {
-%     "phase": "first_pass",
-%     "markedPlies": [],
+%     "phase": "second_pass",
+%     "markedPlies": [
+%       47
+%     ],
 %     "reflectionText": "",
 %     "notesByPly": {},
 %     "improvementsByPly": {}
 %   },
 %   "notebookNotes": {
-%     "47": "Marque com Espaço e abra a 2ª passada. Lá, calcule o que a torre 
-%+entregue rende; ← volta um lance para testar outro."
+%     "47": "O sacrifício de torre está marcado. Calcule o que ele rende;
+%+ ← volta um lance para testar outro."
 %   },
-%   "gameNoteBefore": "Objetivo: investigar um momento da partida com suas pró
-%+prias variantes.\n1. Abra Lance do Mago, pelo ícone do chapéu.\n2. Na 1ª pas
-%+sada, avance com → até 24.♖xd4 e marque o lance com Espaço.\n3. Clique na ab
-%+a 2ª passada. Não é preciso fazer Memória nem Anotação.\n4. Se for preciso, 
-%+escolha 24.Rxd4 em Lances marcados (essa lista usa letras em inglês: R é a t
-%+orre).\n5. Siga os comentários da lista de lances. Você trabalha em uma cópi
-%+a editável da partida.",
+%   "gameNoteBefore": "Objetivo: investigar um momento da partida com suas
+%+ próprias variantes.\n1. O capítulo abre na 2ª passada do Lance do Mago,
+%+ com 24.♖xd4 já marcado.\n2. Aperte ← para voltar à posição anterior e t
+%+estar outro lance.\n3. Para retornar ao lance marcado, escolha 24.Rxd4 e
+%+m Lances marcados (R é a torre).\n4. Siga os comentários da lista de lan
+%+ces. Você trabalha em uma cópia editável da partida.",
 %   "gameNoteAfter": "",
 %   "oneSentenceSummary": "",
 %   "updatedAt": "2026-12-04T00:00:00.000Z"

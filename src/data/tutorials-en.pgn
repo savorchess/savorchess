@@ -47,8 +47,8 @@ Evaluating the position is optional. Tips for each moment appear below the board
 %   "notebookNotes": {
 %     "2": "Before you see White's 2nd move, think about the centre. Play your
 %+ choice on the board and press → to compare.",
-%     "14": "Try skipping this decision with Ctrl+→: Anderssen's move appears 
-%+and nothing is scored. After Black's reply, carry on with →.",
+%     "14": "Try skipping this decision with Ctrl+→: Anderssen's move appears
+%+ and nothing is scored. After Black's reply, carry on with →.",
 %     "28": "Optional: press ↻, reveal White's move with → and suggest Black's
 %+ reply. Then press ↻ to turn back.",
 %     "34": "The black queen is on b2. Before choosing, look for checks, captu
@@ -103,10 +103,11 @@ Do not linger on every move. Tips appear below the board. }
 { The black queen has captured on f3. Before going on: who seems to reach the enemy king first? }
 20. Rxe7+ Nxe7 21. Qxd7+ Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8
 24. Bxe7#
-{ Mate! → opens Memory: replay both sides' moves (Ctrl+→ skips). Then, under Reflection, tell the game and note a doubt. } 1-0
+{ Mate! → opens Memory: replay both sides' moves (Ctrl+→ skips). Then, under Reflection, tell the game and note a doubt. } {[%gamesavor-text]
+Sorcerer's Moves stage: first pass} 1-0
 %GameSavor Study 2
 % {
-%   "method": "guess_the_move",
+%   "method": "sorcerer",
 %   "entries": {},
 %   "sorcerer": {
 %     "phase": "first_pass",
@@ -120,8 +121,8 @@ Do not linger on every move. Tips appear below the board. }
 %+nt caught your attention, mark it with Space.",
 %     "22": "There are threats on both sides. Say in one sentence how the game
 %+ got here, then carry on without losing the rhythm.",
-%     "33": "A knight check. Has your impression of the game changed? Mark it 
-%+with Space. You can also go back with ← and mark another move.",
+%     "33": "A knight check. Has your impression of the game changed? Mark it
+%+ with Space. You can also go back with ← and mark another move.",
 %     "38": "The black queen has captured on f3. Before going on: who seems to
 %+ reach the enemy king first?",
 %     "47": "Mate! → opens Memory: replay both sides' moves (Ctrl+→ skips). Th
@@ -129,10 +130,10 @@ Do not linger on every move. Tips appear below the board. }
 %   },
 %   "gameNoteBefore": "Goal: see the whole game and keep what caught your atte
 %+ntion. The method is David Bronstein's.\n1. Open Sorcerer's Moves with the h
-%+at icon, on 1st pass.\n2. Click Play (one move every 10 seconds) or advance 
-%+with →. ← goes back; Pause stops.\n3. Curiosity, doubt or astonishment? Pres
-%+s Space to pencil-mark the move that has just appeared. Space again removes 
-%+the mark.\nDo not linger on every move. Tips appear below the board.",
+%+at icon, on 1st pass.\n2. Click Play (one move every 10 seconds) or advance
+%+ with →. ← goes back; Pause stops.\n3. Curiosity, doubt or astonishment? Pres
+%+s Space to pencil-mark the move that has just appeared. Space again removes
+%+ the mark.\nDo not linger on every move. Tips appear below the board.",
 %   "gameNoteAfter": "",
 %   "oneSentenceSummary": "",
 %   "updatedAt": "2026-12-04T00:00:00.000Z"
@@ -153,11 +154,10 @@ Do not linger on every move. Tips appear below the board. }
 [Source "https://en.chessbase.com/newsroom/post/throwback-thursday-kasparov-wijjk-1999"]
 
 { Goal: investigate one moment of the game with your own variations.
-1. Open Sorcerer's Moves with the hat icon.
-2. On 1st pass, advance with → to 24.♖xd4 and mark the move with Space.
-3. Click the 2nd pass tab. You do not need to do Memory or Reflection.
-4. If needed, choose 24.Rxd4 under Marked moves (that list uses letters: R is the rook).
-5. Follow the comments in the move list. You are working on an editable copy of the game. }
+1. The chapter opens in the 2nd pass of Sorcerer's Moves, with 24.♖xd4 already marked.
+2. Press ← to go back to the previous position and try another move.
+3. To return to the marked move, choose 24.Rxd4 under Marked moves (R is the rook).
+4. Follow the comments in the move list. You are working on an editable copy of the game. }
 1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5
 7. Nge2 Nbd7 8. Bh6 Bxh6 9. Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7
 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16. Rd1 Nb6
@@ -165,7 +165,8 @@ Do not linger on every move. Tips appear below the board. }
 22. Nd5 Nbxd5 23. exd5 Qd6
 { White to move. Try another move instead of 24.♖xd4: for example, play 24.♕xd4 on the board. The variation appears in the list, apart from the game line. Add the black reply you think is strongest. }
 24. Rxd4
-{ Mark it with Space and open 2nd pass. There, work out what the sacrificed rook gets; ← goes back a move to try another. }
+{ The rook sacrifice is marked. Work out what it gets; ← goes back a move to try another. } {[%gamesavor-text]
+Pencil mark}
 24... cxd4
 { The position after the rook is captured. Which checks does White have? Play one that differs from the game and analyse what follows. To return, click a move of the game. }
 25. Re7+
@@ -175,29 +176,31 @@ Do not linger on every move. Tips appear below the board. }
 34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7 Rxd7 38. Bxc4 bxc4
 39. Qxh8 Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2
 44. Qa7
-{ End of the game. Review your variation: which threat explains the difference from Kasparov's line? Write your conclusion in Closing Notes. To analyse in another program, download this chapter's PGN from the chapter list. } 1-0
+{ End of the game. Review your variation: which threat explains the difference from Kasparov's line? Write your conclusion in Closing Notes. To analyse in another program, download this chapter's PGN from the chapter list. } {[%gamesavor-text]
+Sorcerer's Moves stage: second pass} 1-0
 %GameSavor Study 2
 % {
-%   "method": "guess_the_move",
+%   "method": "sorcerer",
 %   "entries": {},
 %   "sorcerer": {
-%     "phase": "first_pass",
-%     "markedPlies": [],
+%     "phase": "second_pass",
+%     "markedPlies": [
+%       47
+%     ],
 %     "reflectionText": "",
 %     "notesByPly": {},
 %     "improvementsByPly": {}
 %   },
 %   "notebookNotes": {
-%     "47": "Mark it with Space and open 2nd pass. There, work out what the sa
-%+crificed rook gets; ← goes back a move to try another."
+%     "47": "The rook sacrifice is marked. Work out what it gets; ← goes b
+%+ack a move to try another."
 %   },
-%   "gameNoteBefore": "Goal: investigate one moment of the game with your own 
-%+variations.\n1. Open Sorcerer's Moves with the hat icon.\n2. On 1st pass, ad
-%+vance with → to 24.♖xd4 and mark the move with Space.\n3. Click the 2nd pass
-%+ tab. You do not need to do Memory or Reflection.\n4. If needed, choose 24.R
-%+xd4 under Marked moves (that list uses letters: R is the rook).\n5. Follow t
-%+he comments in the move list. You are working on an editable copy of the gam
-%+e.",
+%   "gameNoteBefore": "Goal: investigate one moment of the game with your
+%+ own variations.\n1. The chapter opens in the 2nd pass of Sorcerer's Move
+%+s, with 24.♖xd4 already marked.\n2. Press ← to go back to the previous p
+%+osition and try another move.\n3. To return to the marked move, choose 2
+%+4.Rxd4 under Marked moves (R is the rook).\n4. Follow the comments in th
+%+e move list. You are working on an editable copy of the game.",
 %   "gameNoteAfter": "",
 %   "oneSentenceSummary": "",
 %   "updatedAt": "2026-12-04T00:00:00.000Z"
