@@ -40,16 +40,24 @@ exec 9>"$LOCK"
 flock -n 9 || { echo "Another deploy is running." >&2; exit 75; }
 
 check() {
-  local base="http://127.0.0.1:$(port)" i code
+  # The portal only answers requests addressed to its public host, so send that Host
+  # header to the local port instead of calling the port with 127.0.0.1 as the host.
+  local base="http://127.0.0.1:$(port)" origin host i code
+  origin=$(sed -n 's/^SAVORCHESS_ORIGIN=//p' "$ENV_FILE" | head -n 1)
+  host=${origin#https://}
+  if [[ ! $origin =~ ^https://[a-z0-9.-]+$ ]]; then
+    echo "Health: SAVORCHESS_ORIGIN in $ENV_FILE is missing or not an https origin" >&2
+    return 1
+  fi
   for i in $(seq 1 30); do
-    code=$(curl -s -o /dev/null -w '%{http_code}' "$base/landing/" || true)
+    code=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $host" "$base/landing/" || true)
     [[ $code == 200 ]] && break
     [[ $i == 30 ]] && { echo "Health: /landing/ answered ${code:-nothing}" >&2; return 1; }
     sleep 1
   done
-  code=$(curl -s -o /dev/null -w '%{http_code}' "$base/api/library" || true)
+  code=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $host" "$base/api/library" || true)
   [[ $code == 401 ]] || { echo "Health: /api/library answered $code, expected 401" >&2; return 1; }
-  code=$(curl -s -o /dev/null -w '%{http_code}' https://savorchess.com/landing/ || true)
+  code=$(curl -s -o /dev/null -w '%{http_code}' "$origin/landing/" || true)
   [[ $code == 200 ]] || { echo "Health: public /landing/ answered $code" >&2; return 1; }
   systemctl is-active --quiet "$SERVICE"
 }
