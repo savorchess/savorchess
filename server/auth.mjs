@@ -58,7 +58,7 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
     throw new Error('SAVORCHESS_ORIGIN must be an HTTPS origin without a path or trailing slash.');
   }
   const secure = publicOrigin?.protocol === 'https:';
-  const afterLogin = local ? '/presente/' : PORTAL;
+  const afterLogin = '/presente/';
   const loginCookie = secure ? '__Host-savorchess-oauth' : 'savorchess-oauth';
   const sessionCookie = secure ? '__Host-savorchess-session' : 'savorchess-session';
   const logins = new Map();

@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { registerHooks } from 'node:module';
+import { request } from 'node:http';
 import { Readable } from 'node:stream';
 import { createAuthRoutes } from '../server/auth.mjs';
-import { createLibraryRoutes, saveLocalGift } from '../server/library.mjs';
+import { createPortalServer } from '../server/portal.mjs';
+import { createLibraryRoutes, saveWelcomeGift } from '../server/library.mjs';
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -53,7 +55,7 @@ const loginCookie = start.headers['Set-Cookie'][0].split(';')[0];
 const state = new URL(start.headers.Location).searchParams.get('state');
 const callback = '/auth/lichess/callback?code=example&state=' + state;
 const loggedIn = await runAuth(auth(), callback, 'GET', loginCookie);
-assert.equal(loggedIn.headers.Location, '/portal/');
+assert.equal(loggedIn.headers.Location, '/presente/');
 const sessionCookie = loggedIn.headers['Set-Cookie'][1].split(';')[0];
 assert.equal((await runAuth(auth(), callback, 'GET', loginCookie)).headers.Location, '/landing/?auth=invalid');
 assert.deepEqual(JSON.parse((await runAuth(auth(), '/auth/session', 'GET', sessionCookie)).body), { ...first, library: true });
@@ -114,23 +116,23 @@ const englishGift = randomUUID();
 assert.equal(store.saveCatalog(portugueseGift, {
   revision: '0', studies: [{ id: randomUUID(), name: 'Study 1', chapters: [] }],
 }).status, 200);
-const firstGift = await saveLocalGift(store, portugueseGift, 'pt');
+const firstGift = await saveWelcomeGift(store, portugueseGift, 'pt');
 assert.equal(firstGift.status, 200);
 const englishResults = await Promise.all([
-  saveLocalGift(store, englishGift, 'en'), saveLocalGift(store, englishGift, 'en'),
+  saveWelcomeGift(store, englishGift, 'en'), saveWelcomeGift(store, englishGift, 'en'),
 ]);
 assert.equal(englishResults[0].status, 200);
 assert.deepEqual(englishResults[0], englishResults[1]);
 assert.equal(store.catalog(portugueseGift).studies.length, 1);
 assert.equal(store.catalog(englishGift).studies.length, 1);
 const original = store.catalog(portugueseGift).studies[0];
-const secondGift = await saveLocalGift(store, portugueseGift, 'en');
+const secondGift = await saveWelcomeGift(store, portugueseGift, 'en');
 assert.equal(secondGift.status, 200);
 assert.notEqual(firstGift.studyId, secondGift.studyId);
 assert.deepEqual(store.catalog(portugueseGift).studies[0], original);
 assert.equal(store.catalog(portugueseGift).studies.length, 2);
-assert.deepEqual(await saveLocalGift(store, portugueseGift, 'pt'), firstGift);
-assert.deepEqual(await saveLocalGift(store, portugueseGift, 'en'), secondGift);
+assert.deepEqual(await saveWelcomeGift(store, portugueseGift, 'pt'), firstGift);
+assert.deepEqual(await saveWelcomeGift(store, portugueseGift, 'en'), secondGift);
 for (const [studyId, locale, studyName] of [
   [firstGift.studyId, 'A Imortal', 'Um presente do SavorChess'],
   [secondGift.studyId, 'The Immortal Game', 'A gift from SavorChess'],
@@ -142,6 +144,38 @@ for (const [studyId, locale, studyName] of [
   assert.ok(opening.name.includes(locale));
   assert.ok(store.chapter(portugueseGift, opening.id).pgn.includes(studyName));
 }
+
+const portal = createPortalServer(origin, { authStore: durable, libraryStore: store });
+await new Promise((resolve) => portal.listen(0, '127.0.0.1', resolve));
+const portalGet = (path, options = {}) => new Promise((resolve, reject) => {
+  const req = request({
+    host: '127.0.0.1', port: portal.address().port, path, method: options.method ?? 'GET',
+    headers: { host, origin: options.origin ?? origin, ...(options.cookie ? { cookie: options.cookie } : {}) },
+  }, (res) => {
+    const chunks = [];
+    res.on('data', (chunk) => chunks.push(chunk));
+    res.on('end', () => resolve({ status: res.statusCode, location: res.headers.location, body: Buffer.concat(chunks).toString() }));
+  });
+  req.on('error', reject).end();
+});
+const signedOut = await portalGet('/presente/');
+assert.deepEqual([signedOut.status, signedOut.location], [303, '/landing/']);
+assert.equal((await portalGet('/presente/pt', { method: 'POST' })).status, 303);
+assert.equal((await portalGet('/presente/pt', { method: 'POST', cookie: sessionCookie, origin: 'https://other.example' })).status, 403);
+catalogs.delete(first.id);
+const choice = await portalGet('/presente/', { cookie: sessionCookie });
+assert.equal(choice.status, 200);
+assert.ok(choice.body.includes('/presente/pt') && choice.body.includes('/presente/en'));
+const delivered = await portalGet('/presente/en', { method: 'POST', cookie: sessionCookie });
+assert.equal(delivered.status, 303);
+const target = new URL(delivered.location, origin);
+assert.equal(target.pathname, '/portal/');
+assert.equal(target.searchParams.get('gift-language'), 'en');
+assert.equal(store.catalog(first.id).studies.find(({ id }) => id === target.searchParams.get('gift-study')).chapters.length, 25);
+const returning = await portalGet('/presente/', { cookie: sessionCookie });
+assert.deepEqual([returning.status, returning.location], [303, '/portal/']);
+catalogs.delete(first.id);
+await new Promise((resolve) => portal.close(resolve));
 
 let cookie = sessionCookie;
 let available = true;

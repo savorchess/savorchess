@@ -26,7 +26,7 @@ With PostgreSQL installed locally, build the frontend with `npm run build` and r
 
 To repeat a first-login test, stop the running portal and point the launcher at a fresh directory inside the project, for example `SAVORCHESS_LOCAL_DB_DIR=interno/portal-primeiro-login bash scripts/start-local-portal.sh`. The default test library is preserved. Reusing a directory reopens its existing accounts and studies. PostgreSQL can be stopped with `pg_ctl -D interno/portal-local/data -m fast -w stop`, using the data directory for the instance you started.
 
-The local portal opens the bilingual welcome gift preview after sign-in. It is also available directly at `http://127.0.0.1:4173/presente/`. Each language opens its edition of the 25-chapter gift study (three tutorials followed by one game from each world champion) at the first chapter. A test account can keep both editions. An empty default study is replaced when it is the only study in the library.
+After sign-in the portal sends everyone to `/presente/`. An account whose library has no chapters chooses a language and receives the welcome gift: a 25-chapter study with three tutorials and one game from each world champion, opened at the first chapter. An account that already has chapters goes straight to `/portal/`, and a signed-out visitor returns to the landing page. The same gift flow runs in local staging and in production, with no extra configuration or migration.
 
 ### Manual setup
 
