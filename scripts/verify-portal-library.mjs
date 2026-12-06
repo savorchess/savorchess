@@ -137,7 +137,7 @@ for (const [studyId, locale, studyName] of [
 ]) {
   const study = store.catalog(portugueseGift).studies.find(({ id }) => id === studyId);
   assert.equal(study.name, studyName);
-  assert.equal(study.chapters.length, 3);
+  assert.equal(study.chapters.length, 25);
   const [opening] = study.chapters;
   assert.ok(opening.name.includes(locale));
   assert.ok(store.chapter(portugueseGift, opening.id).pgn.includes(studyName));

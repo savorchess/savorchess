@@ -52,7 +52,7 @@ export async function saveLocalGift(store, account, language) {
     return { id: randomUUID(), name: chapter?.headers.get('ChapterName'), pgn };
   });
   const gift = { id: randomUUID(), name: title, chapters };
-  if (chapters.length !== 3 || !validCatalog({ revision: '0', studies: [gift] })) {
+  if (chapters.length !== 25 || !validCatalog({ revision: '0', studies: [gift] })) {
     throw new Error('Invalid local welcome gift PGN.');
   }
   for (let attempt = 0; attempt < 2; attempt++) {
