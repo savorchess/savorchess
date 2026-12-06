@@ -5,7 +5,7 @@
 [White "Adolf Anderssen"]
 [Black "Lionel Kieseritzky"]
 [Result "1-0"]
-[StudyName "Tutoriais"]
+[StudyName "Um presente do SavorChess"]
 [ChapterName "Tutorial 1 · Lance do Mestre — A Imortal"]
 [Orientation "white"]
 [Annotator "SavorChess · tutorial"]
@@ -94,7 +94,7 @@ Avaliar a posição é opcional. As dicas de cada momento aparecem abaixo do tab
 [White "Adolf Anderssen"]
 [Black "Jean Dufresne"]
 [Result "1-0"]
-[StudyName "Tutoriais"]
+[StudyName "Um presente do SavorChess"]
 [ChapterName "Tutorial 2 · Lance do Mago: 1ª passada — A Sempre-Viva"]
 [Orientation "white"]
 [Annotator "SavorChess · tutorial"]
@@ -163,7 +163,7 @@ Etapa do Lance do Mago: primeira passada} 1-0
 [White "Garry Kasparov"]
 [Black "Veselin Topalov"]
 [Result "1-0"]
-[StudyName "Tutoriais"]
+[StudyName "Um presente do SavorChess"]
 [ChapterName "Tutorial 3 · Lance do Mago: 2ª passada — Kasparov–Topalov"]
 [Orientation "white"]
 [Annotator "SavorChess · tutorial"]
@@ -222,3 +222,733 @@ Etapa do Lance do Mago: segunda passada} 1-0
 %   "updatedAt": "2026-12-04T00:00:00.000Z"
 % }
 %GameSavor End
+
+[Event "Hastings"]
+[Site "Hastings, Inglaterra"]
+[Date "1895.08.17"]
+[Round "10"]
+[White "Wilhelm Steinitz"]
+[Black "Curt von Bardeleben"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Wilhelm Steinitz · Steinitz–von Bardeleben"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov"]
+[Source "https://www.chessage.com/famous-games/steinitz-von-bardeleben-1895"]
+
+{ Referência de análise: Garry Kasparov.
+My Great Predecessors, vol. I; referência à análise nesta partida.
+https://ajedrezlatitudsur.wordpress.com/2025/08/15/partidas-memorables-william-steinitz-vs-curt-von-bardeleben-hastings-1895/
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 d5 8. exd5 Nxd5
+9. O-O Be6 10. Bg5 Be7 11. Bxd5 Bxd5 12. Nxd5 Qxd5 13. Bxe7 Nxe7 14. Re1 f6 15. Qe2 Qd7
+16. Rac1 c6 { As pretas gastam um tempo na ala da dama. Ainda precisam resolver a
+cravada em e7 e tirar o rei do centro. Aqui vale calcular uma abertura imediata de
+linhas. } (16... Kf7 {O rei sai da cravada e facilita a coordenação das torres.}) 17. d5
+{ O peão abre d4 para o cavalo. Seu destino é e6, de onde participa do ataque com tempo.
+} 17... cxd5 18. Nd4 Kf7 19. Ne6 Rhc8 20. Qg4 g6 21. Ng5+ Ke8 22. Rxe7+ { A torre
+precisa dar xeque imediatamente. Se as brancas cedessem o lance, a dama em g4 e a
+primeira fileira estariam ameaçadas. Capturar a torre em e7 também permite uma resposta
+forçada. } 22... Kf8 (22... Qxe7 23. Rxc8+ Rxc8 24. Qxc8+ Qd8 25. Qxd8+ Kxd8 {O final
+deixa as brancas com um cavalo a mais.}) 23. Rf7+ Kg8 24. Rg7+ Kh8 25. Rxh7+ { A notação
+jogada termina aqui. A sequência de mate mostrada por Steinitz após a partida deve ser
+lida como análise. } 1-0
+
+[Event "Torneio de Amsterdã"]
+[Site "Amsterdã, Países Baixos"]
+[Date "1889.??.??"]
+[Round "?"]
+[White "Emanuel Lasker"]
+[Black "Johann Hermann Bauer"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Emanuel Lasker · Lasker–Bauer"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov"]
+[Source "https://www.chessage.com/famous-games/lasker-bauer-1889"]
+
+{ Referência de análise: Garry Kasparov.
+My Great Predecessors, vol. I; referência às notas sobre a partida.
+https://chessforallages.blogspot.com/2006/?hl=en&m=0
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. f4 d5 2. e3 Nf6 3. b3 e6 4. Bb2 Be7 5. Bd3 b6 6. Nf3 Bb7 7. Nc3 Nbd7 8. O-O O-O 9.
+Ne2 c5 10. Ng3 Qc7 11. Ne5 Nxe5 12. Bxe5 Qc6 13. Qe2 a6 14. Nh5 Nxh5 { A captura em h5
+deixa a dama branca pronta para chegar à ala do rei. Antes de olhar o lance seguinte,
+calcule como retirar os dois peões que protegem o roque. } 15. Bxh7+ { O primeiro bispo
+abre a coluna h e chama o rei para fora. Observe que a dama chega com xeque, sem deixar
+as pretas reorganizarem a defesa. } 15... Kxh7 16. Qxh5+ Kg8 17. Bxg7 { O segundo bispo
+retira o peão de g7. A torre pode passar pela terceira fileira, e a dama cobre as casas
+de fuga. } 17... Kxg7 18. Qg4+ Kh7 19. Rf3 e5 20. Rh3+ Qh6 21. Rxh6+ Kxh6 22. Qd7 {
+Depois da troca forçada da dama pela torre, Lasker ainda ganha o bispo de b7. É esse
+detalhe que dá ganho material concreto à combinação. } 22... Bf6 23. Qxb7 Kg7 24. Rf1
+Rab8 25. Qd7 Rfd8 26. Qg4+ Kf8 27. fxe5 Bg7 28. e6 Rb7 29. Qg6 f6 30. Rxf6+ Bxf6 31.
+Qxf6+ Ke8 32. Qh8+ Ke7 33. Qg7+ Kxe6 34. Qxb7 Rd6 35. Qxa6 d4 36. exd4 cxd4 37. h4 d3
+38. Qxd3 1-0
+
+[Event "Manhattan Chess Club Masters"]
+[Site "Nova York, Estados Unidos"]
+[Date "1918.10.23"]
+[Round "1"]
+[White "José Raúl Capablanca"]
+[Black "Frank Marshall"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "José Raúl Capablanca · Capablanca–Marshall"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov; José Raúl Capablanca"]
+[Source "https://www.chessage.com/famous-games/capablanca-marshall-1918"]
+
+{ Referência de análise: Garry Kasparov; José Raúl Capablanca.
+My Great Predecessors, vol. I, seção The Marshall Counterattack; a leitura de Capablanca sobre o gambito é preservada no artigo.
+https://www.newinchess.com/media/wysiwyg/product_pdf/81012.pdf
+https://en.chessbase.com/post/learn-to-play-the-marshall-attack
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3 d5 {
+Marshall entrega um peão central para acelerar o desenvolvimento e abrir linhas contra o
+roque. Capablanca considerava perigoso o ataque que surge após a aceitação, embora
+confiasse na defesa branca. } 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 Nf6 12. Re1 { A torre
+recua antes que as pretas ganhem novos tempos. Procure como defender sem devolver toda a
+iniciativa. } 12... Bd6 13. h3 Ng4 14. Qf3 Qh4 15. d4 Nxf2 16. Re2 { A torre ganha
+espaço para defender; a dama preta e os bispos ainda controlam a ala do rei. A partida
+agora exige cálculo preciso dos xeques. } 16... Bg4 17. hxg4 Bh2+ 18. Kf1 Bg3 19. Rxf2
+Qh1+ 20. Ke2 Bxf2 21. Bd2 Bh4 22. Qh3 Rae8+ 23. Kd3 Qf1+ 24. Kc2 Bf2 25. Qf3 Qg1 26. Bd5
+c5 27. dxc5 Bxc5 28. b4 Bd6 29. a4 a5 30. axb5 axb4 31. Ra6 bxc3 32. Nxc3 Bb4 33. b6
+Bxc3 34. Bxc3 h6 35. b7 { O peão de b7 obriga a defesa a olhar para a outra ala.
+Capablanca conserva ameaças com peças e peão passado ao mesmo tempo. } 35... Re3 36.
+Bxf7+ 1-0
+
+[Event "Torneio de Baden-Baden"]
+[Site "Baden-Baden, Alemanha"]
+[Date "1925.04.25"]
+[Round "8"]
+[White "Richard Réti"]
+[Black "Alexander Alekhine"]
+[Result "0-1"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Alexander Alekhine · Réti–Alekhine"]
+[Orientation "black"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov"]
+[Source "https://www.chessage.com/famous-games/reti-alekhine-1925"]
+
+{ Referência de análise: Garry Kasparov.
+My Great Predecessors, vol. I, citado na análise comparativa da partida.
+https://chessentials.com/alexander-alekhine-best-games/
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. g3 e5 2. Nf3 e4 3. Nd4 d5 4. d3 exd3 5. Qxd3 Nf6 6. Bg2 Bb4+ 7. Bd2 Bxd2+ 8. Nxd2 O-O
+9. c4 Na6 10. cxd5 Nb4 11. Qc4 Nbxd5 12. N2b3 c6 13. O-O Re8 14. Rfd1 Bg4 15. Rd2 Qc8
+16. Nc5 Bh3 { O bispo muda de diagonal com tempo. O plano preto depende da posição da
+dama e dos cavalos, e Alekhine mantém a possibilidade de repetir a posição nesse trecho.
+} 17. Bf3 Bg4 18. Bg2 Bh3 19. Bf3 Bg4 20. Bh1 h5 21. b4 a6 22. Rc1 h4 23. a4 hxg3 24.
+hxg3 Qc7 25. b5 axb5 26. axb5 Re3 { A torre invade e3 quando o peão de f2 protege a
+entrada em g3. Tomá-la pode abrir a coluna e a diagonal necessárias para um ataque
+direto ao rei. } 27. Nf3 (27. fxe3 Qxg3+ 28. Bg2 Nxe3 {A entrada da dama e do cavalo
+expõe o rei branco.}) 27... cxb5 28. Qxb5 Nc3 { O salto ganha tempo contra as torres e
+prolonga a combinação. Procure a próxima captura com xeque antes de calcular a troca de
+damas. } 29. Qxb7 Qxb7 30. Nxb7 Nxe2+ 31. Kh2 Ne4 32. Rc4 Nxf2 33. Bg2 Be6 34. Rcc2 Ng4+
+35. Kh3 Ne5+ 36. Kh2 Rxf3 { A torre captura em f3 com os cavalos ainda ativos. Vale
+reconstruir a rede de xeques até a retirada final do cavalo. } 37. Rxe2 Ng4+ 38. Kh3
+Ne3+ 39. Kh2 Nxc2 40. Bxf3 Nd4 0-1
+
+[Event "Campeonato Mundial"]
+[Site "Zandvoort, Países Baixos"]
+[Date "1935.12.03"]
+[Round "26"]
+[White "Max Euwe"]
+[Black "Alexander Alekhine"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Max Euwe · A Pérola de Zandvoort"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov; Max Euwe"]
+[Source "https://www.chessage.com/famous-games/pearl-of-zandvoort"]
+
+{ Referência de análise: Garry Kasparov; Max Euwe.
+My Great Predecessors, vol. II; a análise de Kasparov é identificada junto às notas originais de Euwe.
+https://www.chess.com/blog/ddtru/alekhine-vs-euwe-world-chess-championship-1935
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. d4 e6 2. c4 f5 3. g3 Bb4+ 4. Bd2 Be7 5. Bg2 Nf6 6. Nc3 O-O 7. Nf3 Ne4 8. O-O b6 9.
+Qc2 Bb7 10. Ne5 Nxc3 11. Bxc3 Bxg2 12. Kxg2 Qc8 13. d5 d6 14. Nd3 e5 15. Kh1 c6 16. Qb3
+Kh8 17. f4 e4 18. Nb4 c5 19. Nc2 Nd7 20. Ne3 Bf6 { A estrutura parece fechada, mas o
+peão de e4 pode perder apoio. Encontre uma maneira de desorganizar a rede de peças
+pretas. } 21. Nxf5 { Euwe investe um cavalo para recolher os peões centrais. O ganho
+prático é criar alvos que suas peças já estão preparadas para atacar. } 21... Bxc3 22.
+Nxd6 Qb8 23. Nxe4 Bf6 24. Nd2 g5 25. e4 gxf4 26. gxf4 Bd4 27. e5 { O peão que chega a e5
+ganha espaço; e6 pode restringir a defesa e já conta com apoio. } 27... Qe8 28. e6 Rg8
+29. Nf3 Qg6 30. Rg1 { Euwe permite a troca desfavorável de torre por bispo. Os peões
+centrais avançados e a atividade das peças justificam a decisão nesta posição. } 30...
+Bxg1 31. Rxg1 Qf6 32. Ng5 Rg7 33. exd7 Rxd7 34. Qe3 Re7 35. Ne6 Rf8 36. Qe5 Qxe5 37.
+fxe5 Rf5 38. Re1 h6 39. Nd8 Rf2 40. e6 Rd2 41. Nc6 Re8 42. e7 b5 43. Nd8 Kg7 44. Nb7 Kf6
+45. Re6+ Kg5 46. Nd6 Rxe7 47. Ne4+ 1-0
+
+[Event "Torneio AVRO"]
+[Site "Rotterdam, Países Baixos"]
+[Date "1938.11.22"]
+[Round "11"]
+[White "Mikhail Botvinnik"]
+[Black "José Raúl Capablanca"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Mikhail Botvinnik · Botvinnik–Capablanca"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov; Mikhail Botvinnik"]
+[Source "https://www.chessage.com/famous-games/botvinnik-capablanca-1938"]
+
+{ Referência de análise: Garry Kasparov; Mikhail Botvinnik.
+Análise comparativa que identifica notas de Kasparov e Botvinnik; cidade confirmada por Edward Winter.
+https://www.chessworld.net/chessclubs/pgnviewer/annotatedgameviewer.asp?share=20261030055934FgGFnYKNrKNRC3HmMP6x
+https://www.chesshistory.com/winter/extra/avro.html
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 d5 5. a3 Bxc3+ 6. bxc3 c5 7. cxd5 exd5 8. Bd3 O-O 9.
+Ne2 b6 10. O-O Ba6 11. Bxa6 Nxa6 12. Bb2 Qd7 13. a4 Rfe8 14. Qd3 c4 15. Qc2 Nb8 16. Rae1
+Nc6 17. Ng3 Na5 18. f3 { Botvinnik reforça a preparação de e4. A incursão do cavalo
+preto na ala da dama afasta uma peça da região para onde vai o jogo. } 18... Nb3 19. e4
+Qxa4 20. e5 { O centro branco avança mesmo com um peão a menos. A sequência abre
+caminhos para dama, torre e cavalo em torno do rei. } 20... Nd7 21. Qf2 g6 22. f4 f5 23.
+exf6 Nxf6 24. f5 Rxe1 25. Rxe1 Re8 26. Re6 { A torre entra em e6 e sua troca ajuda a
+produzir o peão passado que sustenta a combinação final. } 26... Rxe6 27. fxe6 Kg7 28.
+Qf4 Qe8 29. Qe5 Qe7 30. Ba3 { O bispo desvia a dama de e7. O cavalo pode saltar para h5
+com xeque e o peão de e6 encontra caminho para decidir. } 30... Qxa3 31. Nh5+ gxh5 32.
+Qg5+ Kf8 33. Qxf6+ Kg8 34. e7 Qc1+ 35. Kf2 Qc2+ 36. Kg3 Qd3+ 37. Kh4 Qe4+ 38. Kxh5 Qe2+
+39. Kh4 Qe4+ 40. g4 Qe1+ 41. Kh5 1-0
+
+[Event "Campeonato Mundial"]
+[Site "Moscou, URSS"]
+[Date "1957.03.19"]
+[Round "6"]
+[White "Vasily Smyslov"]
+[Black "Mikhail Botvinnik"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Vasily Smyslov · Smyslov–Botvinnik"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov; Vasily Smyslov"]
+[Source "https://thechesspedia.net/world-championship-matches/botvinnik-smyslov-return-match-1957/"]
+
+{ Referência de análise: Garry Kasparov; Vasily Smyslov.
+Análises identificadas na coluna de Zenón Franco, que compara os comentários de ambos.
+https://www.abc.com.py/edicion-impresa/deportes/smyslov-vs-botvinnik-m6-moscu-1957-95060.html
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Qb3 dxc4 6. Qxc4 O-O 7. e4 Bg4 8. Be3 Nfd7 9.
+O-O-O { Smyslov escolhe o roque grande na variante que leva seu nome. Botvinnik precisa
+buscar contrajogo antes que o centro e os bispos brancos passem a dominar. } 9... Nc6
+10. h3 Bxf3 11. gxf3 Nb6 12. Qc5 f5 { Kasparov valorizou este golpe em f5. Se as pretas
+esperarem, as brancas podem colocar o rei em b1 e consolidar o centro. } 13. Ne2 Qd6 14.
+e5 Qxc5+ { Na análise discutida por Kasparov e Smyslov, ...Qd5 era um recurso mais
+forte. A troca de damas poderia levar a um final com defesa. } (14... Qd5 15. Nc3 Qxc5
+16. dxc5 f4 17. cxb6 fxe3 18. fxe3 Bxe5 {Linha defensiva discutida por Smyslov e
+Kasparov.}) 15. dxc5 Nc4 16. f4 Rfd8 17. Bg2 Nxe3 18. fxe3 Nb4 19. Bxb7 Rab8 20. c6 {
+Smyslov destacou o espaço ganho pelo peão de c6. Nas próximas jogadas ele prende peças
+pretas e permite uma sequência de trocas que ganha material. } 20... Kf7 21. Nd4 e6 22.
+Nb5 Nd5 23. Rxd5 { A torre remove o bloqueador e abre caminho para o cavalo atacar em
+c7. Calcule as trocas até reencontrar a posição do final. } 23... exd5 24. Nxc7 Rdc8 25.
+Bxc8 Rxc8 26. Nxd5 Rxc6+ 27. Kd2 Ke6 28. Nc3 1-0
+
+[Event "Campeonato Mundial"]
+[Site "Moscou, URSS"]
+[Date "1960.03.26"]
+[Round "6"]
+[White "Mikhail Botvinnik"]
+[Black "Mikhail Tal"]
+[Result "0-1"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Mikhail Tal · Botvinnik–Tal"]
+[Orientation "black"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov; Mikhail Tal"]
+[Source "https://www.chessage.com/famous-games/botvinnik-tal-1960-game-6"]
+
+{ Referência de análise: Garry Kasparov; Mikhail Tal.
+My Great Predecessors, vol. II, consultado via Canberra Academy; notas do próprio Tal no livro sobre o match.
+https://canberraacademyofchess.com.au/world-champions-part-two
+https://www.chess.com/blog/SamCopeland/mikhail-tals-explains-his-greatest-game-best-of-the-60s-botvinnik-vs-tal-1960
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. c4 Nf6 2. Nf3 g6 3. g3 Bg7 4. Bg2 O-O 5. d4 d6 6. Nc3 Nbd7 7. O-O e5 8. e4 c6 9. h3
+Qb6 10. d5 cxd5 11. cxd5 Nc5 12. Ne1 Bd7 13. Nd3 Nxd3 14. Qxd3 Rfc8 15. Rb1 Nh5 16. Be3
+Qb4 17. Qe2 Rc4 18. Rfc1 Rac8 19. Kh2 f5 { A ruptura f5 coloca as peças pretas em
+contato com o roque. Antes de sacrificar, Tal já tinha as torres dobradas na coluna c e
+uma dama muito ativa. } 20. exf5 Bxf5 21. Ra1 Nf4 { O cavalo se oferece em f4. Se for
+aceito, o peão de f e a dama ganham tempos contra o rei e contra as peças na segunda
+fileira. } 22. gxf4 exf4 23. Bd2 Qxb2 24. Rab1 f3 25. Rxb2 fxe2 { A dama foi capturada,
+mas o peão chega a e2 e força as brancas a lidar com a ameaça de promoção. O valor das
+peças depende agora de quem conduz as ameaças. } 26. Rb3 Rd4 27. Be1 Be5+ 28. Kg1 Bf4
+29. Nxe2 Rxc1 30. Nxd4 Rxe1+ 31. Bf1 Be4 32. Ne2 Be5 33. f4 Bf6 34. Rxb7 Bxd5 35. Rc7
+Bxa2 36. Rxa7 Bc4 37. Ra8+ Kf7 38. Ra7+ Ke6 39. Ra3 d5 40. Kf2 Bh4+ 41. Kg2 Kd6 42. Ng3
+Bxg3 43. Bxc4 dxc4 44. Kxg3 Kd5 45. Ra7 c3 { O peão de c3, apoiado pelo rei
+centralizado, dá às pretas jogo decisivo. A tática do meio-jogo desembocou num final em
+que o rei participa ativamente. } 46. Rc7 Kd4 47. Rd7+ 0-1
+
+[Event "Campeonato Mundial"]
+[Site "Moscou, URSS"]
+[Date "1966.05.02"]
+[Round "10"]
+[White "Tigran Petrosian"]
+[Black "Boris Spassky"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Tigran Petrosian · Petrosian–Spassky"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov; Mikhail Tal"]
+[Source "https://www.chessage.com/famous-games/petrosian-spassky-1966-game-10"]
+
+{ Referência de análise: Garry Kasparov; Mikhail Tal.
+My Great Predecessors, vol. III, pp. 69–74 na edição Everyman de 2004; notas contemporâneas de Tal em tradução de Douglas Griffin.
+https://share.chessbase.com/SharedGames/share/?p=jD6jvCJY1sQKqKSw5ZfWpBq7V5Olda7Wu6ROzoTKnAJ6e76aomuEVJLphb57FZak
+https://dgriffinchess.wordpress.com/wp-content/uploads/2020/06/petrosian-spassky-10th-match-game-world-championship-moscow-1966.pdf
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. Nf3 Nf6 2. g3 g6 3. c4 Bg7 4. Bg2 O-O 5. O-O Nc6 6. Nc3 d6 7. d4 a6 8. d5 Na5 9. Nd2
+c5 10. Qc2 e5 11. b3 Ng4 12. e4 f5 13. exf5 gxf5 14. Nd1 b5 15. f3 e4 { Spassky rompe no
+centro e tenta acelerar o jogo. Kasparov relaciona esse tipo de abertura de linhas à
+estratégia adotada pelas pretas no match. } 16. Bb2 exf3 17. Bxf3 Bxb2 18. Qxb2 Ne5 19.
+Be2 f4 20. gxf4 Bh3 21. Ne3 { Petrosian permite a captura da torre de f1. A compensação
+vem da atividade das peças menores e dos alvos em torno de f7. } 21... Bxf1 22. Rxf1 Ng6
+23. Bg4 Nxf4 24. Rxf4 { A segunda qualidade elimina o cavalo de f4. O bispo e o cavalo
+brancos ganham casas para atacar o rei. } 24... Rxf4 25. Be6+ Rf7 26. Ne4 Qh4 27. Nxd6
+Qg5+ 28. Kh1 Ra7 29. Bxf7+ Rxf7 30. Qh8+ { O lance decisivo oferece a dama com xeque.
+Calcule a captura pelo rei e encontre o xeque seguinte do cavalo. } 1-0
+
+[Event "Campeonato da URSS"]
+[Site "Leningrado, URSS"]
+[Date "1960.02.20"]
+[Round "16"]
+[White "Boris Spassky"]
+[Black "David Bronstein"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Boris Spassky · Spassky–Bronstein"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Boris Spassky"]
+[Source "https://www.chessage.com/famous-games/spassky-bronstein-1960"]
+
+{ Referência de análise: Boris Spassky.
+Notas do vencedor reunidas por Douglas Griffin, com observações adicionais de Bronstein.
+https://dgriffinchess.wordpress.com/2018/01/05/spasskys-annotations-to-his-famous-win-v-bronstein-27th-ussr-ch-leningrad-1960/
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. e4 e5 2. f4 exf4 3. Nf3 d5 4. exd5 Bd6 5. Nc3 Ne7 6. d4 O-O 7. Bd3 Nd7 8. O-O h6 9.
+Ne4 Nxd5 10. c4 Ne3 { Bronstein ganha um peão em e3, mas precisa levá-lo até a promoção
+antes que as peças brancas se coordenem contra o rei. } 11. Bxe3 fxe3 12. c5 Be7 13. Bc2
+Re8 14. Qd3 e2 { O peão chega a e2. Em vez de se limitar a impedir a promoção, Spassky
+calcula uma ameaça maior sobre f7. } 15. Nd6 Nf8 16. Nxf7 { Spassky permite a promoção
+com captura da torre. O ataque se sustenta pela atividade da dama, dos bispos e dos
+cavalos. } 16... exf1=Q+ 17. Rxf1 Bf5 18. Qxf5 Qd7 19. Qf4 Bf6 20. N3e5 Qe7 21. Bb3 Bxe5
+22. Nxe5+ Kh7 23. Qe4+ { A partida acaba com o xeque da dama. A cobertura de g6 e h7
+pelas peças brancas torna insuficiente a defesa do rei. } 1-0
+
+[Event "Troféu Rosenwald"]
+[Site "Nova York, Estados Unidos"]
+[Date "1956.10.17"]
+[Round "8"]
+[White "Donald Byrne"]
+[Black "Bobby Fischer"]
+[Result "0-1"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Bobby Fischer · A Partida do Século"]
+[Orientation "black"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov"]
+[Source "https://www.chessage.com/famous-games/game-of-the-century"]
+
+{ Referência de análise: Garry Kasparov.
+My Great Predecessors, vol. IV: On Fischer; a resenha do Norsk Sjakkblad identifica a partida.
+https://dnkjuhc6if10z.cloudfront.net/filarkiv/nsf/norsk_sjakkblad/05_nr3.pdf#page=32
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. d4 O-O 5. Bf4 d5 6. Qb3 dxc4 7. Qxc4 c6 8. e4 Nbd7 9.
+Rd1 Nb6 10. Qc5 Bg4 11. Bg5 Na4 { A retirada da defesa de c3 e a abertura da diagonal do
+bispo de g7 são mais importantes para Fischer que as ameaças imediatas à dama. } 12. Qa3
+Nxc3 13. bxc3 Nxe4 14. Bxe7 Qb6 15. Bc4 Nxc3 16. Bc5 Rfe8+ 17. Kf1 Be6 { Depois de
+...Be6, aceite mentalmente a dama e calcule a sequência de xeques. Cada cheque das peças
+menores muda a posição antes que as brancas consigam se reorganizar. } 18. Bxb6 Bxc4+ {
+O bispo captura com xeque e o cavalo entra em e2. A dama branca ficou longe do rei e a
+vantagem material momentânea não ajuda na defesa. } 19. Kg1 Ne2+ 20. Kf1 Nxd4+ 21. Kg1
+Ne2+ 22. Kf1 Nc3+ 23. Kg1 axb6 24. Qb4 Ra4 25. Qxb6 Nxd1 26. h3 Rxa2 27. Kh2 Nxf2 28.
+Re1 Rxe1 29. Qd8+ Bf8 { O bloqueio em f8 põe fim à tentativa de contrajogo. A
+perseguição final ao rei é obra das peças menores em coordenação com a torre. } 30. Nxe1
+Bd5 31. Nf3 Ne4 32. Qb8 b5 33. h4 h5 34. Ne5 Kg7 35. Kg1 Bc5+ 36. Kf1 Ng3+ 37. Ke1 Bb4+
+38. Kd1 Bb3+ 39. Kc1 Ne2+ 40. Kb1 Nc3+ 41. Kc1 Rc2# 0-1
+
+[Event "Olimpíada de Nice, final A"]
+[Site "Nice, França"]
+[Date "1974.06.17"]
+[Round "3"]
+[White "Anatoly Karpov"]
+[Black "Wolfgang Unzicker"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Anatoly Karpov · Karpov–Unzicker"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Anatoly Karpov"]
+[Source "https://share.chessbase.com/SharedGames/game/?p=5SQPg+vJhIzg6l5%2F+kILDqHpK1iHHLxZp2OvFvR8S0w3MqN1yddbpjbpIJtXKu0H"]
+
+{ Referência de análise: Anatoly Karpov.
+Izbrannye partii 1969–77, de Karpov, em tradução de Douglas Griffin; os cabeçalhos seguem a edição ChessBase.
+https://dgriffinchess.wordpress.com/wp-content/uploads/2021/09/karpov-unzicker-21st-olympiad-nice-1974.pdf
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3
+Na5 10. Bc2 c5 11. d4 Qc7 12. Nbd2 Nc6 13. d5 Nd8 14. a4 Rb8 15. axb5 axb5 16. b4 Nb7
+17. Nf1 Bd7 18. Be3 Ra8 19. Qd2 Rfc8 20. Bd3 g6 21. Ng3 Bf8 22. Ra2 c4 23. Bb1 Qd8 { O
+centro fechado permite um plano longo. A coluna a é a única totalmente aberta e as duas
+partes já têm torres prontas para disputá-la. } 24. Ba7 { A colocação do bispo em a7
+interrompe o contato entre as torres adversárias. Karpov ganha tempo para dobrar as
+próprias torres antes de retirar o bispo. } 24... Ne8 25. Bc2 Nc7 26. Rea1 Qe7 27. Bb1
+Be8 28. Ne2 Nd8 29. Nh2 Bg7 30. f4 { Com a ala da dama sob controle, Karpov abre uma
+segunda frente. A posição das peças pretas dificulta uma defesa que cubra os dois lados.
+} 30... f6 31. f5 g5 32. Bc2 Bf7 33. Ng3 Nb7 34. Bd1 h6 35. Bh5 { A manobra do bispo por
+c2 e d1 até h5 pressiona as casas claras. A vantagem é de coordenação, mesmo com
+bastante material ainda no tabuleiro. } 35... Qe8 36. Qd1 Nd8 37. Ra3 Kf8 38. R1a2 Kg8
+39. Ng4 Kf8 40. Ne3 Kg8 41. Bxf7+ Nxf7 42. Qh5 Nd8 43. Qg6 Kf8 44. Nh5 1-0
+
+[Event "Hoogovens Tournament"]
+[Site "Wijk aan Zee, Países Baixos"]
+[Date "1999.01.20"]
+[Round "4"]
+[White "Garry Kasparov"]
+[Black "Veselin Topalov"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Garry Kasparov · A Imortal de Kasparov"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov"]
+[Source "https://www.chessage.com/famous-games/kasparovs-immortal"]
+
+{ Referência de análise: Garry Kasparov.
+Notas do próprio jogador, em estudo disponibilizado no Lichess; referência paralela de Igor Štohl.
+https://lichess.org/study/2dSemwq2
+https://en.chessbase.com/newsroom/post/throwback-thursday-kasparov-wijjk-1999
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5 7. Nge2 Nbd7 8. Bh6 Bxh6 9.
+Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16.
+Rd1 Nb6 17. g3 Kb8 18. Na5 Ba8 19. Bh3 d5 20. Qf4+ Ka7 21. Rhe1 d4 22. Nd5 Nbxd5 23.
+exd5 Qd6 { Topalov centralizou a dama. As brancas dispõem de uma sequência de xeques se
+conseguirem deslocar o rei das casas protegidas na ala da dama. } 24. Rxd4 { A torre é
+oferecida em d4. Kasparov precisa que os xeques mantenham o rei em marcha; uma pausa
+pode dar às pretas tempo para se defender. } 24... cxd4 25. Re7+ Kb6 26. Qxd4+ Kxa5 27.
+b4+ Ka4 28. Qc3 { Em meio à sequência de xeques, a dama recua para c3. Esse lance quieto
+preserva as ameaças contra o rei em a4. } 28... Qxd5 29. Ra7 Bb7 30. Rxb7 Qc4 31. Qxf6
+Kxa3 32. Qxa6+ Kxb4 33. c3+ Kxc3 34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7 { A torre
+se oferece em d7. A captura desvia a torre preta e permite Bxc4, liberando a diagonal
+para a dama alcançar h8. } 37... Rxd7 38. Bxc4 bxc4 39. Qxh8 Rd3 40. Qa8 c3 41. Qa4+ Ke1
+42. f4 f5 43. Kc1 Rd2 44. Qa7 1-0
+
+[Event "Campeonato Mundial clássico"]
+[Site "Brissago, Suíça"]
+[Date "2004.10.18"]
+[Round "14"]
+[White "Vladimir Kramnik"]
+[Black "Peter Lékó"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Vladimir Kramnik · Kramnik–Lékó"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov; Vladimir Kramnik"]
+[Source "https://www.optichess.com/learn/kramnik-leko-2004/"]
+
+{ Referência de análise: Garry Kasparov; Vladimir Kramnik.
+Kasparov contribui com variantes pontuais na reportagem ChessBase; Kramnik comenta o match após a partida.
+https://en.chessbase.com/post/breaking-news-kramnik-wins-to-retain-wch-title
+https://www.chessreporter.com/2004worldchampionship/game_14kramnikvsleko.html
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. h4 h6 5. g4 Bd7 6. Nd2 c5 7. dxc5 e6 8. Nb3 Bxc5 9. Nxc5
+Qa5+ 10. c3 Qxc5 11. Nf3 Ne7 12. Bd3 Nbc6 13. Be3 Qa5 14. Qd2 Ng6 15. Bd4 Nxd4 16. cxd4
+Qxd2+ { Kramnik aceita a troca de damas numa partida que precisava vencer. O rei pode
+participar e as torres brancas entram no final com melhor acesso às colunas. } 17. Kxd2
+Nf4 18. Rac1 h5 19. Rhg1 Bc6 20. gxh5 Nxh5 21. b4 a6 22. a4 { O avanço a4 ameaça b5. Na
+cobertura da ChessBase, Kasparov acrescenta variantes em que as pretas poderiam buscar
+contrajogo com ...Bxa4. } 22... Kd8 (22... Bxa4 {A captura dá às pretas uma forma de
+buscar contrajogo.}) 23. Ng5 Be8 24. b5 Nf4 25. b6 { Em b6, o peão restringe o bispo e o
+rei. A vantagem continua depois da troca de um par de torres. } 25... Nxd3 26. Kxd3 Rc8
+27. Rxc8+ Kxc8 28. Rc1+ Bc6 29. Nxf7 Rxh4 30. Nd6+ { O cavalo em d6 e o peão de b6
+sustentam a atividade da torre. O rei branco ainda consegue marchar para a ala do rei
+enquanto Lékó procura xeques. } 30... Kd8 31. Rg1 Rh3+ 32. Ke2 Ra3 33. Rxg7 Rxa4 34. f4
+Ra2+ 35. Kf3 Ra3+ 36. Kg4 Rd3 37. f5 Rxd4+ 38. Kg5 exf5 39. Kf6 Rg4 40. Rc7 Rh4 41. Nf7+
+1-0
+
+[Event "Tata Steel Masters"]
+[Site "Wijk aan Zee, Países Baixos"]
+[Date "2013.01.15"]
+[Round "4"]
+[White "Levon Aronian"]
+[Black "Viswanathan Anand"]
+[Result "0-1"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Viswanathan Anand · A Imortal de Anand"]
+[Orientation "black"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Viswanathan Anand"]
+[Source "https://www.chessage.com/famous-games/anands-immortal"]
+
+{ Referência de análise: Viswanathan Anand.
+Anand comenta a própria vitória no ChessBase Magazine 153; a apresentação identifica a partida.
+https://en.chessbase.com/newsroom/post/cbm-153--for-profeionals-and-connoieurs-070613?page=0
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 Bd6 9.
+O-O O-O 10. Qc2 Bb7 11. a3 Rc8 12. Ng5 { Aronian ameaça diretamente h7. Anand responde
+no centro, onde pode ganhar tempos sobre a dama e mobilizar o bispo de b7. } 12... c5
+13. Nxh7 Ng4 14. f4 cxd4 15. exd4 Bc5 { O bispo se oferece em c5. A coluna do rei ganha
+importância porque o salto do outro cavalo em e5 pode vir com tempo. } 16. Be2 Nde5 { A
+segunda peça entra no ataque. Para entender a posição, calcule o xeque em d4 antes de
+decidir se as brancas podem ganhar a torre. } 17. Bxg4 Bxd4+ 18. Kh1 Nxg4 19. Nxf8 f5 {
+Anand deixa a torre ser capturada e corta a retirada do cavalo. Dama, bispo e cavalo
+estão voltados para o rei branco; é essa coordenação que decide. } 20. Ng6 Qf6 21. h3
+Qxg6 22. Qe2 Qh5 23. Qd3 Be3 0-1
+
+[Event "Campeonato Mundial"]
+[Site "Dubai, Emirados Árabes Unidos"]
+[Date "2021.12.03"]
+[Round "6"]
+[White "Magnus Carlsen"]
+[Black "Ian Nepomniachtchi"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Magnus Carlsen · Carlsen–Nepomniachtchi"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov e Matthew Sadler"]
+[Source "https://www.chessage.com/famous-games/carlsen-nepomniachtchi-2021-game-6"]
+
+{ Referência de análise: Garry Kasparov e Matthew Sadler.
+Análise em vídeo do Saint Louis Chess Club; análise em PGN de Wesley So publicada pela US Chess.
+https://www.youtube.com/watch?v=xyVZGEFImcQ
+https://new.uschess.org/news/carlsen-wins-sixth-game-world-championship-so-annotates
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. d4 Nf6 2. Nf3 d5 3. g3 e6 4. Bg2 Be7 5. O-O O-O 6. b3 c5 7. dxc5 Bxc5 8. c4 dxc4 9.
+Qc2 Qe7 10. Nbd2 Nc6 11. Nxc4 b5 12. Nce5 Nb4 13. Qb2 Bb7 14. a3 Nc6 15. Nd3 Bb6 16. Bg5
+Rfd8 17. Bxf6 gxf6 18. Rac1 Nd4 19. Nxd4 Bxd4 20. Qa2 Bxg2 21. Kxg2 Qb7+ 22. Kg1 Qe4 23.
+Qc2 a5 24. Rfd1 Kg7 25. Rd2 Rac8 { A decisão sobre c8 leva a um desequilíbrio material
+incomum. O estudo vale pela passagem da dama contra duas torres para finais em que as
+peças conseguem se defender mutuamente. } 26. Qxc8 Rxc8 27. Rxc8 Qd5 28. b4 a4 29. e3
+Be5 30. h4 h5 31. Kh2 Bb2 32. Rc5 Qd6 33. Rd1 Bxa3 34. Rxb5 Qd7 35. Rc5 e5 36. Rc2 Qd5
+37. Rdd2 Qb3 38. Ra2 e4 39. Nc5 Qxb4 40. Nxe4 Qb3 41. Rac2 Bf8 42. Nc5 Qb5 43. Nd3 a3
+44. Nf4 Qa5 45. Ra2 Bb4 46. Rd3 Kh6 47. Rd1 Qa4 48. Rda1 Bd6 49. Kg1 Qb3 50. Ne2 Qd3 51.
+Nd4 Kh7 52. Kh2 Qe4 53. Rxa3 Qxh4+ 54. Kg1 Qe4 55. Ra4 Be5 56. Ne2 Qc2 57. R1a2 Qb3 58.
+Kg2 Qd5+ 59. f3 Qd1 60. f4 Bc7 61. Kf2 Bb6 62. Ra1 Qb3 63. Re4 Kg7 64. Re8 f5 65. Raa8
+Qb4 66. Rac8 Ba5 67. Rc1 Bb6 68. Re5 Qb3 69. Re8 Qd5 70. Rcc8 Qh1 71. Rc1 Qd5 72. Rb1
+Ba7 73. Re7 Bc5 74. Re5 Qd3 75. Rb7 Qc2 76. Rb5 Ba7 77. Ra5 Bb6 78. Rab5 Ba7 79. Rxf5
+Qd3 80. Rxf7+ Kxf7 81. Rb7+ Kg6 82. Rxa7 { Carlsen liquida material e chega a torre e
+cavalo contra dama. A conversão depende de proteger os peões dos xeques, com o rei e a
+torre próximos. } 82... Qd5 83. Ra6+ Kh7 84. Ra1 Kg6 85. Nd4 Qb7 86. Ra2 Qh1 87. Ra6+
+Kf7 88. Nf3 Qb1 89. Rd6 Kg7 90. Rd5 Qa2+ 91. Rd2 Qb1 92. Re2 Qb6 93. Rc2 Qb1 94. Nd4 Qh1
+95. Rc7+ Kf6 96. Rc6+ Kf7 97. Nf3 Qb1 98. Ng5+ Kg7 99. Ne6+ Kf7 100. Nd4 Qh1 101. Rc7+
+Kf6 102. Nf3 Qb1 103. Rd7 Qb2+ 104. Rd2 Qb1 105. Ng1 Qb4 106. Rd1 Qb3 107. Rd6+ Kg7 108.
+Rd4 Qb2+ 109. Ne2 Qb1 110. e4 { O avanço de e4 altera o final. A maioria dos xeques da
+dama precisa agora concorrer com a ameaça progressiva dos peões ligados. } 110... Qh1
+111. Rd7+ Kg8 112. Rd4 Qh2+ 113. Ke3 h4 114. gxh4 Qh3+ 115. Kd2 Qxh4 116. Rd3 Kf8 117.
+Rf3 Qd8+ 118. Ke3 Qa5 119. Kf2 Qa7+ 120. Re3 Qd7 121. Ng3 Qd2+ 122. Kf3 Qd1+ 123. Re2
+Qb3+ 124. Kg2 Qb7 125. Rd2 Qb3 126. Rd5 Ke7 127. Re5+ Kf7 128. Rf5+ Ke8 129. e5 Qa2+
+130. Kh3 Qe6 131. Kh4 Qh6+ 132. Nh5 Qh7 133. e6 Qg6 134. Rf7 Kd8 135. f5 Qg1 136. Ng7 {
+O cavalo avança com apoio dos peões e bloqueia caminhos de defesa. Compare com a posição
+de cem lances atrás para ver como a vantagem foi construída. } 1-0
+
+[Event "Campeonato Mundial, desempate rápido"]
+[Site "Astana, Cazaquistão"]
+[Date "2023.04.30"]
+[Round "4"]
+[White "Ian Nepomniachtchi"]
+[Black "Ding Liren"]
+[Result "0-1"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Ding Liren · Nepomniachtchi–Ding"]
+[Orientation "black"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Ding Liren; Elshan Moradiabadi"]
+[Source "https://lichess.org/study/46lbOGuJ/5RZgEymC"]
+
+{ Referência de análise: Ding Liren; Elshan Moradiabadi.
+Declarações de Ding na cobertura da FIDE, acompanhadas da análise lance a lance do GM Moradiabadi.
+https://www.fide.com/ding-liren-makes-history-becoming-world-champion/
+https://lichess.org/study/46lbOGuJ/5RZgEymC
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. d3 b5 7. Bb3 d6 8. a4 Bd7 9. h3
+O-O 10. Be3 Na5 11. Ba2 bxa4 12. Nc3 Rb8 13. Bb1 Qe8 14. b3 c5 15. Nxa4 Nc6 16. Nc3 a5
+17. Nd2 Be6 18. Nc4 d5 19. exd5 Nxd5 20. Bd2 Nxc3 21. Bxc3 Bxc4 22. bxc4 Bd8 23. Bd2 Bc7
+24. c3 f5 25. Re1 Rd8 26. Ra2 Qg6 27. Qe2 Qd6 28. g3 Rde8 29. Qf3 e4 { Ding escolhe
+complicar com a ruptura central. O avanço cria atividade, mas também abre linhas para a
+dama branca: calcule os recursos dos dois lados. } 30. dxe4 Ne5 31. Qg2 Nd3 32. Bxd3
+Qxd3 33. exf5 Rxe1+ 34. Bxe1 Qxc4 35. Ra1 Rxf5 36. Bd2 h6 37. Qc6 Rf7 38. Re1 Kh7 39.
+Be3 Be5 40. Qe8 Bxc3 41. Rc1 Rf6 42. Qd7 Qe2 43. Qd5 Bb4 44. Qe4+ Kg8 45. Qd5+ Kh7 46.
+Qe4+ Rg6 { Ding interpõe a torre e evita repetir. As pretas ainda têm peões passados na
+ala da dama, capazes de criar ameaças se os xeques cessarem. } 47. Qf5 c4 48. h4 Qd3 { A
+dama chega a d3 com ameaças concretas sobre as peças e a ala da dama. O controle do
+tempo é decisivo para os peões de a e c. } 49. Qf3 Rf6 50. Qg4 c3 51. Rd1 Qg6 52. Qc8
+Rc6 53. Qa8 Rd6 54. Rxd6 Qxd6 55. Qe4+ Qg6 56. Qc4 Qb1+ 57. Kh2 a4 58. Bd4 a3 59. Qc7
+Qg6 60. Qc4 c2 { O peão chega a c2. Para segurá-lo, a dama branca terá menos liberdade
+para dar xeques ou conter o peão de a. } 61. Be3 Bd6 62. Kg2 h5 63. Kf1 Be5 64. g4 hxg4
+65. h5 Qf5 66. Qd5 g3 67. f4 a2 68. Qxa2 Bxf4 0-1
+
+[Event "Campeonato Mundial"]
+[Site "Singapura"]
+[Date "2024.12.12"]
+[Round "14"]
+[White "Ding Liren"]
+[Black "Gukesh Dommaraju"]
+[Result "0-1"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Gukesh Dommaraju · Ding–Gukesh"]
+[Orientation "black"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Gukesh Dommaraju; Joel Benjamin"]
+[Source "https://www.chessage.com/famous-games/ding-gukesh-2024-game-14"]
+
+{ Referência de análise: Gukesh Dommaraju; Joel Benjamin.
+Declarações de Gukesh na cobertura da FIDE, acompanhadas das anotações do GM Joel Benjamin.
+https://www.fide.com/fide-world-championship-game-14-gukesh-d-claims-title/
+https://new.uschess.org/2024-fide-world-championship
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. Nf3 d5 2. g3 c5 3. Bg2 Nc6 4. d4 e6 5. O-O cxd4 6. Nxd4 Nge7 7. c4 Nxd4 8. Qxd4 Nc6
+9. Qd1 d4 10. e3 Bc5 11. exd4 Bxd4 12. Nc3 O-O 13. Nb5 Bb6 14. b3 a6 15. Nc3 Bd4 16. Bb2
+e5 17. Qd2 Be6 18. Nd5 b5 19. cxb5 axb5 20. Nf4 exf4 21. Bxc6 Bxb2 22. Qxb2 Rb8 23. Rfd1
+Qb6 24. Bf3 fxg3 25. hxg3 b4 26. a4 bxa3 27. Rxa3 g6 28. Qd4 Qb5 29. b4 Qxb4 30. Qxb4
+Rxb4 31. Ra8 Rxa8 32. Bxa8 { Depois da troca de torres, cada lado tem bispo e torre com
+peões em alas diferentes. Gukesh mantém peças e peões ativos para criar decisões
+difíceis. } 32... g5 33. Bd5 Bf5 34. Rc1 Kg7 35. Rc7 Bg6 36. Rc4 Rb1+ 37. Kg2 Re1 38.
+Rb4 h5 39. Ra4 Re5 40. Bf3 Kh6 41. Kg1 Re6 42. Rc4 g4 43. Bd5 Rd6 44. Bb7 Kg5 45. f3 f5
+46. fxg4 hxg4 47. Rb4 Bf7 48. Kf2 Rd2+ 49. Kg1 Kf6 50. Rb6+ Kg5 51. Rb4 Be6 52. Ra4 Rb2
+53. Ba8 Kf6 54. Rf4 Ke5 { O rei preto chega a e5 e passa a apoiar o avanço na ala do
+rei. Aqui o detalhe decisivo do próximo lance é a casa para onde o rei branco será
+atraído. } 55. Rf2 { Gukesh percebeu que a troca de torres permitia forçar a troca de
+bispos em d5. Antes de avançar, calcule o final de peões até a entrada do rei preto. }
+55... Rxf2 56. Kxf2 Bd5 { O bispo se interpõe em d5. Depois da troca, o rei preto fica à
+frente e a maioria na ala do rei decide. } 57. Bxd5 Kxd5 58. Ke3 Ke5 0-1
+
+[Event "Campeonato Mundial FIDE, final"]
+[Site "Las Vegas, Estados Unidos"]
+[Date "1999.08.22"]
+[Round "1"]
+[White "Vladimir Akopian"]
+[Black "Alexander Khalifman"]
+[Result "0-1"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Alexander Khalifman · Akopian–Khalifman"]
+[Orientation "black"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Michael Rohde"]
+[Source "https://www.chessworld.net/alexander-khalifman.asp"]
+
+{ Referência de análise: Michael Rohde.
+Comentários ao vivo do GM Rohde no arquivo da US Chess; a rodada desta edição identifica a análise.
+https://www.uschess.org/archive/news/world99/games/
+https://www.uschess.org/archive/news/world99/results_day21.html
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. Nf3 Nf6 2. c4 g6 3. b4 Bg7 4. Bb2 O-O 5. g3 d6 6. Bg2 e5 7. d3 Nh5 8. Nc3 f5 9. O-O
+Nc6 10. b5 Ne7 11. e4 c5 12. bxc6 bxc6 13. c5 d5 14. exd5 cxd5 15. Qb3 e4 { O avanço
+central abre a grande diagonal do bispo de g7. As brancas precisam calcular as trocas
+antes de capturar em e4. } 16. dxe4 fxe4 17. Nxe4 Bxb2 18. Qxb2 dxe4 { As pretas ganham
+uma peça, mas ainda precisam deter o peão passado da coluna c. Esse é o núcleo do longo
+final descrito na cobertura da US Chess. } 19. Ng5 Bf5 20. Nxe4 Rb8 21. Qc3 Nd5 22. Qa3
+Bxe4 23. Bxe4 Nhf6 24. Bf3 Qc7 25. Rac1 Ne7 26. c6 Nf5 27. Qc3 Rbc8 28. Rfe1 Qg7 29.
+Rcd1 Rc7 30. Re6 h5 31. Qe5 Kh7 32. h3 Ng8 33. Qe4 Nf6 34. Qe5 Ng8 35. Qe4 Rf6 36. Rxf6
+Nxf6 37. Qb4 Qe7 38. Qb8 Nd6 39. g4 hxg4 40. hxg4 Nf7 41. Kg2 Kg7 42. Re1 Qd8 43. Qb2
+Ng5 44. Re3 Qd6 45. Qa3 Qxa3 { A troca de damas reduz o risco de xeques contra o rei
+preto. No final, as peças menores podem se concentrar no bloqueio de c6. } 46. Rxa3 Kf7
+47. Be2 Ne6 48. Ra4 Nd5 49. Bf3 Ne7 50. Kg3 Kf6 51. Rc4 Ke5 52. Rc1 Nd4 53. Re1+ Kf6 54.
+Bg2 Nexc6 { O cavalo elimina o peão passado. A vantagem material pode finalmente ser
+usada para atacar o rei branco. } 55. f4 Ne7 56. Bf1 Rc3+ 57. Kg2 Nc2 0-1
+
+[Event "Campeonato Mundial FIDE, final"]
+[Site "Moscou, Rússia"]
+[Date "2002.01.16"]
+[Round "1"]
+[White "Ruslan Ponomariov"]
+[Black "Vasyl Ivanchuk"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Ruslan Ponomariov · Ponomariov–Ivanchuk"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Gregory Serper; Leontxo García"]
+[Source "https://lichess.org/VdoQyCgh"]
+
+{ Referência de análise: Gregory Serper; Leontxo García.
+O GM Serper discute a posição de abandono; García analisou a partida inteira no El País.
+https://www.chess.com/article/view/do-not-learn-this-chess
+https://elpais.com/diario/2002/01/17/deportes/1011222006_850215.html
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 dxe4 5. Nxe4 Be7 6. Bxf6 Bxf6 7. Nf3 O-O 8. Qd2 Be7
+9. O-O-O Qd5 10. Nc3 Qa5 11. a3 { O peão em a3 limita o uso de b4 pela dama e pelo bispo
+adversários. García destacou a ideia como melhora prática em relação a precedentes da
+posição. } 11... Nd7 12. Kb1 Qb6 13. Qe3 Nf6 14. Ne5 { O cavalo chega a e5 com peças
+prontas para apoiá-lo. Observe como a dama e a torre de e1 pressionam o centro enquanto
+a ala da dama preta fica lenta. } 14... Rd8 15. Bc4 Bd7 16. Bb3 Be8 17. Rhe1 Bf8 18. g4
+Nd5 19. Qf3 c6 20. Ne4 { O cavalo de e4 se soma ao ataque. Em posições de roques
+opostos, vale comparar o tempo que cada lado leva para criar uma primeira ameaça
+concreta. } 20... Qc7 21. c4 Ne7 22. Ng5 Nc8 23. c5 { Ivanchuk abandonou aqui. Serper
+usa a posição para discutir quão cedo é razoável desistir, mesmo diante de várias
+ameaças e sob pressão de match. } 1-0
+
+[Event "Campeonato Mundial FIDE, desempate rápido"]
+[Site "Trípoli, Líbia"]
+[Date "2004.07.13"]
+[Round "1"]
+[White "Michael Adams"]
+[Black "Rustam Kasimdzhanov"]
+[Result "0-1"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Rustam Kasimdzhanov · Adams–Kasimdzhanov"]
+[Orientation "black"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Garry Kasparov"]
+[Source "https://en.chessbase.com/post/fide-wcc-r7-7-rustam-kasimdzhanov-is-world-champion"]
+
+{ Referência de análise: Garry Kasparov.
+Observações pontuais ao vivo registradas pela ChessBase, que indica a natureza informal das atribuições.
+https://en.chessbase.com/post/fide-wcc-r7-7-rustam-kasimdzhanov-is-world-champion
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. e4 c5 2. Nf3 Nc6 3. Bb5 d6 4. O-O Bd7 5. Re1 Nf6 6. c3 a6 7. Ba4 b5 8. Bc2 Rc8 9. a4
+g6 10. axb5 axb5 11. d4 cxd4 12. cxd4 Bg4 13. Nc3 b4 14. Ne2 Bg7 15. d5 Bxf3 16. gxf3
+Ne5 17. Ba4+ Nfd7 18. Nd4 O-O 19. f4 Nc4 20. Nc6 Rxc6 21. dxc6 Nc5 22. Qe2 Nb6 23. Bb5
+Nb3 24. Ra6 { Adams podia manter a pressão com outra casa para a torre. A cobertura ao
+vivo mostra como a defesa preta foi ganhando tempos após a retirada do cavalo para a8. }
+24... Nd4 25. Qd3 Na8 26. Ra4 Nc7 27. Rxb4 Qb8 28. Rxd4 { Kasparov apontou 28.Be3 como
+uma maneira mais forte de conduzir a vantagem branca. A captura jogada entrega a
+iniciativa mais cedo do que parece. } (28. Be3 Ndxb5 29. Ra1 d5 30. exd5 Rd8 {Início da
+alternativa sugerida por Kasparov na transmissão.}) 28... Bxd4 29. Qxd4 { Kasparov ainda
+considerou 29.Bc4 como chance de manter mais pressão, antes que a dama preta encontrasse
+b5. } 29... Qxb5 30. f5 Rc8 31. Bh6 Ne8 32. e5 Rxc6 33. exd6 Rxd6 34. Qe5 Qxe5 35. Rxe5
+Rd7 36. Rc5 f6 37. fxg6 hxg6 38. Be3 Rb7 39. Bd4 Kf7 40. Kg2 Nd6 41. Bc3 e5 42. Ra5 Nc4
+43. Ra1 Rb6 44. b4 Nd6 45. Rb1 Ke6 46. Bd2 f5 47. Be3 Rb7 48. Bc5 Ne4 49. Rd1 Rc7 50.
+Bb6 Rc6 51. Ba7 Ra6 52. Be3 f4 53. Bc1 Ra4 54. Re1 Kf5 55. Bb2 Rxb4 { Ao eliminar o peão
+de b4, as pretas deixam as brancas procurando um último recurso tático. O avanço com
+xeque em f3 encerra as chances. } 56. Bxe5 f3+ 57. Kxf3 Kxe5 58. Kg4 Kf6 59. f4 Nf2+ 60.
+Kg3 Nd3 0-1
+
+[Event "Campeonato Mundial"]
+[Site "Sófia, Bulgária"]
+[Date "2010.04.24"]
+[Round "1"]
+[White "Veselin Topalov"]
+[Black "Viswanathan Anand"]
+[Result "1-0"]
+[StudyName "Um presente do SavorChess"]
+[ChapterName "Veselin Topalov · Topalov–Anand"]
+[Orientation "white"]
+[Annotator "SavorChess · notas editoriais"]
+[AnalysisSource "Viswanathan Anand; Michał Krasenkow"]
+[Source "https://classicchess.com/events/wcc-2010-anand-topalov/games/"]
+
+{ Referência de análise: Viswanathan Anand; Michał Krasenkow.
+Anand explicou a falha de preparação; o GM Krasenkow anotou a partida para o ChessBase Magazine 136.
+https://en.wikipedia.org/wiki/World_Chess_Championship_2010#Game_1,_Topalov%E2%80%93Anand,_1%E2%80%930
+https://shop.chessbase.com/en/products/chessbase_magazin_136
+Os comentários deste capítulo são notas originais em português. A referência identifica a análise publicada ou, quando indicado, uma contribuição pontual. }
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Bc4 c5 8. Ne2 Nc6 9.
+Be3 O-O 10. O-O Na5 11. Bd3 b6 12. Qd2 e5 13. Bh6 cxd4 14. Bxg7 Kxg7 15. cxd4 exd4 16.
+Rac1 Qd6 17. f4 { O avanço f4 prepara f5 e ganha espaço para o ataque. Às pretas,
+interessa manter o próprio rei com rotas de fuga enquanto contestam o centro. } 17... f6
+18. f5 Qe5 19. Nf4 g5 20. Nh5+ Kg8 21. h4 h6 22. hxg5 hxg5 23. Rf3 Kf7 { Anand explicou
+depois que se confundiu na ordem da preparação. A ideia de jogar ...Bd7 primeiro muda a
+coordenação das peças no momento de defender. } (23... Bd7 {O desenvolvimento do bispo
+estava previsto antes de deslocar o rei.}) 24. Nxf6 { O cavalo se oferece para expor o
+rei. A subida da torre por h3 vem com ameaça antes que as pretas consigam defender a
+terceira fileira. } 24... Kxf6 25. Rh3 Rg8 26. Rh6+ Kf7 27. Rh7+ Ke8 28. Rcc7 { A
+segunda torre entra em c7. O bispo e as torres mantêm a perseguição mesmo que a dama
+preta capture no centro. } 28... Kd8 29. Bb5 Qxe4 30. Rxc8+ 1-0
