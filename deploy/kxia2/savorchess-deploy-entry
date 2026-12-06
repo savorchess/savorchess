@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Installed as /usr/local/bin/savorchess-deploy-entry. It is the forced command of the
+# GitHub deploy key in ~deploykxia/.ssh/authorized_keys, so that key can only ask for
+#   deploy <vX.Y.Z> <40-hex-commit>      or      status
+set -euo pipefail
+
+command_line=${SSH_ORIGINAL_COMMAND:-}
+if [[ $command_line =~ ^deploy\ (v[0-9]+\.[0-9]+\.[0-9]+)\ ([0-9a-f]{40})$ ]]; then
+  exec sudo -n /usr/local/sbin/savorchess-deploy "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
+elif [[ $command_line == status ]]; then
+  exec sudo -n /usr/local/sbin/savorchess-deploy --status
+fi
+echo "Command not allowed." >&2
+exit 64

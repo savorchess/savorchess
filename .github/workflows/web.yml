@@ -59,6 +59,8 @@ jobs:
           test -s dist/stockfish-19-lite-single.js
           test -s dist/stockfish-19-lite-single.wasm
           test -s landing/assets/icon.png
+      - name: Check deploy scripts
+        run: for script in deploy/kxia2/*; do bash -n "$script"; done
       - name: Build delivery package
         if: github.ref == 'refs/heads/main'
         run: |
