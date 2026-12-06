@@ -59,18 +59,32 @@ export function loadSavedGame(game: ParsedGame): ParsedGame {
   return game;
 }
 
+function openTutorial(game: ParsedGame, session: StudySession): StudySession {
+  const tutorial = /^Tutorial ([123]) ·/.exec(game.chapterName ?? '')?.[1];
+  if (!tutorial || !/^\[Annotator "SavorChess · tutorial"\]\r?$/m.test(game.pgn)) return session;
+
+  session.method = tutorial === '1' ? 'guess_the_move' : 'sorcerer';
+  const { sorcerer } = session;
+  if (tutorial === '3' && sorcerer.phase === 'first_pass' && !sorcerer.firstPass && !sorcerer.markedPlies.length) {
+    // Older copies start in the default mode and have not reached Kasparov's exercise.
+    sorcerer.phase = 'second_pass';
+    sorcerer.markedPlies = [47]; // 24.Rxd4
+  }
+  return session;
+}
+
 export function loadSession(game: ParsedGame): StudySession {
   let legacy: string | null = null;
   try {
     const savedPgn = studyStorage().getItem(workspaceKey(PGN_PREFIX + game.id));
     const study = savedPgn && savedPgn.trim() !== game.pgn && readStudyPgn(savedPgn);
-    if (study) return { ...study, gameId: game.id };
+    if (study) return openTutorial(game, { ...study, gameId: game.id });
     legacy = studyStorage().getItem(workspaceKey(LEGACY_PREFIX + game.id));
   } catch {
     // The open PGN may contain the study even when local storage is unavailable.
   }
   const imported = readStudyPgn(game.pgn);
-  if (imported) return { ...imported, gameId: game.id };
+  if (imported) return openTutorial(game, { ...imported, gameId: game.id });
 
   const defaults = createEmptySession(game.id);
   const pgnNotes = readPgnGameNotes(game.pgn);
@@ -79,12 +93,12 @@ export function loadSession(game: ParsedGame): StudySession {
       const legacyData = { ...defaults, ...JSON.parse(legacy), gameId: game.id } as StudySession;
       const session = { ...legacyData, ...mergeGameNotes(legacyData, pgnNotes) };
       saveSession(game, session);
-      return session;
+      return openTutorial(game, session);
     } catch {
       // If a legacy session is unreadable, the PGN annotations can still be opened.
     }
   }
-  return { ...defaults, ...pgnNotes };
+  return openTutorial(game, { ...defaults, ...pgnNotes });
 }
 
 export function saveSession(game: ParsedGame, session: StudySession): boolean {
