@@ -7,7 +7,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 # Disposable staging cluster using a Unix socket in a private directory.
 benchmark=${1:-}
 case "$benchmark" in
-  '') state_dir=${SAVORCHESS_LOCAL_DB_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/savorchess-portal} ;;
+  '') state_dir=${SAVORCHESS_LOCAL_DB_DIR:-$PWD/interno/portal-local} ;;
   --quick-load-test|--full-load-test|--carga-rapida|--carga-completa)
     mkdir -p -- "$PWD/.carga"
     state_dir=$(mktemp -d "$PWD/.carga/run.XXXXXX")
@@ -16,7 +16,6 @@ case "$benchmark" in
     ;;
   *) printf 'Unknown option: %s\n' "$benchmark" >&2; exit 2 ;;
 esac
-db_dir=$state_dir/data
 db_port=55432
 db_name=savorchess_dev
 admin=savor_setup_local
@@ -26,6 +25,8 @@ if [[ ! -O "$state_dir" || $(stat -c '%a' "$state_dir") != 700 ]]; then
   printf 'Use a data directory you own with mode 700: %s\n' "$state_dir" >&2
   exit 1
 fi
+state_dir=$(cd -- "$state_dir" && pwd -P)
+db_dir=$state_dir/data
 if [[ ! -s "$db_dir/PG_VERSION" ]]; then
   initdb -D "$db_dir" -U "$admin" --encoding=UTF8 --auth-local=trust --auth-host=scram-sha-256
 fi
