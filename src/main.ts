@@ -66,7 +66,15 @@ function showSessionBar(): void {
 async function boot(): Promise<void> {
   const appRoot = document.getElementById('app');
   if (!appRoot) return;
-  await initLanguage();
+  const entry = new URL(location.href);
+  const giftLanguage = entry.pathname === '/portal/' && entry.searchParams.get('gift-language');
+  const giftStudy = entry.pathname === '/portal/' ? entry.searchParams.get('gift-study') ?? undefined : undefined;
+  if (isLanguage(giftLanguage)) {
+    await setLanguage(giftLanguage);
+    entry.searchParams.delete('gift-language');
+    entry.searchParams.delete('gift-study');
+    history.replaceState(history.state, '', entry);
+  } else await initLanguage();
   if (location.pathname === '/portal/') {
     const account = await readAccount().catch(() => undefined);
     if (account === undefined) { location.replace('/landing/?auth=unavailable'); return; }
@@ -98,7 +106,7 @@ async function boot(): Promise<void> {
     window.addEventListener('pageshow', (event) => { if (event.persisted) void checkSession(); });
   } else showSessionBar();
 
-  startApp(appRoot);
+  startApp(appRoot, giftStudy);
 }
 
 void boot();

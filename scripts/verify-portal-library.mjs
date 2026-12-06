@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { registerHooks } from 'node:module';
 import { Readable } from 'node:stream';
 import { createAuthRoutes } from '../server/auth.mjs';
-import { createLibraryRoutes } from '../server/library.mjs';
+import { createLibraryRoutes, saveLocalGift } from '../server/library.mjs';
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -43,9 +43,9 @@ function response() {
     end(body) { this.body = body ?? ''; },
   };
 }
-const runAuth = async (handler, path, method = 'GET', cookie) => {
+const runAuth = async (handler, path, method = 'GET', cookie, requestOrigin = origin) => {
   const res = response();
-  assert.equal(await handler({ method, url: path, headers: { host, origin, cookie } }, res), true);
+  assert.equal(await handler({ method, url: path, headers: { host: new URL(requestOrigin).host, origin: requestOrigin, cookie } }, res), true);
   return res;
 };
 const start = await runAuth(auth(), '/auth/lichess');
@@ -53,9 +53,27 @@ const loginCookie = start.headers['Set-Cookie'][0].split(';')[0];
 const state = new URL(start.headers.Location).searchParams.get('state');
 const callback = '/auth/lichess/callback?code=example&state=' + state;
 const loggedIn = await runAuth(auth(), callback, 'GET', loginCookie);
+assert.equal(loggedIn.headers.Location, '/portal/');
 const sessionCookie = loggedIn.headers['Set-Cookie'][1].split(';')[0];
 assert.equal((await runAuth(auth(), callback, 'GET', loginCookie)).headers.Location, '/landing/?auth=invalid');
 assert.deepEqual(JSON.parse((await runAuth(auth(), '/auth/session', 'GET', sessionCookie)).body), { ...first, library: true });
+
+const localOrigin = 'http://127.0.0.1:4173';
+const localAuth = createAuthRoutes({ origin: localOrigin, allowLocal: true, store: durable, fetcher: lichess });
+const localStart = await runAuth(localAuth, '/auth/lichess', 'GET', undefined, localOrigin);
+const localLoginCookie = localStart.headers['Set-Cookie'][0].split(';')[0];
+const localState = new URL(localStart.headers.Location).searchParams.get('state');
+const localLogin = await runAuth(localAuth, '/auth/lichess/callback?code=example&state=' + localState, 'GET', localLoginCookie, localOrigin);
+assert.equal(localLogin.headers.Location, '/presente/');
+const localSessionCookie = localLogin.headers['Set-Cookie'][1].split(';')[0];
+const localSignInWithSession = await runAuth(localAuth, '/auth/lichess', 'GET', localSessionCookie, localOrigin);
+assert.equal(localSignInWithSession.headers.Location, '/presente/');
+let servedLibrary = false;
+await localAuth({
+  method: 'GET', url: '/portal/',
+  headers: { host: new URL(localOrigin).host, cookie: localSessionCookie },
+}, response(), () => { servedLibrary = true; });
+assert.equal(servedLibrary, true);
 
 const catalogs = new Map();
 const chapters = new Map();
@@ -90,6 +108,40 @@ const store = {
   },
 };
 const routes = createLibraryRoutes({ origin, sessionFor: auth().sessionFor, store });
+
+const portugueseGift = randomUUID();
+const englishGift = randomUUID();
+assert.equal(store.saveCatalog(portugueseGift, {
+  revision: '0', studies: [{ id: randomUUID(), name: 'Study 1', chapters: [] }],
+}).status, 200);
+const firstGift = await saveLocalGift(store, portugueseGift, 'pt');
+assert.equal(firstGift.status, 200);
+const englishResults = await Promise.all([
+  saveLocalGift(store, englishGift, 'en'), saveLocalGift(store, englishGift, 'en'),
+]);
+assert.equal(englishResults[0].status, 200);
+assert.deepEqual(englishResults[0], englishResults[1]);
+assert.equal(store.catalog(portugueseGift).studies.length, 1);
+assert.equal(store.catalog(englishGift).studies.length, 1);
+const original = store.catalog(portugueseGift).studies[0];
+const secondGift = await saveLocalGift(store, portugueseGift, 'en');
+assert.equal(secondGift.status, 200);
+assert.notEqual(firstGift.studyId, secondGift.studyId);
+assert.deepEqual(store.catalog(portugueseGift).studies[0], original);
+assert.equal(store.catalog(portugueseGift).studies.length, 2);
+assert.deepEqual(await saveLocalGift(store, portugueseGift, 'pt'), firstGift);
+assert.deepEqual(await saveLocalGift(store, portugueseGift, 'en'), secondGift);
+for (const [studyId, locale, studyName] of [
+  [firstGift.studyId, 'A Imortal', 'Um presente do SavorChess'],
+  [secondGift.studyId, 'The Immortal Game', 'A gift from SavorChess'],
+]) {
+  const study = store.catalog(portugueseGift).studies.find(({ id }) => id === studyId);
+  assert.equal(study.name, studyName);
+  assert.equal(study.chapters.length, 3);
+  const [opening] = study.chapters;
+  assert.ok(opening.name.includes(locale));
+  assert.ok(store.chapter(portugueseGift, opening.id).pgn.includes(studyName));
+}
 
 let cookie = sessionCookie;
 let available = true;

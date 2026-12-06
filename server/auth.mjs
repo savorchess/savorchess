@@ -58,6 +58,7 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
     throw new Error('SAVORCHESS_ORIGIN must be an HTTPS origin without a path or trailing slash.');
   }
   const secure = publicOrigin?.protocol === 'https:';
+  const afterLogin = local ? '/presente/' : PORTAL;
   const loginCookie = secure ? '__Host-savorchess-oauth' : 'savorchess-oauth';
   const sessionCookie = secure ? '__Host-savorchess-session' : 'savorchess-session';
   const logins = new Map();
@@ -122,7 +123,7 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
       }
     } else if (path === '/auth/lichess') {
       if (session) {
-        redirect(res, PORTAL);
+        redirect(res, afterLogin);
         return true;
       }
       await storage.removeLogin(loginId);
@@ -182,7 +183,7 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
         await storage.removeSession(sessionId);
         const freshId = randomId();
         if (!await storage.saveSession(freshId, { id, username }, SESSION_SECONDS)) throw new Error('Session limit');
-        redirect(res, PORTAL, [...cookies, cookie(sessionCookie, freshId, SESSION_SECONDS, secure)]);
+        redirect(res, afterLogin, [...cookies, cookie(sessionCookie, freshId, SESSION_SECONDS, secure)]);
       } catch {
         redirect(res, `${LANDING}?auth=unavailable`, cookies);
       }

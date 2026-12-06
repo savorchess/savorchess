@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Um presente do SavorChess · A gift from SavorChess</title>
+    <link rel="icon" href="/landing/assets/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/landing/styles.css">
+    <style>
+      main {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: var(--pad);
+      }
+
+      .gift {
+        width: min(100%, 62rem);
+        padding: clamp(1.5rem, 5vw, 4rem);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .gift .brand-intro {
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin: 0 0 2rem;
+      }
+
+      .gift .brand-mark {
+        width: clamp(3.5rem, 12vw, 5rem);
+        height: auto;
+        border-radius: var(--radius-sm);
+      }
+
+      .gift .brand-name {
+        font-size: clamp(1.6rem, 6vw, 2.8rem);
+        line-height: 1.15;
+      }
+
+      .gift-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1.5rem;
+      }
+
+      .gift h1, .gift h2 {
+        margin: 0.85rem 0 0;
+        font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+        line-height: 1.3;
+      }
+
+      .gift p {
+        margin: 0.45rem 0 0;
+        color: var(--muted);
+      }
+
+      .gift button {
+        width: 100%;
+        padding: 0.65rem 0.9rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--bg-2);
+        color: var(--text);
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .gift button:hover, .gift button:focus-visible {
+        border-color: var(--accent);
+      }
+
+      .gift .preview-note { margin-top: 1.5rem; font-size: 0.875rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="bg-board" aria-hidden="true"></div>
+    <main>
+      <div class="gift">
+        <div class="brand brand-intro">
+          <img class="brand-mark" src="/landing/assets/icon.png" alt="" width="80" height="80">
+          <span class="brand-name">Savor<span class="brand-accent">Chess</span></span>
+        </div>
+        <form class="gift-options" action="/presente/pt" method="post" aria-labelledby="prompt-pt prompt-en">
+          <section lang="pt-BR">
+            <button type="submit" formaction="/presente/pt" aria-describedby="prompt-pt">Português</button>
+            <h1>Um presente do SavorChess</h1>
+            <p id="prompt-pt">Em que idioma você quer receber seu estudo de boas-vindas?</p>
+          </section>
+          <section lang="en">
+            <button type="submit" formaction="/presente/en" aria-describedby="prompt-en">English</button>
+            <h2>A gift from SavorChess</h2>
+            <p id="prompt-en">Which language would you like for your welcome study?</p>
+          </section>
+        </form>
+        <p class="preview-note">Teste local com os três tutoriais. <span lang="en">/ Local test with the three tutorials.</span></p>
+      </div>
+    </main>
+  </body>
+</html>
