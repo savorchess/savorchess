@@ -14,11 +14,11 @@
   },
   "dependencies": {
     "@lichess-org/chessground": "^10.5.0",
-    "chessops": "^0.15.1",
+    "chessops": "^0.15.2",
     "postgres": "3.4.7",
     "snabbdom": "^3.6.2",
     "stockfish": "19.0.1",
-    "ws": "^8.23.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "typescript": "^5.7.0",
