@@ -4,7 +4,16 @@ SavorChess is a web portal for studying chess games with PGN, Guess the Move, an
 
 ## Run the portal locally
 
-Use Node.js 22, npm, and the PostgreSQL 18 tools (`psql`, `initdb`, and `pg_ctl`). From the repository root, run:
+Requirements: Node.js 22, npm, and the PostgreSQL 18 tools (`psql`, `initdb`, and `pg_ctl`). The local test uses about 1 GB of RAM and a few hundred MB of disk; `npm ci` and the build take a few minutes on a small machine.
+
+| System | Install PostgreSQL 18 |
+|---|---|
+| Ubuntu / Debian | `sudo apt-get install -y postgresql-18`, then `export PATH=/usr/lib/postgresql/18/bin:$PATH` (`initdb` and `pg_ctl` are not on the default `PATH`) |
+| Fedora | `sudo dnf install -y postgresql-server` (the three tools are already on the `PATH`; no need to initialize or start the system service) |
+
+The Ubuntu/Debian package also starts a system PostgreSQL service on port 5432. It does not interfere: the script uses its own cluster on port 55432, through a Unix socket in a private directory.
+
+From the repository root, run:
 
 ```sh
 npm ci
@@ -13,6 +22,10 @@ bash scripts/start-local-portal.sh
 ```
 
 Open `http://127.0.0.1:4173/landing/`. The script creates a dedicated test database and applies the migrations. To use an existing PostgreSQL instance or deploy the portal over HTTPS, follow the manual setup instructions. [Portal setup](server/db/README.md)
+
+The portal listens only on `127.0.0.1`. To open it from another computer (for example, when it runs in a virtual machine), forward the same port over SSH: `ssh -L 4173:127.0.0.1:4173 user@host`. Keep local port 4173: the Lichess OAuth client id includes the port, so another local port can break the login return.
+
+If Firefox shows "Secure Connection Failed", the portal is not at fault: it speaks plain `http://` locally. Type `http://127.0.0.1:4173/landing/` in full, or use a private window, because the browser may be completing the address as `https://`.
 
 ## Build and deployment
 
