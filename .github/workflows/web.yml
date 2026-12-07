@@ -69,7 +69,7 @@ jobs:
           tar -czf "delivery/$package_name" dist landing server package.json package-lock.json LICENSE THIRD-PARTY-NOTICES.md
           cd delivery
           sha256sum "$package_name" > "$package_name.sha256"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: github.ref == 'refs/heads/main'
         with:
           name: savorchess-web-${{ github.sha }}
