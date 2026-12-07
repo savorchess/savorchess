@@ -231,27 +231,12 @@ Sorcerer's Moves stage: second pass} 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "Wilhelm Steinitz · Steinitz–von Bardeleben"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov"]
 [Source "https://www.chessage.com/famous-games/steinitz-von-bardeleben-1895"]
 
-{ Analysis reference: Garry Kasparov.
-My Great Predecessors, vol. I; reference to the analysis of this game.
-https://ajedrezlatitudsur.wordpress.com/2025/08/15/partidas-memorables-william-steinitz-vs-curt-von-bardeleben-hastings-1895/
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 d5 8. exd5 Nxd5
-9. O-O Be6 10. Bg5 Be7 11. Bxd5 Bxd5 12. Nxd5 Qxd5 13. Bxe7 Nxe7 14. Re1 f6 15. Qe2 Qd7
-16. Rac1 c6 { Black spends a tempo on the queenside. Black still has to deal with the
-pin on e7 and get the king out of the center. This is a good moment to calculate an
-immediate opening of lines. } (16... Kf7 { The king steps out of the pin and makes it
-easier for the rooks to coordinate. }) 17. d5 { The pawn clears d4 for the knight. Its
-destination is e6, from where it joins the attack with tempo. } 17... cxd5 18. Nd4 Kf7
-19. Ne6 Rhc8 20. Qg4 g6 21. Ng5+ Ke8 22. Rxe7+ { The rook has to give check immediately.
-If White gave up the move, the queen on g4 and the first rank would be threatened.
-Capturing the rook on e7 also allows a forced reply. } 22... Kf8 (22... Qxe7 23. Rxc8+
-Rxc8 24. Qxc8+ Qd8 25. Qxd8+ Kxd8 { The ending leaves White a knight up. }) 23. Rf7+ Kg8
-24. Rg7+ Kh8 25. Rxh7+ { The game score ends here. The mating sequence Steinitz showed
-after the game should be read as analysis. } 1-0
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 d5 8. exd5 Nxd5 9.
+O-O Be6 10. Bg5 Be7 11. Bxd5 Bxd5 12. Nxd5 Qxd5 13. Bxe7 Nxe7 14. Re1 f6 15. Qe2 Qd7 16.
+Rac1 c6 17. d5 cxd5 18. Nd4 Kf7 19. Ne6 Rhc8 20. Qg4 g6 21. Ng5+ Ke8 22. Rxe7+ Kf8 23.
+Rf7+ Kg8 24. Rg7+ Kh8 25. Rxh7+ 1-0
 
 [Event "Amsterdam Tournament"]
 [Site "Amsterdam, Netherlands"]
@@ -263,27 +248,14 @@ after the game should be read as analysis. } 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "Emanuel Lasker · Lasker–Bauer"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov"]
 [Source "https://www.chessage.com/famous-games/lasker-bauer-1889"]
 
-{ Analysis reference: Garry Kasparov.
-My Great Predecessors, vol. I; reference to the notes on the game.
-https://chessforallages.blogspot.com/2006/?hl=en&m=0
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. f4 d5 2. e3 Nf6 3. b3 e6 4. Bb2 Be7 5. Bd3 b6 6. Nf3 Bb7 7. Nc3 Nbd7 8. O-O O-O 9.
-Ne2 c5 10. Ng3 Qc7 11. Ne5 Nxe5 12. Bxe5 Qc6 13. Qe2 a6 14. Nh5 Nxh5 { The capture on h5
-leaves the white queen ready to reach the kingside. Before looking at the next move,
-calculate how to remove the two pawns that shelter the castled king. } 15. Bxh7+ { The
-first bishop opens the h-file and drags the king out. Notice that the queen arrives with
-check, leaving Black no time to regroup the defense. } 15... Kxh7 16. Qxh5+ Kg8 17. Bxg7
-{ The second bishop removes the pawn on g7. The rook can swing along the third rank, and
-the queen covers the escape squares. } 17... Kxg7 18. Qg4+ Kh7 19. Rf3 e5 20. Rh3+ Qh6
-21. Rxh6+ Kxh6 22. Qd7 { After the forced trade of the queen for a rook, Lasker still
-wins the bishop on b7. That detail is what gives the combination concrete material gain.
-} 22... Bf6 23. Qxb7 Kg7 24. Rf1 Rab8 25. Qd7 Rfd8 26. Qg4+ Kf8 27. fxe5 Bg7 28. e6 Rb7
-29. Qg6 f6 30. Rxf6+ Bxf6 31. Qxf6+ Ke8 32. Qh8+ Ke7 33. Qg7+ Kxe6 34. Qxb7 Rd6 35. Qxa6
-d4 36. exd4 cxd4 37. h4 d3 38. Qxd3 1-0
+1. f4 d5 2. e3 Nf6 3. b3 e6 4. Bb2 Be7 5. Bd3 b6 6. Nf3 Bb7 7. Nc3 Nbd7 8. O-O O-O 9. Ne2
+c5 10. Ng3 Qc7 11. Ne5 Nxe5 12. Bxe5 Qc6 13. Qe2 a6 14. Nh5 Nxh5 15. Bxh7+ Kxh7 16. Qxh5+
+Kg8 17. Bxg7 Kxg7 18. Qg4+ Kh7 19. Rf3 e5 20. Rh3+ Qh6 21. Rxh6+ Kxh6 22. Qd7 Bf6 23. Qxb7
+Kg7 24. Rf1 Rab8 25. Qd7 Rfd8 26. Qg4+ Kf8 27. fxe5 Bg7 28. e6 Rb7 29. Qg6 f6 30. Rxf6+
+Bxf6 31. Qxf6+ Ke8 32. Qh8+ Ke7 33. Qg7+ Kxe6 34. Qxb7 Rd6 35. Qxa6 d4 36. exd4 cxd4 37.
+h4 d3 38. Qxd3 1-0
 
 [Event "Manhattan Chess Club Masters"]
 [Site "New York, United States"]
@@ -295,28 +267,13 @@ d4 36. exd4 cxd4 37. h4 d3 38. Qxd3 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "José Raúl Capablanca · Capablanca–Marshall"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov; José Raúl Capablanca"]
 [Source "https://www.chessage.com/famous-games/capablanca-marshall-1918"]
 
-{ Analysis reference: Garry Kasparov; José Raúl Capablanca.
-My Great Predecessors, vol. I, section The Marshall Counterattack; Capablanca's reading of the gambit is preserved in the article.
-https://www.newinchess.com/media/wysiwyg/product_pdf/81012.pdf
-https://en.chessbase.com/post/learn-to-play-the-marshall-attack
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3 d5 {
-Marshall gives up a central pawn to speed up his development and open lines against the
-castled king. Capablanca considered the attack that arises after accepting the gambit
-dangerous, although he trusted White's defense. } 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5
-Nf6 12. Re1 { The rook retreats before Black gains new tempi. Look for a way to defend
-without handing back all the initiative. } 12... Bd6 13. h3 Ng4 14. Qf3 Qh4 15. d4 Nxf2
-16. Re2 { The rook gains room to defend; the black queen and bishops still control the
-kingside. The game now demands precise calculation of the checks. } 16... Bg4 17. hxg4
-Bh2+ 18. Kf1 Bg3 19. Rxf2 Qh1+ 20. Ke2 Bxf2 21. Bd2 Bh4 22. Qh3 Rae8+ 23. Kd3 Qf1+ 24.
-Kc2 Bf2 25. Qf3 Qg1 26. Bd5 c5 27. dxc5 Bxc5 28. b4 Bd6 29. a4 a5 30. axb5 axb4 31. Ra6
-bxc3 32. Nxc3 Bb4 33. b6 Bxc3 34. Bxc3 h6 35. b7 { The pawn on b7 forces the defense to
-look at the other wing. Capablanca keeps threats going with both pieces and a passed
-pawn at the same time. } 35... Re3 36. Bxf7+ 1-0
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3 d5 9. exd5
+Nxd5 10. Nxe5 Nxe5 11. Rxe5 Nf6 12. Re1 Bd6 13. h3 Ng4 14. Qf3 Qh4 15. d4 Nxf2 16. Re2 Bg4
+17. hxg4 Bh2+ 18. Kf1 Bg3 19. Rxf2 Qh1+ 20. Ke2 Bxf2 21. Bd2 Bh4 22. Qh3 Rae8+ 23. Kd3
+Qf1+ 24. Kc2 Bf2 25. Qf3 Qg1 26. Bd5 c5 27. dxc5 Bxc5 28. b4 Bd6 29. a4 a5 30. axb5 axb4
+31. Ra6 bxc3 32. Nxc3 Bb4 33. b6 Bxc3 34. Bxc3 h6 35. b7 Re3 36. Bxf7+ 1-0
 
 [Event "Baden-Baden Tournament"]
 [Site "Baden-Baden, Germany"]
@@ -328,28 +285,14 @@ pawn at the same time. } 35... Re3 36. Bxf7+ 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "Alexander Alekhine · Réti–Alekhine"]
 [Orientation "black"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov"]
 [Source "https://www.chessage.com/famous-games/reti-alekhine-1925"]
 
-{ Analysis reference: Garry Kasparov.
-My Great Predecessors, vol. I, cited in the comparative analysis of the game.
-https://chessentials.com/alexander-alekhine-best-games/
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
 1. g3 e5 2. Nf3 e4 3. Nd4 d5 4. d3 exd3 5. Qxd3 Nf6 6. Bg2 Bb4+ 7. Bd2 Bxd2+ 8. Nxd2 O-O
-9. c4 Na6 10. cxd5 Nb4 11. Qc4 Nbxd5 12. N2b3 c6 13. O-O Re8 14. Rfd1 Bg4 15. Rd2 Qc8
-16. Nc5 Bh3 { The bishop changes diagonals with tempo. Black's plan depends on the
-placement of the queen and knights, and Alekhine keeps the option of repeating the
-position in this stretch. } 17. Bf3 Bg4 18. Bg2 Bh3 19. Bf3 Bg4 20. Bh1 h5 21. b4 a6 22.
-Rc1 h4 23. a4 hxg3 24. hxg3 Qc7 25. b5 axb5 26. axb5 Re3 { The rook invades e3 while the
-pawn on f2 guards the entry on g3. Taking it may open the file and the diagonal needed
-for a direct attack on the king. } 27. Nf3 (27. fxe3 Qxg3+ 28. Bg2 Nxe3 { The arrival of
-the queen and the knight exposes the white king. }) 27... cxb5 28. Qxb5 Nc3 { The jump
-gains time against the rooks and prolongs the combination. Look for the next capture
-with check before calculating the queen trade. } 29. Qxb7 Qxb7 30. Nxb7 Nxe2+ 31. Kh2
-Ne4 32. Rc4 Nxf2 33. Bg2 Be6 34. Rcc2 Ng4+ 35. Kh3 Ne5+ 36. Kh2 Rxf3 { The rook captures
-on f3 with the knights still active. It is worth reconstructing the net of checks up to
-the knight's final retreat. } 37. Rxe2 Ng4+ 38. Kh3 Ne3+ 39. Kh2 Nxc2 40. Bxf3 Nd4 0-1
+9. c4 Na6 10. cxd5 Nb4 11. Qc4 Nbxd5 12. N2b3 c6 13. O-O Re8 14. Rfd1 Bg4 15. Rd2 Qc8 16.
+Nc5 Bh3 17. Bf3 Bg4 18. Bg2 Bh3 19. Bf3 Bg4 20. Bh1 h5 21. b4 a6 22. Rc1 h4 23. a4 hxg3
+24. hxg3 Qc7 25. b5 axb5 26. axb5 Re3 27. Nf3 cxb5 28. Qxb5 Nc3 29. Qxb7 Qxb7 30. Nxb7
+Nxe2+ 31. Kh2 Ne4 32. Rc4 Nxf2 33. Bg2 Be6 34. Rcc2 Ng4+ 35. Kh3 Ne5+ 36. Kh2 Rxf3 37.
+Rxe2 Ng4+ 38. Kh3 Ne3+ 39. Kh2 Nxc2 40. Bxf3 Nd4 0-1
 
 [Event "World Championship"]
 [Site "Zandvoort, Netherlands"]
@@ -361,27 +304,15 @@ the knight's final retreat. } 37. Rxe2 Ng4+ 38. Kh3 Ne3+ 39. Kh2 Nxc2 40. Bxf3 N
 [StudyName "A gift from SavorChess"]
 [ChapterName "Max Euwe · The Zandvoort Pearl"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov; Max Euwe"]
 [Source "https://www.chessage.com/famous-games/pearl-of-zandvoort"]
 
-{ Analysis reference: Garry Kasparov; Max Euwe.
-My Great Predecessors, vol. II; Kasparov's analysis is identified alongside Euwe's original notes.
-https://www.chess.com/blog/ddtru/alekhine-vs-euwe-world-chess-championship-1935
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. d4 e6 2. c4 f5 3. g3 Bb4+ 4. Bd2 Be7 5. Bg2 Nf6 6. Nc3 O-O 7. Nf3 Ne4 8. O-O b6 9.
-Qc2 Bb7 10. Ne5 Nxc3 11. Bxc3 Bxg2 12. Kxg2 Qc8 13. d5 d6 14. Nd3 e5 15. Kh1 c6 16. Qb3
-Kh8 17. f4 e4 18. Nb4 c5 19. Nc2 Nd7 20. Ne3 Bf6 { The structure looks closed, but the
-pawn on e4 may lose its support. Find a way to disrupt Black's web of pieces. } 21. Nxf5
-{ Euwe invests a knight to collect the central pawns. The practical gain is to create
-targets that his pieces are already prepared to attack. } 21... Bxc3 22. Nxd6 Qb8 23.
-Nxe4 Bf6 24. Nd2 g5 25. e4 gxf4 26. gxf4 Bd4 27. e5 { The pawn arriving on e5 gains
-space; e6 can restrict the defense and already has support. } 27... Qe8 28. e6 Rg8 29.
-Nf3 Qg6 30. Rg1 { Euwe allows the unfavorable trade of a rook for a bishop. The advanced
-central pawns and the activity of his pieces justify the decision in this position. }
-30... Bxg1 31. Rxg1 Qf6 32. Ng5 Rg7 33. exd7 Rxd7 34. Qe3 Re7 35. Ne6 Rf8 36. Qe5 Qxe5
-37. fxe5 Rf5 38. Re1 h6 39. Nd8 Rf2 40. e6 Rd2 41. Nc6 Re8 42. e7 b5 43. Nd8 Kg7 44. Nb7
-Kf6 45. Re6+ Kg5 46. Nd6 Rxe7 47. Ne4+ 1-0
+1. d4 e6 2. c4 f5 3. g3 Bb4+ 4. Bd2 Be7 5. Bg2 Nf6 6. Nc3 O-O 7. Nf3 Ne4 8. O-O b6 9. Qc2
+Bb7 10. Ne5 Nxc3 11. Bxc3 Bxg2 12. Kxg2 Qc8 13. d5 d6 14. Nd3 e5 15. Kh1 c6 16. Qb3 Kh8
+17. f4 e4 18. Nb4 c5 19. Nc2 Nd7 20. Ne3 Bf6 21. Nxf5 Bxc3 22. Nxd6 Qb8 23. Nxe4 Bf6 24.
+Nd2 g5 25. e4 gxf4 26. gxf4 Bd4 27. e5 Qe8 28. e6 Rg8 29. Nf3 Qg6 30. Rg1 Bxg1 31. Rxg1
+Qf6 32. Ng5 Rg7 33. exd7 Rxd7 34. Qe3 Re7 35. Ne6 Rf8 36. Qe5 Qxe5 37. fxe5 Rf5 38. Re1 h6
+39. Nd8 Rf2 40. e6 Rd2 41. Nc6 Re8 42. e7 b5 43. Nd8 Kg7 44. Nb7 Kf6 45. Re6+ Kg5 46. Nd6
+Rxe7 47. Ne4+ 1-0
 
 [Event "AVRO Tournament"]
 [Site "Rotterdam, Netherlands"]
@@ -393,27 +324,14 @@ Kf6 45. Re6+ Kg5 46. Nd6 Rxe7 47. Ne4+ 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "Mikhail Botvinnik · Botvinnik–Capablanca"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov; Mikhail Botvinnik"]
 [Source "https://www.chessage.com/famous-games/botvinnik-capablanca-1938"]
 
-{ Analysis reference: Garry Kasparov; Mikhail Botvinnik.
-Comparative analysis that identifies notes by Kasparov and Botvinnik; city confirmed by Edward Winter.
-https://www.chessworld.net/chessclubs/pgnviewer/annotatedgameviewer.asp?share=20261030055934FgGFnYKNrKNRC3HmMP6x
-https://www.chesshistory.com/winter/extra/avro.html
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
 1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 d5 5. a3 Bxc3+ 6. bxc3 c5 7. cxd5 exd5 8. Bd3 O-O 9.
 Ne2 b6 10. O-O Ba6 11. Bxa6 Nxa6 12. Bb2 Qd7 13. a4 Rfe8 14. Qd3 c4 15. Qc2 Nb8 16. Rae1
-Nc6 17. Ng3 Na5 18. f3 { Botvinnik reinforces the preparation of e4. The black knight's
-foray on the queenside takes a piece away from the area where the play is heading. }
-18... Nb3 19. e4 Qxa4 20. e5 { White's center advances even a pawn down. The sequence
-opens paths for the queen, rook, and knight around the king. } 20... Nd7 21. Qf2 g6 22.
-f4 f5 23. exf6 Nxf6 24. f5 Rxe1 25. Rxe1 Re8 26. Re6 { The rook enters on e6 and its
-trade helps produce the passed pawn that supports the final combination. } 26... Rxe6
-27. fxe6 Kg7 28. Qf4 Qe8 29. Qe5 Qe7 30. Ba3 { The bishop deflects the queen from e7.
-The knight can jump to h5 with check, and the pawn on e6 finds a way to decide the game.
-} 30... Qxa3 31. Nh5+ gxh5 32. Qg5+ Kf8 33. Qxf6+ Kg8 34. e7 Qc1+ 35. Kf2 Qc2+ 36. Kg3
-Qd3+ 37. Kh4 Qe4+ 38. Kxh5 Qe2+ 39. Kh4 Qe4+ 40. g4 Qe1+ 41. Kh5 1-0
+Nc6 17. Ng3 Na5 18. f3 Nb3 19. e4 Qxa4 20. e5 Nd7 21. Qf2 g6 22. f4 f5 23. exf6 Nxf6 24.
+f5 Rxe1 25. Rxe1 Re8 26. Re6 Rxe6 27. fxe6 Kg7 28. Qf4 Qe8 29. Qe5 Qe7 30. Ba3 Qxa3 31.
+Nh5+ gxh5 32. Qg5+ Kf8 33. Qxf6+ Kg8 34. e7 Qc1+ 35. Kf2 Qc2+ 36. Kg3 Qd3+ 37. Kh4 Qe4+
+38. Kxh5 Qe2+ 39. Kh4 Qe4+ 40. g4 Qe1+ 41. Kh5 1-0
 
 [Event "World Championship"]
 [Site "Moscow, USSR"]
@@ -425,29 +343,12 @@ Qd3+ 37. Kh4 Qe4+ 38. Kxh5 Qe2+ 39. Kh4 Qe4+ 40. g4 Qe1+ 41. Kh5 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "Vasily Smyslov · Smyslov–Botvinnik"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov; Vasily Smyslov"]
 [Source "https://thechesspedia.net/world-championship-matches/botvinnik-smyslov-return-match-1957/"]
 
-{ Analysis reference: Garry Kasparov; Vasily Smyslov.
-Analyses identified in Zenón Franco's column, which compares the comments of both.
-https://www.abc.com.py/edicion-impresa/deportes/smyslov-vs-botvinnik-m6-moscu-1957-95060.html
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
 1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Qb3 dxc4 6. Qxc4 O-O 7. e4 Bg4 8. Be3 Nfd7 9.
-O-O-O { Smyslov chooses queenside castling in the variation that bears his name.
-Botvinnik has to seek counterplay before White's center and bishops take over. } 9...
-Nc6 10. h3 Bxf3 11. gxf3 Nb6 12. Qc5 f5 { Kasparov valued this blow on f5. If Black
-waits, White can put the king on b1 and consolidate the center. } 13. Ne2 Qd6 14. e5
-Qxc5+ { In the analysis discussed by Kasparov and Smyslov, ...Qd5 was a stronger
-resource. A queen trade could lead to an ending in which Black has to defend. } (14...
-Qd5 15. Nc3 Qxc5 16. dxc5 f4 17. cxb6 fxe3 18. fxe3 Bxe5 { A defensive line discussed by
-Smyslov and Kasparov. }) 15. dxc5 Nc4 16. f4 Rfd8 17. Bg2 Nxe3 18. fxe3 Nb4 19. Bxb7
-Rab8 20. c6 { Smyslov pointed out the space gained by the pawn on c6. In the next moves
-it ties down black pieces and allows a sequence of trades that wins material. } 20...
-Kf7 21. Nd4 e6 22. Nb5 Nd5 23. Rxd5 { The rook removes the blocker and clears the way
-for the knight to attack on c7. Calculate the trades until you reach the position of the
-ending again. } 23... exd5 24. Nxc7 Rdc8 25. Bxc8 Rxc8 26. Nxd5 Rxc6+ 27. Kd2 Ke6 28.
-Nc3 1-0
+O-O-O Nc6 10. h3 Bxf3 11. gxf3 Nb6 12. Qc5 f5 13. Ne2 Qd6 14. e5 Qxc5+ 15. dxc5 Nc4 16. f4
+Rfd8 17. Bg2 Nxe3 18. fxe3 Nb4 19. Bxb7 Rab8 20. c6 Kf7 21. Nd4 e6 22. Nb5 Nd5 23. Rxd5
+exd5 24. Nxc7 Rdc8 25. Bxc8 Rxc8 26. Nxd5 Rxc6+ 27. Kd2 Ke6 28. Nc3 1-0
 
 [Event "World Championship"]
 [Site "Moscow, USSR"]
@@ -459,30 +360,15 @@ Nc3 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "Mikhail Tal · Botvinnik–Tal"]
 [Orientation "black"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov; Mikhail Tal"]
 [Source "https://www.chessage.com/famous-games/botvinnik-tal-1960-game-6"]
 
-{ Analysis reference: Garry Kasparov; Mikhail Tal.
-My Great Predecessors, vol. II, consulted via Canberra Academy; Tal's own notes in his book on the match.
-https://canberraacademyofchess.com.au/world-champions-part-two
-https://www.chess.com/blog/SamCopeland/mikhail-tals-explains-his-greatest-game-best-of-the-60s-botvinnik-vs-tal-1960
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. c4 Nf6 2. Nf3 g6 3. g3 Bg7 4. Bg2 O-O 5. d4 d6 6. Nc3 Nbd7 7. O-O e5 8. e4 c6 9. h3
-Qb6 10. d5 cxd5 11. cxd5 Nc5 12. Ne1 Bd7 13. Nd3 Nxd3 14. Qxd3 Rfc8 15. Rb1 Nh5 16. Be3
-Qb4 17. Qe2 Rc4 18. Rfc1 Rac8 19. Kh2 f5 { The f5 break brings the black pieces into
-contact with the castled king. Before sacrificing, Tal already had his rooks doubled on
-the c-file and a very active queen. } 20. exf5 Bxf5 21. Ra1 Nf4 { The knight offers
-itself on f4. If it is accepted, the f-pawn and the queen gain tempi against the king
-and against the pieces on the second rank. } 22. gxf4 exf4 23. Bd2 Qxb2 24. Rab1 f3 25.
-Rxb2 fxe2 { The queen has been captured, but the pawn reaches e2 and forces White to
-deal with the threat of promotion. The value of the pieces now depends on who is driving
-the threats. } 26. Rb3 Rd4 27. Be1 Be5+ 28. Kg1 Bf4 29. Nxe2 Rxc1 30. Nxd4 Rxe1+ 31. Bf1
-Be4 32. Ne2 Be5 33. f4 Bf6 34. Rxb7 Bxd5 35. Rc7 Bxa2 36. Rxa7 Bc4 37. Ra8+ Kf7 38. Ra7+
-Ke6 39. Ra3 d5 40. Kf2 Bh4+ 41. Kg2 Kd6 42. Ng3 Bxg3 43. Bxc4 dxc4 44. Kxg3 Kd5 45. Ra7
-c3 { The pawn on c3, supported by the centralized king, gives Black a decisive game. The
-middlegame tactics have led into an ending in which the king takes an active part. } 46.
-Rc7 Kd4 47. Rd7+ 0-1
+1. c4 Nf6 2. Nf3 g6 3. g3 Bg7 4. Bg2 O-O 5. d4 d6 6. Nc3 Nbd7 7. O-O e5 8. e4 c6 9. h3 Qb6
+10. d5 cxd5 11. cxd5 Nc5 12. Ne1 Bd7 13. Nd3 Nxd3 14. Qxd3 Rfc8 15. Rb1 Nh5 16. Be3 Qb4
+17. Qe2 Rc4 18. Rfc1 Rac8 19. Kh2 f5 20. exf5 Bxf5 21. Ra1 Nf4 22. gxf4 exf4 23. Bd2 Qxb2
+24. Rab1 f3 25. Rxb2 fxe2 26. Rb3 Rd4 27. Be1 Be5+ 28. Kg1 Bf4 29. Nxe2 Rxc1 30. Nxd4
+Rxe1+ 31. Bf1 Be4 32. Ne2 Be5 33. f4 Bf6 34. Rxb7 Bxd5 35. Rc7 Bxa2 36. Rxa7 Bc4 37. Ra8+
+Kf7 38. Ra7+ Ke6 39. Ra3 d5 40. Kf2 Bh4+ 41. Kg2 Kd6 42. Ng3 Bxg3 43. Bxc4 dxc4 44. Kxg3
+Kd5 45. Ra7 c3 46. Rc7 Kd4 47. Rd7+ 0-1
 
 [Event "World Championship"]
 [Site "Moscow, USSR"]
@@ -494,26 +380,12 @@ Rc7 Kd4 47. Rd7+ 0-1
 [StudyName "A gift from SavorChess"]
 [ChapterName "Tigran Petrosian · Petrosian–Spassky"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov; Mikhail Tal"]
 [Source "https://www.chessage.com/famous-games/petrosian-spassky-1966-game-10"]
 
-{ Analysis reference: Garry Kasparov; Mikhail Tal.
-My Great Predecessors, vol. III, pp. 69–74 in the 2004 Everyman edition; contemporary notes by Tal in Douglas Griffin's translation.
-https://share.chessbase.com/SharedGames/share/?p=jD6jvCJY1sQKqKSw5ZfWpBq7V5Olda7Wu6ROzoTKnAJ6e76aomuEVJLphb57FZak
-https://dgriffinchess.wordpress.com/wp-content/uploads/2020/06/petrosian-spassky-10th-match-game-world-championship-moscow-1966.pdf
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. Nf3 Nf6 2. g3 g6 3. c4 Bg7 4. Bg2 O-O 5. O-O Nc6 6. Nc3 d6 7. d4 a6 8. d5 Na5 9. Nd2
-c5 10. Qc2 e5 11. b3 Ng4 12. e4 f5 13. exf5 gxf5 14. Nd1 b5 15. f3 e4 { Spassky breaks
-in the center and tries to speed up the game. Kasparov links this kind of line-opening
-to the strategy Black adopted in the match. } 16. Bb2 exf3 17. Bxf3 Bxb2 18. Qxb2 Ne5
-19. Be2 f4 20. gxf4 Bh3 21. Ne3 { Petrosian allows the capture of the rook on f1. The
-compensation comes from the activity of the minor pieces and the targets around f7. }
-21... Bxf1 22. Rxf1 Ng6 23. Bg4 Nxf4 24. Rxf4 { The second exchange removes the knight
-on f4. The white bishop and knight gain squares from which to attack the king. } 24...
-Rxf4 25. Be6+ Rf7 26. Ne4 Qh4 27. Nxd6 Qg5+ 28. Kh1 Ra7 29. Bxf7+ Rxf7 30. Qh8+ { The
-decisive move offers the queen with check. Calculate the capture by the king and find
-the knight's next check. } 1-0
+1. Nf3 Nf6 2. g3 g6 3. c4 Bg7 4. Bg2 O-O 5. O-O Nc6 6. Nc3 d6 7. d4 a6 8. d5 Na5 9. Nd2 c5
+10. Qc2 e5 11. b3 Ng4 12. e4 f5 13. exf5 gxf5 14. Nd1 b5 15. f3 e4 16. Bb2 exf3 17. Bxf3
+Bxb2 18. Qxb2 Ne5 19. Be2 f4 20. gxf4 Bh3 21. Ne3 Bxf1 22. Rxf1 Ng6 23. Bg4 Nxf4 24. Rxf4
+Rxf4 25. Be6+ Rf7 26. Ne4 Qh4 27. Nxd6 Qg5+ 28. Kh1 Ra7 29. Bxf7+ Rxf7 30. Qh8+ 1-0
 
 [Event "USSR Championship"]
 [Site "Leningrad, USSR"]
@@ -525,24 +397,12 @@ the knight's next check. } 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "Boris Spassky · Spassky–Bronstein"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Boris Spassky"]
 [Source "https://www.chessage.com/famous-games/spassky-bronstein-1960"]
 
-{ Analysis reference: Boris Spassky.
-The winner's notes collected by Douglas Griffin, with additional remarks by Bronstein.
-https://dgriffinchess.wordpress.com/2018/01/05/spasskys-annotations-to-his-famous-win-v-bronstein-27th-ussr-ch-leningrad-1960/
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. e4 e5 2. f4 exf4 3. Nf3 d5 4. exd5 Bd6 5. Nc3 Ne7 6. d4 O-O 7. Bd3 Nd7 8. O-O h6 9.
-Ne4 Nxd5 10. c4 Ne3 { Bronstein wins a pawn on e3, but he needs to carry it all the way
-to promotion before the white pieces coordinate against his king. } 11. Bxe3 fxe3 12. c5
-Be7 13. Bc2 Re8 14. Qd3 e2 { The pawn reaches e2. Instead of limiting himself to
-stopping the promotion, Spassky calculates a bigger threat against f7. } 15. Nd6 Nf8 16.
-Nxf7 { Spassky allows the promotion with capture of the rook. The attack is sustained by
-the activity of the queen, the bishops, and the knights. } 16... exf1=Q+ 17. Rxf1 Bf5
-18. Qxf5 Qd7 19. Qf4 Bf6 20. N3e5 Qe7 21. Bb3 Bxe5 22. Nxe5+ Kh7 23. Qe4+ { The game
-ends with the queen's check. White's pieces covering g6 and h7 make the king's defense
-insufficient. } 1-0
+1. e4 e5 2. f4 exf4 3. Nf3 d5 4. exd5 Bd6 5. Nc3 Ne7 6. d4 O-O 7. Bd3 Nd7 8. O-O h6 9. Ne4
+Nxd5 10. c4 Ne3 11. Bxe3 fxe3 12. c5 Be7 13. Bc2 Re8 14. Qd3 e2 15. Nd6 Nf8 16. Nxf7
+exf1=Q+ 17. Rxf1 Bf5 18. Qxf5 Qd7 19. Qf4 Bf6 20. N3e5 Qe7 21. Bb3 Bxe5 22. Nxe5+ Kh7 23.
+Qe4+ 1-0
 
 [Event "Rosenwald Trophy"]
 [Site "New York, United States"]
@@ -554,27 +414,14 @@ insufficient. } 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "Bobby Fischer · The Game of the Century"]
 [Orientation "black"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov"]
 [Source "https://www.chessage.com/famous-games/game-of-the-century"]
 
-{ Analysis reference: Garry Kasparov.
-My Great Predecessors, vol. IV: On Fischer; the review in Norsk Sjakkblad identifies the game.
-https://dnkjuhc6if10z.cloudfront.net/filarkiv/nsf/norsk_sjakkblad/05_nr3.pdf#page=32
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
 1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. d4 O-O 5. Bf4 d5 6. Qb3 dxc4 7. Qxc4 c6 8. e4 Nbd7 9.
-Rd1 Nb6 10. Qc5 Bg4 11. Bg5 Na4 { Removing the defense of c3 and opening the diagonal of
-the bishop on g7 matter more to Fischer than the immediate threats to his queen. } 12.
-Qa3 Nxc3 13. bxc3 Nxe4 14. Bxe7 Qb6 15. Bc4 Nxc3 16. Bc5 Rfe8+ 17. Kf1 Be6 { After
-...Be6, mentally accept the queen and calculate the sequence of checks. Each check by
-the minor pieces changes the position before White can regroup. } 18. Bxb6 Bxc4+ { The
-bishop captures with check and the knight lands on e2. The white queen is far from the
-king, and the momentary material advantage does not help the defense. } 19. Kg1 Ne2+ 20.
-Kf1 Nxd4+ 21. Kg1 Ne2+ 22. Kf1 Nc3+ 23. Kg1 axb6 24. Qb4 Ra4 25. Qxb6 Nxd1 26. h3 Rxa2
-27. Kh2 Nxf2 28. Re1 Rxe1 29. Qd8+ Bf8 { The block on f8 ends the attempt at
-counterplay. The final hunt of the king is the work of the minor pieces coordinating
-with the rook. } 30. Nxe1 Bd5 31. Nf3 Ne4 32. Qb8 b5 33. h4 h5 34. Ne5 Kg7 35. Kg1 Bc5+
-36. Kf1 Ng3+ 37. Ke1 Bb4+ 38. Kd1 Bb3+ 39. Kc1 Ne2+ 40. Kb1 Nc3+ 41. Kc1 Rc2# 0-1
+Rd1 Nb6 10. Qc5 Bg4 11. Bg5 Na4 12. Qa3 Nxc3 13. bxc3 Nxe4 14. Bxe7 Qb6 15. Bc4 Nxc3 16.
+Bc5 Rfe8+ 17. Kf1 Be6 18. Bxb6 Bxc4+ 19. Kg1 Ne2+ 20. Kf1 Nxd4+ 21. Kg1 Ne2+ 22. Kf1 Nc3+
+23. Kg1 axb6 24. Qb4 Ra4 25. Qxb6 Nxd1 26. h3 Rxa2 27. Kh2 Nxf2 28. Re1 Rxe1 29. Qd8+ Bf8
+30. Nxe1 Bd5 31. Nf3 Ne4 32. Qb8 b5 33. h4 h5 34. Ne5 Kg7 35. Kg1 Bc5+ 36. Kf1 Ng3+ 37.
+Ke1 Bb4+ 38. Kd1 Bb3+ 39. Kc1 Ne2+ 40. Kb1 Nc3+ 41. Kc1 Rc2# 0-1
 
 [Event "Nice Olympiad, Final A"]
 [Site "Nice, France"]
@@ -586,27 +433,14 @@ with the rook. } 30. Nxe1 Bd5 31. Nf3 Ne4 32. Qb8 b5 33. h4 h5 34. Ne5 Kg7 35. K
 [StudyName "A gift from SavorChess"]
 [ChapterName "Anatoly Karpov · Karpov–Unzicker"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Anatoly Karpov"]
 [Source "https://share.chessbase.com/SharedGames/game/?p=5SQPg+vJhIzg6l5%2F+kILDqHpK1iHHLxZp2OvFvR8S0w3MqN1yddbpjbpIJtXKu0H"]
 
-{ Analysis reference: Anatoly Karpov.
-Karpov's Izbrannye partii 1969–77, in Douglas Griffin's translation; the headers follow the ChessBase edition.
-https://dgriffinchess.wordpress.com/wp-content/uploads/2021/09/karpov-unzicker-21st-olympiad-nice-1974.pdf
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
 1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3
-Na5 10. Bc2 c5 11. d4 Qc7 12. Nbd2 Nc6 13. d5 Nd8 14. a4 Rb8 15. axb5 axb5 16. b4 Nb7
-17. Nf1 Bd7 18. Be3 Ra8 19. Qd2 Rfc8 20. Bd3 g6 21. Ng3 Bf8 22. Ra2 c4 23. Bb1 Qd8 { The
-closed center allows a long plan. The a-file is the only fully open file, and both sides
-already have rooks ready to contest it. } 24. Ba7 { Placing the bishop on a7 breaks the
-contact between the opposing rooks. Karpov gains time to double his own rooks before
-withdrawing the bishop. } 24... Ne8 25. Bc2 Nc7 26. Rea1 Qe7 27. Bb1 Be8 28. Ne2 Nd8 29.
-Nh2 Bg7 30. f4 { With the queenside under control, Karpov opens a second front. The
-placement of the black pieces makes it hard to defend both sides. } 30... f6 31. f5 g5
-32. Bc2 Bf7 33. Ng3 Nb7 34. Bd1 h6 35. Bh5 { The bishop maneuver via c2 and d1 to h5
-puts pressure on the light squares. The advantage is one of coordination, even with
-plenty of material still on the board. } 35... Qe8 36. Qd1 Nd8 37. Ra3 Kf8 38. R1a2 Kg8
-39. Ng4 Kf8 40. Ne3 Kg8 41. Bxf7+ Nxf7 42. Qh5 Nd8 43. Qg6 Kf8 44. Nh5 1-0
+Na5 10. Bc2 c5 11. d4 Qc7 12. Nbd2 Nc6 13. d5 Nd8 14. a4 Rb8 15. axb5 axb5 16. b4 Nb7 17.
+Nf1 Bd7 18. Be3 Ra8 19. Qd2 Rfc8 20. Bd3 g6 21. Ng3 Bf8 22. Ra2 c4 23. Bb1 Qd8 24. Ba7 Ne8
+25. Bc2 Nc7 26. Rea1 Qe7 27. Bb1 Be8 28. Ne2 Nd8 29. Nh2 Bg7 30. f4 f6 31. f5 g5 32. Bc2
+Bf7 33. Ng3 Nb7 34. Bd1 h6 35. Bh5 Qe8 36. Qd1 Nd8 37. Ra3 Kf8 38. R1a2 Kg8 39. Ng4 Kf8
+40. Ne3 Kg8 41. Bxf7+ Nxf7 42. Qh5 Nd8 43. Qg6 Kf8 44. Nh5 1-0
 
 [Event "Hoogovens Tournament"]
 [Site "Wijk aan Zee, Netherlands"]
@@ -618,28 +452,15 @@ plenty of material still on the board. } 35... Qe8 36. Qd1 Nd8 37. Ra3 Kf8 38. R
 [StudyName "A gift from SavorChess"]
 [ChapterName "Garry Kasparov · Kasparov's Immortal"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov"]
 [Source "https://www.chessage.com/famous-games/kasparovs-immortal"]
 
-{ Analysis reference: Garry Kasparov.
-The player's own notes, in a study made available on Lichess; parallel reference by Igor Štohl.
-https://lichess.org/study/2dSemwq2
-https://en.chessbase.com/newsroom/post/throwback-thursday-kasparov-wijjk-1999
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
 1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5 7. Nge2 Nbd7 8. Bh6 Bxh6 9.
-Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16.
-Rd1 Nb6 17. g3 Kb8 18. Na5 Ba8 19. Bh3 d5 20. Qf4+ Ka7 21. Rhe1 d4 22. Nd5 Nbxd5 23.
-exd5 Qd6 { Topalov has centralized his queen. White has a sequence of checks available
-if he can drive the king off the protected squares on the queenside. } 24. Rxd4 { The
-rook is offered on d4. Kasparov needs the checks to keep the king on the march; a pause
-could give Black time to defend. } 24... cxd4 25. Re7+ Kb6 26. Qxd4+ Kxa5 27. b4+ Ka4
-28. Qc3 { In the middle of the sequence of checks, the queen retreats to c3. This quiet
-move preserves the threats against the king on a4. } 28... Qxd5 29. Ra7 Bb7 30. Rxb7 Qc4
-31. Qxf6 Kxa3 32. Qxa6+ Kxb4 33. c3+ Kxc3 34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7
-{ The rook offers itself on d7. The capture deflects the black rook and allows Bxc4,
-clearing the diagonal for the queen to reach h8. } 37... Rxd7 38. Bxc4 bxc4 39. Qxh8 Rd3
-40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2 44. Qa7 1-0
+Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16. Rd1
+Nb6 17. g3 Kb8 18. Na5 Ba8 19. Bh3 d5 20. Qf4+ Ka7 21. Rhe1 d4 22. Nd5 Nbxd5 23. exd5 Qd6
+24. Rxd4 cxd4 25. Re7+ Kb6 26. Qxd4+ Kxa5 27. b4+ Ka4 28. Qc3 Qxd5 29. Ra7 Bb7 30. Rxb7
+Qc4 31. Qxf6 Kxa3 32. Qxa6+ Kxb4 33. c3+ Kxc3 34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37.
+Rd7 Rxd7 38. Bxc4 bxc4 39. Qxh8 Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2 44. Qa7
+1-0
 
 [Event "Classical World Championship"]
 [Site "Brissago, Switzerland"]
@@ -651,29 +472,14 @@ clearing the diagonal for the queen to reach h8. } 37... Rxd7 38. Bxc4 bxc4 39. 
 [StudyName "A gift from SavorChess"]
 [ChapterName "Vladimir Kramnik · Kramnik–Lékó"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov; Vladimir Kramnik"]
 [Source "https://www.optichess.com/learn/kramnik-leko-2004/"]
 
-{ Analysis reference: Garry Kasparov; Vladimir Kramnik.
-Kasparov contributes occasional variations in the ChessBase report; Kramnik comments on the match after the game.
-https://en.chessbase.com/post/breaking-news-kramnik-wins-to-retain-wch-title
-https://www.chessreporter.com/2004worldchampionship/game_14kramnikvsleko.html
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
 1. e4 c6 2. d4 d5 3. e5 Bf5 4. h4 h6 5. g4 Bd7 6. Nd2 c5 7. dxc5 e6 8. Nb3 Bxc5 9. Nxc5
 Qa5+ 10. c3 Qxc5 11. Nf3 Ne7 12. Bd3 Nbc6 13. Be3 Qa5 14. Qd2 Ng6 15. Bd4 Nxd4 16. cxd4
-Qxd2+ { Kramnik accepts the queen trade in a game he needed to win. The king can take
-part, and the white rooks enter the ending with better access to the files. } 17. Kxd2
-Nf4 18. Rac1 h5 19. Rhg1 Bc6 20. gxh5 Nxh5 21. b4 a6 22. a4 { The advance a4 threatens
-b5. In ChessBase's coverage, Kasparov adds variations in which Black could seek
-counterplay with ...Bxa4. } 22... Kd8 (22... Bxa4 { The capture gives Black a way to
-seek counterplay. }) 23. Ng5 Be8 24. b5 Nf4 25. b6 { On b6, the pawn restricts the
-bishop and the king. The advantage continues after a pair of rooks is traded. } 25...
-Nxd3 26. Kxd3 Rc8 27. Rxc8+ Kxc8 28. Rc1+ Bc6 29. Nxf7 Rxh4 30. Nd6+ { The knight on d6
-and the pawn on b6 support the rook's activity. The white king can still march to the
-kingside while Leko looks for checks. } 30... Kd8 31. Rg1 Rh3+ 32. Ke2 Ra3 33. Rxg7 Rxa4
-34. f4 Ra2+ 35. Kf3 Ra3+ 36. Kg4 Rd3 37. f5 Rxd4+ 38. Kg5 exf5 39. Kf6 Rg4 40. Rc7 Rh4
-41. Nf7+ 1-0
+Qxd2+ 17. Kxd2 Nf4 18. Rac1 h5 19. Rhg1 Bc6 20. gxh5 Nxh5 21. b4 a6 22. a4 Kd8 23. Ng5 Be8
+24. b5 Nf4 25. b6 Nxd3 26. Kxd3 Rc8 27. Rxc8+ Kxc8 28. Rc1+ Bc6 29. Nxf7 Rxh4 30. Nd6+ Kd8
+31. Rg1 Rh3+ 32. Ke2 Ra3 33. Rxg7 Rxa4 34. f4 Ra2+ 35. Kf3 Ra3+ 36. Kg4 Rd3 37. f5 Rxd4+
+38. Kg5 exf5 39. Kf6 Rg4 40. Rc7 Rh4 41. Nf7+ 1-0
 
 [Event "Tata Steel Masters"]
 [Site "Wijk aan Zee, Netherlands"]
@@ -685,24 +491,12 @@ kingside while Leko looks for checks. } 30... Kd8 31. Rg1 Rh3+ 32. Ke2 Ra3 33. R
 [StudyName "A gift from SavorChess"]
 [ChapterName "Viswanathan Anand · Anand's Immortal"]
 [Orientation "black"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Viswanathan Anand"]
 [Source "https://www.chessage.com/famous-games/anands-immortal"]
 
-{ Analysis reference: Viswanathan Anand.
-Anand comments on his own win in ChessBase Magazine 153; the presentation identifies the game.
-https://en.chessbase.com/newsroom/post/cbm-153--for-profeionals-and-connoieurs-070613?page=0
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 Bd6 9.
-O-O O-O 10. Qc2 Bb7 11. a3 Rc8 12. Ng5 { Aronian directly threatens h7. Anand answers in
-the center, where he can gain tempi on the queen and bring the bishop on b7 into play. }
-12... c5 13. Nxh7 Ng4 14. f4 cxd4 15. exd4 Bc5 { The bishop offers itself on c5. The
-e-file gains importance because the other knight's jump to e5 may come with tempo. } 16.
-Be2 Nde5 { The second piece joins the attack. To understand the position, calculate the
-check on d4 before deciding whether White can win the rook. } 17. Bxg4 Bxd4+ 18. Kh1
-Nxg4 19. Nxf8 f5 { Anand lets the rook be captured and cuts off the knight's retreat.
-Queen, bishop, and knight are all aimed at the white king; that coordination decides the
-game. } 20. Ng6 Qf6 21. h3 Qxg6 22. Qe2 Qh5 23. Qd3 Be3 0-1
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 Bd6 9. O-O
+O-O 10. Qc2 Bb7 11. a3 Rc8 12. Ng5 c5 13. Nxh7 Ng4 14. f4 cxd4 15. exd4 Bc5 16. Be2 Nde5
+17. Bxg4 Bxd4+ 18. Kh1 Nxg4 19. Nxf8 f5 20. Ng6 Qf6 21. h3 Qxg6 22. Qe2 Qh5 23. Qd3 Be3
+0-1
 
 [Event "World Championship"]
 [Site "Dubai, United Arab Emirates"]
@@ -714,43 +508,27 @@ game. } 20. Ng6 Qf6 21. h3 Qxg6 22. Qe2 Qh5 23. Qd3 Be3 0-1
 [StudyName "A gift from SavorChess"]
 [ChapterName "Magnus Carlsen · Carlsen–Nepomniachtchi"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov e Matthew Sadler"]
 [Source "https://www.chessage.com/famous-games/carlsen-nepomniachtchi-2021-game-6"]
 
-{ Analysis reference: Garry Kasparov and Matthew Sadler.
-Video analysis from the Saint Louis Chess Club; PGN analysis by Wesley So published by US Chess.
-https://www.youtube.com/watch?v=xyVZGEFImcQ
-https://new.uschess.org/news/carlsen-wins-sixth-game-world-championship-so-annotates
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. d4 Nf6 2. Nf3 d5 3. g3 e6 4. Bg2 Be7 5. O-O O-O 6. b3 c5 7. dxc5 Bxc5 8. c4 dxc4 9.
-Qc2 Qe7 10. Nbd2 Nc6 11. Nxc4 b5 12. Nce5 Nb4 13. Qb2 Bb7 14. a3 Nc6 15. Nd3 Bb6 16. Bg5
-Rfd8 17. Bxf6 gxf6 18. Rac1 Nd4 19. Nxd4 Bxd4 20. Qa2 Bxg2 21. Kxg2 Qb7+ 22. Kg1 Qe4 23.
-Qc2 a5 24. Rfd1 Kg7 25. Rd2 Rac8 { The decision on c8 leads to an unusual material
-imbalance. The study is valuable for the transition from queen against two rooks into
-endings in which the pieces manage to defend each other. } 26. Qxc8 Rxc8 27. Rxc8 Qd5
-28. b4 a4 29. e3 Be5 30. h4 h5 31. Kh2 Bb2 32. Rc5 Qd6 33. Rd1 Bxa3 34. Rxb5 Qd7 35. Rc5
-e5 36. Rc2 Qd5 37. Rdd2 Qb3 38. Ra2 e4 39. Nc5 Qxb4 40. Nxe4 Qb3 41. Rac2 Bf8 42. Nc5
-Qb5 43. Nd3 a3 44. Nf4 Qa5 45. Ra2 Bb4 46. Rd3 Kh6 47. Rd1 Qa4 48. Rda1 Bd6 49. Kg1 Qb3
-50. Ne2 Qd3 51. Nd4 Kh7 52. Kh2 Qe4 53. Rxa3 Qxh4+ 54. Kg1 Qe4 55. Ra4 Be5 56. Ne2 Qc2
-57. R1a2 Qb3 58. Kg2 Qd5+ 59. f3 Qd1 60. f4 Bc7 61. Kf2 Bb6 62. Ra1 Qb3 63. Re4 Kg7 64.
-Re8 f5 65. Raa8 Qb4 66. Rac8 Ba5 67. Rc1 Bb6 68. Re5 Qb3 69. Re8 Qd5 70. Rcc8 Qh1 71.
-Rc1 Qd5 72. Rb1 Ba7 73. Re7 Bc5 74. Re5 Qd3 75. Rb7 Qc2 76. Rb5 Ba7 77. Ra5 Bb6 78. Rab5
-Ba7 79. Rxf5 Qd3 80. Rxf7+ Kxf7 81. Rb7+ Kg6 82. Rxa7 { Carlsen liquidates material and
-reaches rook and knight against queen. The conversion depends on protecting the pawns
-from checks, with the king and rook nearby. } 82... Qd5 83. Ra6+ Kh7 84. Ra1 Kg6 85. Nd4
-Qb7 86. Ra2 Qh1 87. Ra6+ Kf7 88. Nf3 Qb1 89. Rd6 Kg7 90. Rd5 Qa2+ 91. Rd2 Qb1 92. Re2
-Qb6 93. Rc2 Qb1 94. Nd4 Qh1 95. Rc7+ Kf6 96. Rc6+ Kf7 97. Nf3 Qb1 98. Ng5+ Kg7 99. Ne6+
-Kf7 100. Nd4 Qh1 101. Rc7+ Kf6 102. Nf3 Qb1 103. Rd7 Qb2+ 104. Rd2 Qb1 105. Ng1 Qb4 106.
-Rd1 Qb3 107. Rd6+ Kg7 108. Rd4 Qb2+ 109. Ne2 Qb1 110. e4 { The advance of the e-pawn to
-e4 changes the ending. Most of the queen's checks now have to compete with the steady
-threat of the connected pawns. } 110... Qh1 111. Rd7+ Kg8 112. Rd4 Qh2+ 113. Ke3 h4 114.
-gxh4 Qh3+ 115. Kd2 Qxh4 116. Rd3 Kf8 117. Rf3 Qd8+ 118. Ke3 Qa5 119. Kf2 Qa7+ 120. Re3
-Qd7 121. Ng3 Qd2+ 122. Kf3 Qd1+ 123. Re2 Qb3+ 124. Kg2 Qb7 125. Rd2 Qb3 126. Rd5 Ke7
-127. Re5+ Kf7 128. Rf5+ Ke8 129. e5 Qa2+ 130. Kh3 Qe6 131. Kh4 Qh6+ 132. Nh5 Qh7 133. e6
-Qg6 134. Rf7 Kd8 135. f5 Qg1 136. Ng7 { The knight advances with the support of the
-pawns and blocks defensive routes. Compare it with the position a hundred moves ago to
-see how the advantage was built. } 1-0
+1. d4 Nf6 2. Nf3 d5 3. g3 e6 4. Bg2 Be7 5. O-O O-O 6. b3 c5 7. dxc5 Bxc5 8. c4 dxc4 9. Qc2
+Qe7 10. Nbd2 Nc6 11. Nxc4 b5 12. Nce5 Nb4 13. Qb2 Bb7 14. a3 Nc6 15. Nd3 Bb6 16. Bg5 Rfd8
+17. Bxf6 gxf6 18. Rac1 Nd4 19. Nxd4 Bxd4 20. Qa2 Bxg2 21. Kxg2 Qb7+ 22. Kg1 Qe4 23. Qc2 a5
+24. Rfd1 Kg7 25. Rd2 Rac8 26. Qxc8 Rxc8 27. Rxc8 Qd5 28. b4 a4 29. e3 Be5 30. h4 h5 31.
+Kh2 Bb2 32. Rc5 Qd6 33. Rd1 Bxa3 34. Rxb5 Qd7 35. Rc5 e5 36. Rc2 Qd5 37. Rdd2 Qb3 38. Ra2
+e4 39. Nc5 Qxb4 40. Nxe4 Qb3 41. Rac2 Bf8 42. Nc5 Qb5 43. Nd3 a3 44. Nf4 Qa5 45. Ra2 Bb4
+46. Rd3 Kh6 47. Rd1 Qa4 48. Rda1 Bd6 49. Kg1 Qb3 50. Ne2 Qd3 51. Nd4 Kh7 52. Kh2 Qe4 53.
+Rxa3 Qxh4+ 54. Kg1 Qe4 55. Ra4 Be5 56. Ne2 Qc2 57. R1a2 Qb3 58. Kg2 Qd5+ 59. f3 Qd1 60. f4
+Bc7 61. Kf2 Bb6 62. Ra1 Qb3 63. Re4 Kg7 64. Re8 f5 65. Raa8 Qb4 66. Rac8 Ba5 67. Rc1 Bb6
+68. Re5 Qb3 69. Re8 Qd5 70. Rcc8 Qh1 71. Rc1 Qd5 72. Rb1 Ba7 73. Re7 Bc5 74. Re5 Qd3 75.
+Rb7 Qc2 76. Rb5 Ba7 77. Ra5 Bb6 78. Rab5 Ba7 79. Rxf5 Qd3 80. Rxf7+ Kxf7 81. Rb7+ Kg6 82.
+Rxa7 Qd5 83. Ra6+ Kh7 84. Ra1 Kg6 85. Nd4 Qb7 86. Ra2 Qh1 87. Ra6+ Kf7 88. Nf3 Qb1 89. Rd6
+Kg7 90. Rd5 Qa2+ 91. Rd2 Qb1 92. Re2 Qb6 93. Rc2 Qb1 94. Nd4 Qh1 95. Rc7+ Kf6 96. Rc6+ Kf7
+97. Nf3 Qb1 98. Ng5+ Kg7 99. Ne6+ Kf7 100. Nd4 Qh1 101. Rc7+ Kf6 102. Nf3 Qb1 103. Rd7
+Qb2+ 104. Rd2 Qb1 105. Ng1 Qb4 106. Rd1 Qb3 107. Rd6+ Kg7 108. Rd4 Qb2+ 109. Ne2 Qb1 110.
+e4 Qh1 111. Rd7+ Kg8 112. Rd4 Qh2+ 113. Ke3 h4 114. gxh4 Qh3+ 115. Kd2 Qxh4 116. Rd3 Kf8
+117. Rf3 Qd8+ 118. Ke3 Qa5 119. Kf2 Qa7+ 120. Re3 Qd7 121. Ng3 Qd2+ 122. Kf3 Qd1+ 123. Re2
+Qb3+ 124. Kg2 Qb7 125. Rd2 Qb3 126. Rd5 Ke7 127. Re5+ Kf7 128. Rf5+ Ke8 129. e5 Qa2+ 130.
+Kh3 Qe6 131. Kh4 Qh6+ 132. Nh5 Qh7 133. e6 Qg6 134. Rf7 Kd8 135. f5 Qg1 136. Ng7 1-0
 
 [Event "World Championship, rapid tiebreak"]
 [Site "Astana, Kazakhstan"]
@@ -762,31 +540,18 @@ see how the advantage was built. } 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "Ding Liren · Nepomniachtchi–Ding"]
 [Orientation "black"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Ding Liren; Elshan Moradiabadi"]
 [Source "https://lichess.org/study/46lbOGuJ/5RZgEymC"]
 
-{ Analysis reference: Ding Liren; Elshan Moradiabadi.
-Ding's statements in FIDE's coverage, accompanied by GM Moradiabadi's move-by-move analysis.
-https://www.fide.com/ding-liren-makes-history-becoming-world-champion/
-https://lichess.org/study/46lbOGuJ/5RZgEymC
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. d3 b5 7. Bb3 d6 8. a4 Bd7 9. h3
-O-O 10. Be3 Na5 11. Ba2 bxa4 12. Nc3 Rb8 13. Bb1 Qe8 14. b3 c5 15. Nxa4 Nc6 16. Nc3 a5
-17. Nd2 Be6 18. Nc4 d5 19. exd5 Nxd5 20. Bd2 Nxc3 21. Bxc3 Bxc4 22. bxc4 Bd8 23. Bd2 Bc7
-24. c3 f5 25. Re1 Rd8 26. Ra2 Qg6 27. Qe2 Qd6 28. g3 Rde8 29. Qf3 e4 { Ding chooses to
-complicate matters with the central break. The advance creates activity, but also opens
-lines for the white queen: calculate the resources for both sides. } 30. dxe4 Ne5 31.
-Qg2 Nd3 32. Bxd3 Qxd3 33. exf5 Rxe1+ 34. Bxe1 Qxc4 35. Ra1 Rxf5 36. Bd2 h6 37. Qc6 Rf7
-38. Re1 Kh7 39. Be3 Be5 40. Qe8 Bxc3 41. Rc1 Rf6 42. Qd7 Qe2 43. Qd5 Bb4 44. Qe4+ Kg8
-45. Qd5+ Kh7 46. Qe4+ Rg6 { Ding interposes the rook and avoids repeating. Black still
-has passed pawns on the queenside, able to create threats if the checks stop. } 47. Qf5
-c4 48. h4 Qd3 { The queen arrives on d3 with concrete threats against the pieces and the
-queenside. Control of the tempo is decisive for the a- and c-pawns. } 49. Qf3 Rf6 50.
-Qg4 c3 51. Rd1 Qg6 52. Qc8 Rc6 53. Qa8 Rd6 54. Rxd6 Qxd6 55. Qe4+ Qg6 56. Qc4 Qb1+ 57.
-Kh2 a4 58. Bd4 a3 59. Qc7 Qg6 60. Qc4 c2 { The pawn reaches c2. To hold it, the white
-queen will have less freedom to give checks or to contain the a-pawn. } 61. Be3 Bd6 62.
-Kg2 h5 63. Kf1 Be5 64. g4 hxg4 65. h5 Qf5 66. Qd5 g3 67. f4 a2 68. Qxa2 Bxf4 0-1
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. d3 b5 7. Bb3 d6 8. a4 Bd7 9. h3 O-O
+10. Be3 Na5 11. Ba2 bxa4 12. Nc3 Rb8 13. Bb1 Qe8 14. b3 c5 15. Nxa4 Nc6 16. Nc3 a5 17. Nd2
+Be6 18. Nc4 d5 19. exd5 Nxd5 20. Bd2 Nxc3 21. Bxc3 Bxc4 22. bxc4 Bd8 23. Bd2 Bc7 24. c3 f5
+25. Re1 Rd8 26. Ra2 Qg6 27. Qe2 Qd6 28. g3 Rde8 29. Qf3 e4 30. dxe4 Ne5 31. Qg2 Nd3 32.
+Bxd3 Qxd3 33. exf5 Rxe1+ 34. Bxe1 Qxc4 35. Ra1 Rxf5 36. Bd2 h6 37. Qc6 Rf7 38. Re1 Kh7 39.
+Be3 Be5 40. Qe8 Bxc3 41. Rc1 Rf6 42. Qd7 Qe2 43. Qd5 Bb4 44. Qe4+ Kg8 45. Qd5+ Kh7 46.
+Qe4+ Rg6 47. Qf5 c4 48. h4 Qd3 49. Qf3 Rf6 50. Qg4 c3 51. Rd1 Qg6 52. Qc8 Rc6 53. Qa8 Rd6
+54. Rxd6 Qxd6 55. Qe4+ Qg6 56. Qc4 Qb1+ 57. Kh2 a4 58. Bd4 a3 59. Qc7 Qg6 60. Qc4 c2 61.
+Be3 Bd6 62. Kg2 h5 63. Kf1 Be5 64. g4 hxg4 65. h5 Qf5 66. Qd5 g3 67. f4 a2 68. Qxa2 Bxf4
+0-1
 
 [Event "World Championship"]
 [Site "Singapore"]
@@ -798,31 +563,16 @@ Kg2 h5 63. Kf1 Be5 64. g4 hxg4 65. h5 Qf5 66. Qd5 g3 67. f4 a2 68. Qxa2 Bxf4 0-1
 [StudyName "A gift from SavorChess"]
 [ChapterName "Gukesh Dommaraju · Ding–Gukesh"]
 [Orientation "black"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Gukesh Dommaraju; Joel Benjamin"]
 [Source "https://www.chessage.com/famous-games/ding-gukesh-2024-game-14"]
 
-{ Analysis reference: Gukesh Dommaraju; Joel Benjamin.
-Gukesh's statements in FIDE's coverage, accompanied by GM Joel Benjamin's annotations.
-https://www.fide.com/fide-world-championship-game-14-gukesh-d-claims-title/
-https://new.uschess.org/2024-fide-world-championship
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. Nf3 d5 2. g3 c5 3. Bg2 Nc6 4. d4 e6 5. O-O cxd4 6. Nxd4 Nge7 7. c4 Nxd4 8. Qxd4 Nc6
-9. Qd1 d4 10. e3 Bc5 11. exd4 Bxd4 12. Nc3 O-O 13. Nb5 Bb6 14. b3 a6 15. Nc3 Bd4 16. Bb2
-e5 17. Qd2 Be6 18. Nd5 b5 19. cxb5 axb5 20. Nf4 exf4 21. Bxc6 Bxb2 22. Qxb2 Rb8 23. Rfd1
-Qb6 24. Bf3 fxg3 25. hxg3 b4 26. a4 bxa3 27. Rxa3 g6 28. Qd4 Qb5 29. b4 Qxb4 30. Qxb4
-Rxb4 31. Ra8 Rxa8 32. Bxa8 { After the rook trade, each side has a bishop and a rook
-with pawns on different wings. Gukesh keeps pieces and pawns active to create difficult
-decisions. } 32... g5 33. Bd5 Bf5 34. Rc1 Kg7 35. Rc7 Bg6 36. Rc4 Rb1+ 37. Kg2 Re1 38.
-Rb4 h5 39. Ra4 Re5 40. Bf3 Kh6 41. Kg1 Re6 42. Rc4 g4 43. Bd5 Rd6 44. Bb7 Kg5 45. f3 f5
-46. fxg4 hxg4 47. Rb4 Bf7 48. Kf2 Rd2+ 49. Kg1 Kf6 50. Rb6+ Kg5 51. Rb4 Be6 52. Ra4 Rb2
-53. Ba8 Kf6 54. Rf4 Ke5 { The black king reaches e5 and begins to support the advance on
-the kingside. Here the decisive detail of the next move is the square to which the white
-king will be drawn. } 55. Rf2 { Gukesh realized that the rook trade allowed him to force
-the bishop trade on d5. Before advancing, calculate the pawn ending up to the entry of
-the black king. } 55... Rxf2 56. Kxf2 Bd5 { The bishop interposes on d5. After the
-trade, the black king is ahead and the majority on the kingside decides. } 57. Bxd5 Kxd5
-58. Ke3 Ke5 0-1
+1. Nf3 d5 2. g3 c5 3. Bg2 Nc6 4. d4 e6 5. O-O cxd4 6. Nxd4 Nge7 7. c4 Nxd4 8. Qxd4 Nc6 9.
+Qd1 d4 10. e3 Bc5 11. exd4 Bxd4 12. Nc3 O-O 13. Nb5 Bb6 14. b3 a6 15. Nc3 Bd4 16. Bb2 e5
+17. Qd2 Be6 18. Nd5 b5 19. cxb5 axb5 20. Nf4 exf4 21. Bxc6 Bxb2 22. Qxb2 Rb8 23. Rfd1 Qb6
+24. Bf3 fxg3 25. hxg3 b4 26. a4 bxa3 27. Rxa3 g6 28. Qd4 Qb5 29. b4 Qxb4 30. Qxb4 Rxb4 31.
+Ra8 Rxa8 32. Bxa8 g5 33. Bd5 Bf5 34. Rc1 Kg7 35. Rc7 Bg6 36. Rc4 Rb1+ 37. Kg2 Re1 38. Rb4
+h5 39. Ra4 Re5 40. Bf3 Kh6 41. Kg1 Re6 42. Rc4 g4 43. Bd5 Rd6 44. Bb7 Kg5 45. f3 f5 46.
+fxg4 hxg4 47. Rb4 Bf7 48. Kf2 Rd2+ 49. Kg1 Kf6 50. Rb6+ Kg5 51. Rb4 Be6 52. Ra4 Rb2 53.
+Ba8 Kf6 54. Rf4 Ke5 55. Rf2 Rxf2 56. Kxf2 Bd5 57. Bxd5 Kxd5 58. Ke3 Ke5 0-1
 
 [Event "FIDE World Championship, final"]
 [Site "Las Vegas, United States"]
@@ -834,29 +584,16 @@ trade, the black king is ahead and the majority on the kingside decides. } 57. B
 [StudyName "A gift from SavorChess"]
 [ChapterName "Alexander Khalifman · Akopian–Khalifman"]
 [Orientation "black"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Michael Rohde"]
 [Source "https://www.chessworld.net/alexander-khalifman.asp"]
 
-{ Analysis reference: Michael Rohde.
-GM Rohde's live commentary in the US Chess archive; the round of this edition identifies the analysis.
-https://www.uschess.org/archive/news/world99/games/
-https://www.uschess.org/archive/news/world99/results_day21.html
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. Nf3 Nf6 2. c4 g6 3. b4 Bg7 4. Bb2 O-O 5. g3 d6 6. Bg2 e5 7. d3 Nh5 8. Nc3 f5 9. O-O
-Nc6 10. b5 Ne7 11. e4 c5 12. bxc6 bxc6 13. c5 d5 14. exd5 cxd5 15. Qb3 e4 { The central
-advance opens the long diagonal of the bishop on g7. White has to calculate the trades
-before capturing on e4. } 16. dxe4 fxe4 17. Nxe4 Bxb2 18. Qxb2 dxe4 { Black wins a
-piece, but still has to stop the passed pawn on the c-file. That is the core of the long
-ending described in the US Chess coverage. } 19. Ng5 Bf5 20. Nxe4 Rb8 21. Qc3 Nd5 22.
-Qa3 Bxe4 23. Bxe4 Nhf6 24. Bf3 Qc7 25. Rac1 Ne7 26. c6 Nf5 27. Qc3 Rbc8 28. Rfe1 Qg7 29.
-Rcd1 Rc7 30. Re6 h5 31. Qe5 Kh7 32. h3 Ng8 33. Qe4 Nf6 34. Qe5 Ng8 35. Qe4 Rf6 36. Rxf6
-Nxf6 37. Qb4 Qe7 38. Qb8 Nd6 39. g4 hxg4 40. hxg4 Nf7 41. Kg2 Kg7 42. Re1 Qd8 43. Qb2
-Ng5 44. Re3 Qd6 45. Qa3 Qxa3 { The queen trade reduces the risk of checks against the
-black king. In the ending, the minor pieces can concentrate on blockading c6. } 46. Rxa3
-Kf7 47. Be2 Ne6 48. Ra4 Nd5 49. Bf3 Ne7 50. Kg3 Kf6 51. Rc4 Ke5 52. Rc1 Nd4 53. Re1+ Kf6
-54. Bg2 Nexc6 { The knight eliminates the passed pawn. The material advantage can
-finally be used to attack the white king. } 55. f4 Ne7 56. Bf1 Rc3+ 57. Kg2 Nc2 0-1
+1. Nf3 Nf6 2. c4 g6 3. b4 Bg7 4. Bb2 O-O 5. g3 d6 6. Bg2 e5 7. d3 Nh5 8. Nc3 f5 9. O-O Nc6
+10. b5 Ne7 11. e4 c5 12. bxc6 bxc6 13. c5 d5 14. exd5 cxd5 15. Qb3 e4 16. dxe4 fxe4 17.
+Nxe4 Bxb2 18. Qxb2 dxe4 19. Ng5 Bf5 20. Nxe4 Rb8 21. Qc3 Nd5 22. Qa3 Bxe4 23. Bxe4 Nhf6
+24. Bf3 Qc7 25. Rac1 Ne7 26. c6 Nf5 27. Qc3 Rbc8 28. Rfe1 Qg7 29. Rcd1 Rc7 30. Re6 h5 31.
+Qe5 Kh7 32. h3 Ng8 33. Qe4 Nf6 34. Qe5 Ng8 35. Qe4 Rf6 36. Rxf6 Nxf6 37. Qb4 Qe7 38. Qb8
+Nd6 39. g4 hxg4 40. hxg4 Nf7 41. Kg2 Kg7 42. Re1 Qd8 43. Qb2 Ng5 44. Re3 Qd6 45. Qa3 Qxa3
+46. Rxa3 Kf7 47. Be2 Ne6 48. Ra4 Nd5 49. Bf3 Ne7 50. Kg3 Kf6 51. Rc4 Ke5 52. Rc1 Nd4 53.
+Re1+ Kf6 54. Bg2 Nexc6 55. f4 Ne7 56. Bf1 Rc3+ 57. Kg2 Nc2 0-1
 
 [Event "FIDE World Championship, final"]
 [Site "Moscow, Russia"]
@@ -868,26 +605,11 @@ finally be used to attack the white king. } 55. f4 Ne7 56. Bf1 Rc3+ 57. Kg2 Nc2 
 [StudyName "A gift from SavorChess"]
 [ChapterName "Ruslan Ponomariov · Ponomariov–Ivanchuk"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Gregory Serper; Leontxo García"]
 [Source "https://lichess.org/VdoQyCgh"]
 
-{ Analysis reference: Gregory Serper; Leontxo García.
-GM Serper discusses the position at resignation; García analyzed the whole game in El País.
-https://www.chess.com/article/view/do-not-learn-this-chess
-https://elpais.com/diario/2002/01/17/deportes/1011222006_850215.html
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 dxe4 5. Nxe4 Be7 6. Bxf6 Bxf6 7. Nf3 O-O 8. Qd2 Be7
-9. O-O-O Qd5 10. Nc3 Qa5 11. a3 { The pawn on a3 limits the opponent's use of b4 by the
-queen and the bishop. García highlighted the idea as a practical improvement over
-precedents in this position. } 11... Nd7 12. Kb1 Qb6 13. Qe3 Nf6 14. Ne5 { The knight
-arrives on e5 with pieces ready to support it. Notice how the queen and the rook on e1
-press on the center while Black's queenside is slow. } 14... Rd8 15. Bc4 Bd7 16. Bb3 Be8
-17. Rhe1 Bf8 18. g4 Nd5 19. Qf3 c6 20. Ne4 { The knight on e4 joins the attack. In
-positions with opposite-side castling, it is worth comparing how long each side takes to
-create a first concrete threat. } 20... Qc7 21. c4 Ne7 22. Ng5 Nc8 23. c5 { Ivanchuk
-resigned here. Serper uses the position to discuss how early it is reasonable to give
-up, even when facing several threats and under match pressure. } 1-0
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 dxe4 5. Nxe4 Be7 6. Bxf6 Bxf6 7. Nf3 O-O 8. Qd2 Be7 9.
+O-O-O Qd5 10. Nc3 Qa5 11. a3 Nd7 12. Kb1 Qb6 13. Qe3 Nf6 14. Ne5 Rd8 15. Bc4 Bd7 16. Bb3
+Be8 17. Rhe1 Bf8 18. g4 Nd5 19. Qf3 c6 20. Ne4 Qc7 21. c4 Ne7 22. Ng5 Nc8 23. c5 1-0
 
 [Event "FIDE World Championship, rapid tiebreak"]
 [Site "Tripoli, Libya"]
@@ -899,31 +621,17 @@ up, even when facing several threats and under match pressure. } 1-0
 [StudyName "A gift from SavorChess"]
 [ChapterName "Rustam Kasimdzhanov · Adams–Kasimdzhanov"]
 [Orientation "black"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Garry Kasparov"]
 [Source "https://en.chessbase.com/post/fide-wcc-r7-7-rustam-kasimdzhanov-is-world-champion"]
 
-{ Analysis reference: Garry Kasparov.
-Occasional live remarks recorded by ChessBase, which notes the informal nature of the attributions.
-https://en.chessbase.com/post/fide-wcc-r7-7-rustam-kasimdzhanov-is-world-champion
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
-1. e4 c5 2. Nf3 Nc6 3. Bb5 d6 4. O-O Bd7 5. Re1 Nf6 6. c3 a6 7. Ba4 b5 8. Bc2 Rc8 9. a4
-g6 10. axb5 axb5 11. d4 cxd4 12. cxd4 Bg4 13. Nc3 b4 14. Ne2 Bg7 15. d5 Bxf3 16. gxf3
-Ne5 17. Ba4+ Nfd7 18. Nd4 O-O 19. f4 Nc4 20. Nc6 Rxc6 21. dxc6 Nc5 22. Qe2 Nb6 23. Bb5
-Nb3 24. Ra6 { Adams could have kept up the pressure with a different square for the
-rook. The live coverage shows how Black's defense gained tempi after the knight's
-retreat to a8. } 24... Nd4 25. Qd3 Na8 26. Ra4 Nc7 27. Rxb4 Qb8 28. Rxd4 { Kasparov
-pointed to 28.Be3 as a stronger way of handling White's advantage. The capture that was
-played hands over the initiative earlier than it seems. } (28. Be3 Ndxb5 29. Ra1 d5 30.
-exd5 Rd8 { Start of the alternative Kasparov suggested during the broadcast. }) 28...
-Bxd4 29. Qxd4 { Kasparov also considered 29.Bc4 as a chance to keep up more pressure,
-before the black queen found b5. } 29... Qxb5 30. f5 Rc8 31. Bh6 Ne8 32. e5 Rxc6 33.
-exd6 Rxd6 34. Qe5 Qxe5 35. Rxe5 Rd7 36. Rc5 f6 37. fxg6 hxg6 38. Be3 Rb7 39. Bd4 Kf7 40.
-Kg2 Nd6 41. Bc3 e5 42. Ra5 Nc4 43. Ra1 Rb6 44. b4 Nd6 45. Rb1 Ke6 46. Bd2 f5 47. Be3 Rb7
-48. Bc5 Ne4 49. Rd1 Rc7 50. Bb6 Rc6 51. Ba7 Ra6 52. Be3 f4 53. Bc1 Ra4 54. Re1 Kf5 55.
-Bb2 Rxb4 { By eliminating the pawn on b4, Black leaves White searching for a last
-tactical resource. The advance with check on f3 ends White's chances. } 56. Bxe5 f3+ 57.
-Kxf3 Kxe5 58. Kg4 Kf6 59. f4 Nf2+ 60. Kg3 Nd3 0-1
+1. e4 c5 2. Nf3 Nc6 3. Bb5 d6 4. O-O Bd7 5. Re1 Nf6 6. c3 a6 7. Ba4 b5 8. Bc2 Rc8 9. a4 g6
+10. axb5 axb5 11. d4 cxd4 12. cxd4 Bg4 13. Nc3 b4 14. Ne2 Bg7 15. d5 Bxf3 16. gxf3 Ne5 17.
+Ba4+ Nfd7 18. Nd4 O-O 19. f4 Nc4 20. Nc6 Rxc6 21. dxc6 Nc5 22. Qe2 Nb6 23. Bb5 Nb3 24. Ra6
+Nd4 25. Qd3 Na8 26. Ra4 Nc7 27. Rxb4 Qb8 28. Rxd4 Bxd4 29. Qxd4 Qxb5 30. f5 Rc8 31. Bh6
+Ne8 32. e5 Rxc6 33. exd6 Rxd6 34. Qe5 Qxe5 35. Rxe5 Rd7 36. Rc5 f6 37. fxg6 hxg6 38. Be3
+Rb7 39. Bd4 Kf7 40. Kg2 Nd6 41. Bc3 e5 42. Ra5 Nc4 43. Ra1 Rb6 44. b4 Nd6 45. Rb1 Ke6 46.
+Bd2 f5 47. Be3 Rb7 48. Bc5 Ne4 49. Rd1 Rc7 50. Bb6 Rc6 51. Ba7 Ra6 52. Be3 f4 53. Bc1 Ra4
+54. Re1 Kf5 55. Bb2 Rxb4 56. Bxe5 f3+ 57. Kxf3 Kxe5 58. Kg4 Kf6 59. f4 Nf2+ 60. Kg3 Nd3
+0-1
 
 [Event "World Championship"]
 [Site "Sofia, Bulgaria"]
@@ -935,24 +643,11 @@ Kxf3 Kxe5 58. Kg4 Kf6 59. f4 Nf2+ 60. Kg3 Nd3 0-1
 [StudyName "A gift from SavorChess"]
 [ChapterName "Veselin Topalov · Topalov–Anand"]
 [Orientation "white"]
-[Annotator "SavorChess · editorial notes"]
-[AnalysisSource "Viswanathan Anand; Michał Krasenkow"]
 [Source "https://classicchess.com/events/wcc-2010-anand-topalov/games/"]
 
-{ Analysis reference: Viswanathan Anand; Michał Krasenkow.
-Anand explained the preparation mishap; GM Krasenkow annotated the game for ChessBase Magazine 136.
-https://en.wikipedia.org/wiki/World_Chess_Championship_2010#Game_1,_Topalov%E2%80%93Anand,_1%E2%80%930
-https://shop.chessbase.com/en/products/chessbase_magazin_136
-The comments in this chapter are original notes in English. The reference identifies the published analysis or, where indicated, a specific contribution. }
 1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Bc4 c5 8. Ne2 Nc6 9.
 Be3 O-O 10. O-O Na5 11. Bd3 b6 12. Qd2 e5 13. Bh6 cxd4 14. Bxg7 Kxg7 15. cxd4 exd4 16.
-Rac1 Qd6 17. f4 { The advance f4 prepares f5 and gains space for the attack. Black wants
-to keep escape routes for his own king while contesting the center. } 17... f6 18. f5
-Qe5 19. Nf4 g5 20. Nh5+ Kg8 21. h4 h6 22. hxg5 hxg5 23. Rf3 Kf7 { Anand later explained
-that he got his preparation mixed up in move order. The idea of playing ...Bd7 first
-changes the coordination of the pieces at the moment of defending. } (23... Bd7 { The
-development of the bishop was planned before moving the king. }) 24. Nxf6 { The knight
-offers itself to expose the king. The rook's rise via h3 comes with a threat before
-Black can defend the third rank. } 24... Kxf6 25. Rh3 Rg8 26. Rh6+ Kf7 27. Rh7+ Ke8 28.
-Rcc7 { The second rook enters on c7. The bishop and the rooks keep up the pursuit even
-if the black queen captures in the center. } 28... Kd8 29. Bb5 Qxe4 30. Rxc8+ 1-0
+Rac1 Qd6 17. f4 f6 18. f5 Qe5 19. Nf4 g5 20. Nh5+ Kg8 21. h4 h6 22. hxg5 hxg5 23. Rf3 Kf7
+24. Nxf6 Kxf6 25. Rh3 Rg8 26. Rh6+ Kf7 27. Rh7+ Ke8 28. Rcc7 Kd8 29. Bb5 Qxe4 30. Rxc8+
+1-0
+
