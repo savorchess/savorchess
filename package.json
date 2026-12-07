@@ -15,7 +15,7 @@
   "dependencies": {
     "@lichess-org/chessground": "^10.5.0",
     "chessops": "^0.15.1",
-    "postgres": "3.4.7",
+    "postgres": "4.2.0",
     "snabbdom": "^3.6.2",
     "stockfish": "19.0.1",
     "ws": "^8.23.0"
