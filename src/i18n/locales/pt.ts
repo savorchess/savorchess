@@ -267,28 +267,6 @@ export const pt = {
     noEvaluation: (move: string) => `A engine não retornou uma avaliação para ${move}.`,
   },
 
-  markdown: {
-    title: (title: string) => `# Estudo: ${title}`,
-    event: (name: string, date: string) => `- **Evento:** ${name} (${date})`,
-    result: (result: string) => `- **Resultado:** ${result}`,
-    method: (guessTheMove: boolean) => `- **Método:** ${guessTheMove ? 'Lance do Mestre (Leitão / Kaidanov)' : 'Lance do Mago (Bronstein)'}`,
-    updated: (updatedAt: string) => `- **Atualizado em:** ${updatedAt}`,
-    summary: '## Resumo da Partida em 1 Frase (Aagaard)',
-    guess: '## Lance do Mestre & Pontos Cegos',
-    score: (points: number, maxPoints: number) => `- **Pontuação:** ${points} / ${maxPoints} (${Math.round((points / maxPoints) * 100)}%)`,
-    blindSpots: (count: number) => `- **Pontos cegos de visualização detectados:** ${count}`,
-    move: (move: string, master: string, points: number, maxPoints: number) => `### Lance ${move} (Mestre: ${master}) — ${points}/${maxPoints} pts`,
-    verdict: (text: string) => `- **Veredito:** ${text}`,
-    validLine: (number: number, line: string) => `- **Linha ${number} (válida):** ${line}`,
-    lineBlindSpot: (number: number, line: string, reason: string) => `- **Linha ${number} (ponto cego):** ${line} → ${reason}`,
-    note: (text: string) => `- **Nota:** ${text}`,
-    sorcerer: '## Lance do Mago (Passadas e Marcas)',
-    memory: '### Memória após a 1ª passada',
-    marks: '### Momentos marcados a lápis',
-    notebook: '## Anotações do Caderno',
-    notebookMove: (number: number, san: string, text: string) => `- **Lance ${number} (${san || 'Início'}):** ${text}`,
-  },
-
   scoring: {
     onlyMove: 'Lance único forçado (0 pontos por definição).',
     masterMove: 'Lance do mestre! (3 pontos)',
@@ -298,10 +276,6 @@ export const pt = {
     alternative: (diffPct: number) => `Lance Alternativo. Diferença de ${diffPct.toFixed(1)}% em relação ao mestre (2 pontos).`,
     slightlyInferior: (diffPct: number) => `Lance Um Pouco Inferior. Diferença de ${diffPct.toFixed(1)}% em relação ao mestre (1 ponto).`,
     inferior: (diffPct: number) => `Lance Inferior. Perda de ${diffPct.toFixed(1)}% da avaliação em relação ao mestre (-1 ponto).`,
-    noMove: 'Nenhum lance ou variante registrada.',
-    firstMoveBlindSpot: (masterSan: string) => `Ponto cego na visualização logo no 1º lance. O mestre jogou ${masterSan} (0 pontos).`,
-    laterBlindSpot: (masterSan: string) => `Você encontrou o lance do mestre (${masterSan}), mas teve ponto cego de visualização no cálculo da variante.`,
-    legalAlternative: (userFirstSan: string | undefined, masterSan: string) => `Alternativa legal (${userFirstSan}). Ligue o Stockfish para calcular os pontos exatos (0 a 4) pela diferença percentual em relação ao mestre (${masterSan}).`,
   },
 
   guess: {
