@@ -64,6 +64,25 @@ export const pt = {
     counterplay: 'Contrajogo',
   },
 
+  appearance: {
+    menu: 'Configurações do tabuleiro',
+    board: 'Tabuleiro',
+    pieces: 'Peças',
+    names: {
+      brown: 'Marrom',
+      blue: 'Azul',
+      green: 'Verde',
+      ic: 'IC',
+      purple: 'Roxo',
+      cburnett: 'Cburnett',
+      merida: 'Merida',
+      chessnut: 'Chessnut',
+      mpchess: 'MP Chess',
+      spatial: 'Spatial',
+      celtic: 'Celtic',
+    },
+  },
+
   study: {
     defaultName: (number: number) => `Estudo ${number}`,
     manage: 'Gerenciar estudos',

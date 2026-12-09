@@ -252,6 +252,20 @@ select.gs-inline-evaluation option[value=''] { color:#d69b58; }
 .gs-board-stack { width:100%; max-width:100%; display:flex; flex-direction:column; gap:2px; }
 .gs-board-column .gs-board-wrap { width:100%; max-width:100%; height:auto; aspect-ratio:1; }
 .gs-player-name { height:17px; color:#aaa; font-size:12px; line-height:17px; font-weight:500; padding:0 2px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.gs-player-row { position:relative; display:flex; align-items:center; gap:4px; height:17px; }
+.gs-player-row .gs-player-name { flex:1; min-width:0; }
+.gs-appearance { position:relative; flex:none; }
+.gs-appearance-toggle { display:grid; place-items:center; width:17px; height:17px; padding:0; border:0; border-radius:3px; background:transparent; color:#aaa; font-size:13px; line-height:1; cursor:pointer; }
+.gs-appearance-toggle:hover, .gs-appearance-toggle[aria-expanded="true"] { color:var(--text); background:var(--surface-2); }
+.gs-appearance-menu { position:absolute; z-index:20; top:20px; left:0; width:256px; box-sizing:border-box; padding:8px; border:1px solid var(--border, #444); border-radius:4px; background:var(--surface, #262421); box-shadow:0 4px 14px rgba(0,0,0,.45); }
+.gs-appearance-title { margin:2px 0 4px; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+.gs-appearance-title:not(:first-child) { margin-top:8px; }
+.gs-appearance-options { display:grid; grid-template-columns:repeat(auto-fill, 36px); gap:4px; }
+.gs-appearance-option { display:grid; place-items:center; width:36px; height:36px; padding:0; border:2px solid transparent; border-radius:3px; background:var(--surface-2, #333); cursor:pointer; }
+.gs-appearance-option:hover { border-color:var(--muted); }
+.gs-appearance-option.selected { border-color:var(--info, #3692e7); }
+.gs-board-swatch { display:block; width:28px; height:28px; border-radius:2px; }
+.gs-piece-preview { display:block; width:32px; height:32px; background-size:cover; background-repeat:no-repeat; }
 .gs-board-footer { position:relative; width:100%; max-width:100%; height:42px; min-height:42px; display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:1px; }
 .gs-board-controls { display:flex; justify-content:flex-end; align-items:center; gap:4px; margin-left:auto; }
 .gs-board-controls > .gs-btn { min-width:38px; min-height:38px; padding:5px 8px; font-size:18px; }

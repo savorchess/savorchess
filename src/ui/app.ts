@@ -16,6 +16,7 @@ import { describeBlindSpot, tokenToRawString, validateCandidateLine } from '../d
 import { gameTitle, loadSampleGames, MAX_STUDY_CHAPTERS, parsePgnFile, parseSinglePgn } from '../domain/pgn';
 import { PgnEditor, type MoveDirection, type PgnPath } from '../domain/pgn-editor';
 import { scoreGuessGame, GUESS_CATEGORIES, guessChoices } from '../domain/guess-the-move';
+import { BOARD_THEMES, PIECE_SETS, applyAppearance, loadAppearance, saveAppearance, type Appearance } from './appearance';
 import { lichessPgnUrl, MAX_LICHESS_PGN_CHARS, parseLichessStudyLink } from '../domain/lichess-link';
 import { loadTutorialsPgn } from '../domain/tutorials';
 import { isPencilComment, makeStudyPgn, positionNotes, type PencilMark } from '../domain/study-pgn';
@@ -150,6 +151,9 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let chapterMenuOpen = !activeChapter();
   let studyCreateOpen = false;
   let studyDraft = '';
+  let appearance: Appearance = loadAppearance();
+  applyAppearance(appearance);
+  let appearanceMenuOpen = false;
   let lichessLinkDraft = '';
   let lichessLoading = false;
   let catalogName: CatalogName | undefined;
@@ -1187,6 +1191,10 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     if (state.pgnImportOpen && target instanceof Element && !target.closest('.gs-pgn-import, .gs-pgn-import-toggle')) {
       closePgnImport();
     }
+    if (appearanceMenuOpen && target instanceof Element && !target.closest('.gs-appearance')) {
+      appearanceMenuOpen = false;
+      render();
+    }
   }, { capture: true });
 
   const heldSkipArrows = new Set<string>();
@@ -1202,6 +1210,13 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
 
   // Global keyboard shortcuts (arrow keys and Space).
   window.addEventListener('keydown', (e) => {
+    if (appearanceMenuOpen && e.key === 'Escape') {
+      e.preventDefault();
+      appearanceMenuOpen = false;
+      render();
+      document.querySelector<HTMLButtonElement>('.gs-appearance-toggle')?.focus();
+      return;
+    }
     if (state.pgnImportOpen && e.key === 'Escape') {
       e.preventDefault();
       closePgnImport();
@@ -1535,6 +1550,41 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     ]);
   }
 
+  function chooseAppearance(next: Partial<Appearance>): void {
+    appearance = { ...appearance, ...next };
+    saveAppearance(appearance);
+    render();
+  }
+
+  function renderAppearanceMenu(): VNode {
+    const names = msg.appearance.names as Record<string, string>;
+    return h('div.gs-appearance', [
+      h('button.gs-appearance-toggle', {
+        attrs: {
+          type: 'button', title: msg.appearance.menu, 'aria-label': msg.appearance.menu,
+          'aria-haspopup': 'true', 'aria-expanded': String(appearanceMenuOpen),
+        },
+        on: { click: () => { appearanceMenuOpen = !appearanceMenuOpen; render(); } },
+      }, '☰'),
+      appearanceMenuOpen ? h('div.gs-appearance-menu', { attrs: { role: 'group', 'aria-label': msg.appearance.menu } }, [
+        h('div.gs-appearance-title', msg.appearance.board),
+        h('div.gs-appearance-options', BOARD_THEMES.map((theme) => h('button.gs-appearance-option', {
+          key: `board-${theme}`,
+          class: { selected: appearance.board === theme },
+          attrs: { type: 'button', title: names[theme], 'aria-label': names[theme], 'aria-pressed': String(appearance.board === theme) },
+          on: { click: () => chooseAppearance({ board: theme }) },
+        }, [h('span.gs-board-swatch', { attrs: { 'data-swatch': theme } })]))),
+        h('div.gs-appearance-title', msg.appearance.pieces),
+        h('div.gs-appearance-options', PIECE_SETS.map((set) => h('button.gs-appearance-option', {
+          key: `pieces-${set}`,
+          class: { selected: appearance.pieces === set },
+          attrs: { type: 'button', title: names[set], 'aria-label': names[set], 'aria-pressed': String(appearance.pieces === set) },
+          on: { click: () => chooseAppearance({ pieces: set }) },
+        }, [h('span.gs-piece-preview', { attrs: { 'data-set': set, 'data-piece': 'wN' } })]))),
+      ]) : null,
+    ]);
+  }
+
   function renderLeftBoardPane(): VNode {
     const g = currentGame();
     const memory = inSorcererPhase('memory_replay');
@@ -1554,7 +1604,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     return h('main.gs-left-pane', [
       h('div.gs-card', [
         h('div.gs-board-stack', [
-            h('div.gs-player-name', topPlayer),
+            h('div.gs-player-row', [renderAppearanceMenu(), h('div.gs-player-name', topPlayer)]),
             h('div.gs-board-wrap', {
               class: {
                 'gs-board-read-only': inSorcererPhase('first_pass') || inSorcererPhase('reflection'),
