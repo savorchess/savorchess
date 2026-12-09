@@ -21,6 +21,8 @@ jobs:
           POSTGRES_USER: savor_ci
           POSTGRES_PASSWORD: savor_ci_ephemeral
           POSTGRES_DB: savor_ci
+        ports:
+          - 5432:5432
         options: >-
           --health-cmd "pg_isready -h 127.0.0.1 -U savor_ci -d savor_ci"
           --health-interval 5s
@@ -53,6 +55,17 @@ jobs:
           docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/migrations/001-library.sql
           docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/migrations/002-library-revision.sql
           docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/check-isolation.sql
+      - name: Verify portal startup check with runtime roles
+        env:
+          TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+          SAVORCHESS_AUTH_DATABASE_URL: postgresql://savor_auth_ci:ci_ephemeral@127.0.0.1:5432/savor_ci
+          SAVORCHESS_LIBRARY_DATABASE_URL: postgresql://savor_library_ci:ci_ephemeral@127.0.0.1:5432/savor_ci
+        run: |
+          docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE savor_auth_ci LOGIN PASSWORD 'ci_ephemeral' IN ROLE savor_auth;
+          CREATE ROLE savor_library_ci LOGIN PASSWORD 'ci_ephemeral' IN ROLE savor_library;
+          SQL
+          node --experimental-strip-types scripts/verify-runtime-db.mjs
       - name: Verify application files
         run: |
           test -s dist/index.html
