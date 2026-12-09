@@ -1505,7 +1505,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
           on: { change: importStudyFile },
         }),
       ]) : null,
-      studyCreateOpen ? h('form.gs-study-file', { on: { submit: (event: Event) => {
+      studyCreateOpen ? h('form.gs-study-lichess', { on: { submit: (event: Event) => {
         event.preventDefault();
         void importLichessStudy();
       } } }, [
