@@ -59,7 +59,7 @@ async function seed() {
     await tx`
       INSERT INTO savor.chapters (id, study_id, ordinal, name, pgn, progress)
       SELECT md5('chapter:' || i || ':' || s || ':' || c)::uuid, md5('study:' || i || ':' || s)::uuid,
-        c, 'Chapter ' || c, (${tx.array(payloads, 25)}::text[])[1 + (i + s + c) % 64], '{}'::jsonb
+        c, 'Chapter ' || c, (${payloads}::text[])[1 + (i + s + c) % 64], '{}'::jsonb
       FROM generate_series(1, ${accounts}::int) i CROSS JOIN generate_series(1, 5) s CROSS JOIN generate_series(1, 20) c
     `;
   });
