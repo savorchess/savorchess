@@ -252,12 +252,12 @@ select.gs-inline-evaluation option[value=''] { color:#d69b58; }
 .gs-board-stack { width:100%; max-width:100%; display:flex; flex-direction:column; gap:2px; }
 .gs-board-column .gs-board-wrap { width:100%; max-width:100%; height:auto; aspect-ratio:1; }
 .gs-player-name { height:17px; color:#aaa; font-size:12px; line-height:17px; font-weight:500; padding:0 2px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.gs-player-row { position:relative; display:flex; align-items:center; gap:4px; height:17px; }
+.gs-player-row { position:relative; z-index:30; display:flex; align-items:center; gap:2px; height:17px; }
 .gs-player-row .gs-player-name { flex:1; min-width:0; }
 .gs-appearance { position:relative; flex:none; }
-.gs-appearance-toggle { display:grid; place-items:center; width:17px; height:17px; padding:0; border:0; border-radius:3px; background:transparent; color:#aaa; font-size:13px; line-height:1; cursor:pointer; }
+.gs-appearance-toggle { display:flex; align-items:center; justify-content:center; width:25px; height:24px; margin:-4px 0 -3px -3px; padding:1px; border:0; border-radius:3px; background:transparent; color:#aaa; cursor:pointer; }
 .gs-appearance-toggle:hover, .gs-appearance-toggle[aria-expanded="true"] { color:var(--text); background:var(--surface-2); }
-.gs-appearance-menu { position:absolute; z-index:20; top:20px; left:0; width:256px; box-sizing:border-box; padding:8px; border:1px solid var(--border, #444); border-radius:4px; background:var(--surface, #262421); box-shadow:0 4px 14px rgba(0,0,0,.45); }
+.gs-appearance-menu { position:absolute; z-index:40; top:24px; left:0; width:256px; box-sizing:border-box; padding:8px; border:1px solid var(--border, #444); border-radius:4px; background:var(--surface, #262421); box-shadow:0 4px 14px rgba(0,0,0,.45); }
 .gs-appearance-title { margin:2px 0 4px; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
 .gs-appearance-title:not(:first-child) { margin-top:8px; }
 .gs-appearance-options { display:grid; grid-template-columns:repeat(auto-fill, 36px); gap:4px; }
