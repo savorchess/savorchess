@@ -1606,7 +1606,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     return h('main.gs-left-pane', [
       h('div.gs-card', [
         h('div.gs-board-stack', [
-            h('div.gs-player-row', [renderAppearanceMenu(), h('div.gs-player-name', topPlayer)]),
+            h('div.gs-player-row', [h('div.gs-player-name', topPlayer), renderAppearanceMenu()]),
             h('div.gs-board-wrap', {
               class: {
                 'gs-board-read-only': inSorcererPhase('first_pass') || inSorcererPhase('reflection'),
