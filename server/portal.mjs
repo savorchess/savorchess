@@ -49,7 +49,7 @@ export function createPortalServer(origin, { authStore, libraryStore, allowLocal
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Content-Security-Policy', [
       "default-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data: blob:", "object-src 'none'",
+      "font-src 'self' https://fonts.gstatic.com", "connect-src 'self' https://lichess.org", "img-src 'self' data: blob:", "object-src 'none'",
       "base-uri 'none'", "frame-ancestors 'none'", "form-action 'self'",
     ].join('; '));
     try {

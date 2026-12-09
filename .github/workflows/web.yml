@@ -40,6 +40,8 @@ jobs:
       - run: npm run build
       - name: Verify library and session
         run: node --experimental-strip-types scripts/verify-portal-library.mjs
+      - name: Verify Lichess study links
+        run: node --experimental-strip-types scripts/verify-lichess-link.mjs
       - name: Verify PGN portability
         run: |
           pgn_dir=$(mktemp -d)
