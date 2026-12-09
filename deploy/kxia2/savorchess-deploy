@@ -64,7 +64,7 @@ check() {
 
 apply() {
   git checkout -q --detach "$1" &&
-    (cd "$APP" && npm ci --no-audit --no-fund --loglevel=error && npm run build) &&
+    (cd "$APP" && npm ci --ignore-scripts --no-audit --no-fund --loglevel=error && npm run build) &&
     systemctl restart "$SERVICE" &&
     check
 }
