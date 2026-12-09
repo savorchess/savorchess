@@ -1,7 +1,7 @@
 import '@lichess-org/chessground/assets/chessground.base.css';
 import '@lichess-org/chessground/assets/chessground.brown.css';
-import '@lichess-org/chessground/assets/chessground.cburnett.css';
 import './styles/main.css';
+import './styles/appearance.css';
 import { startApp } from './ui/app';
 import { initLanguage, isLanguage, language, LANGUAGES, msg, onLanguageChange, setLanguage } from './i18n/index';
 import { useLichessWorkspace, usePortalWorkspace } from './storage/workspace';

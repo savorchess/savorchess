@@ -68,6 +68,25 @@ export const en: Catalog = {
     counterplay: 'Counterplay',
   },
 
+  appearance: {
+    menu: 'Board settings',
+    board: 'Board',
+    pieces: 'Pieces',
+    names: {
+      brown: 'Brown',
+      blue: 'Blue',
+      green: 'Green',
+      ic: 'IC',
+      purple: 'Purple',
+      cburnett: 'Cburnett',
+      merida: 'Merida',
+      chessnut: 'Chessnut',
+      mpchess: 'MP Chess',
+      spatial: 'Spatial',
+      celtic: 'Celtic',
+    },
+  },
+
   study: {
     defaultName: (number: number) => `Study ${number}`,
     manage: 'Manage studies',
