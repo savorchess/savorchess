@@ -16,6 +16,7 @@ import { describeBlindSpot, tokenToRawString, validateCandidateLine } from '../d
 import { gameTitle, loadSampleGames, MAX_STUDY_CHAPTERS, parsePgnFile, parseSinglePgn } from '../domain/pgn';
 import { PgnEditor, type MoveDirection, type PgnPath } from '../domain/pgn-editor';
 import { scoreGuessGame, GUESS_CATEGORIES, guessChoices } from '../domain/guess-the-move';
+import { lichessPgnUrl, MAX_LICHESS_PGN_CHARS, parseLichessStudyLink } from '../domain/lichess-link';
 import { loadTutorialsPgn } from '../domain/tutorials';
 import { isPencilComment, makeStudyPgn, positionNotes, type PencilMark } from '../domain/study-pgn';
 import { NativeWsEngineAdapter, WasmEngineAdapter } from '../engine/adapters';
@@ -149,6 +150,8 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let chapterMenuOpen = !activeChapter();
   let studyCreateOpen = false;
   let studyDraft = '';
+  let lichessLinkDraft = '';
+  let lichessLoading = false;
   let catalogName: CatalogName | undefined;
   let chapterDraft = '';
   let defaultFolder: ChapterFolder | undefined;
@@ -693,6 +696,44 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
       render();
     } finally {
       input.value = '';
+    }
+  }
+
+  async function importLichessStudy(): Promise<void> {
+    if (lichessLoading) return;
+    const link = parseLichessStudyLink(lichessLinkDraft);
+    if (!link) {
+      chapterFileNotice = msg.study.lichessInvalidLink;
+      render();
+      return;
+    }
+    lichessLoading = true;
+    chapterFileNotice = msg.study.lichessLoading;
+    render();
+    try {
+      let response: Response;
+      try {
+        response = await fetch(lichessPgnUrl(link), { headers: { Accept: 'application/x-chess-pgn' }, credentials: 'omit' });
+      } catch {
+        throw new Error(msg.study.lichessFailed);
+      }
+      if (response.status === 404 || response.status === 403 || response.status === 401) throw new Error(msg.study.lichessNotFound);
+      if (response.status === 429) throw new Error(msg.study.lichessRateLimited);
+      if (!response.ok) throw new Error(msg.study.lichessFailed);
+      const text = await response.text();
+      if (text.length > MAX_LICHESS_PGN_CHARS) throw new Error(msg.study.lichessTooLarge);
+      const { games, invalid, discarded } = parsePgnFile(text);
+      if (discarded) throw new Error(msg.study.overLimit(MAX_STUDY_CHAPTERS));
+      if (!games.length || invalid) throw new Error(msg.study.emptyOrInvalidFile);
+      const name = studyDraft.trim() || games[0].studyName || games[0].event || msg.study.name;
+      const study = newStudy(catalog.studies.length + 1, name);
+      lichessLinkDraft = '';
+      addChapters(games, [msg.study.imported(games.length)], '', study);
+    } catch (error) {
+      chapterFileNotice = error instanceof Error ? error.message : msg.study.openFailed;
+      render();
+    } finally {
+      lichessLoading = false;
     }
   }
 
@@ -1463,6 +1504,20 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
           attrs: { type: 'file', accept: '.pgn,application/x-chess-pgn', 'aria-label': msg.study.importFromPgn },
           on: { change: importStudyFile },
         }),
+      ]) : null,
+      studyCreateOpen ? h('form.gs-study-file', { on: { submit: (event: Event) => {
+        event.preventDefault();
+        void importLichessStudy();
+      } } }, [
+        h('label', [
+          msg.study.importFromLichess,
+          h('input.gs-input', {
+            attrs: { type: 'url', 'aria-label': msg.study.importFromLichess, maxlength: 200, autocomplete: 'off', spellcheck: 'false' },
+            props: { placeholder: msg.study.lichessPlaceholder, value: lichessLinkDraft },
+            on: { input: (event: Event) => { lichessLinkDraft = (event.target as HTMLInputElement).value; } },
+          }),
+        ]),
+        h('button.gs-btn.small', { attrs: { type: 'submit', disabled: lichessLoading } }, msg.study.lichessImport),
       ]) : null,
       h('button.gs-btn.small', {
         attrs: { type: 'button' }, on: { click: () => { void addTutorials(); } },
