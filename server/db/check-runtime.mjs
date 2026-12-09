@@ -16,11 +16,11 @@ async function checkRole(sql, expected, forbidden, ownTables, otherTables, libra
         AND NOT pg_has_role(relowner, 'MEMBER')
         AND NOT has_table_privilege(name, 'TRUNCATE')
         AND (NOT ${library} OR row_security_active(name::regclass)))
-       FROM unnest(${sql.array(ownTables, 25)}::text[]) AS t(name)
+       FROM unnest(${ownTables}::text[]) AS t(name)
        JOIN pg_class ON oid = name::regclass) AS own_access,
       (SELECT bool_or(has_any_column_privilege(name, 'SELECT, INSERT, UPDATE, REFERENCES')
         OR has_table_privilege(name, 'DELETE, TRUNCATE, TRIGGER'))
-       FROM unnest(${sql.array(otherTables, 25)}::text[]) AS t(name)) AS cross_access
+       FROM unnest(${otherTables}::text[]) AS t(name)) AS cross_access
   `;
   if (!access?.own_access || access.cross_access) throw new Error('Incompatible portal runtime permissions or RLS settings.');
 }
