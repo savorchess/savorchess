@@ -1,6 +1,6 @@
 /** Board colors and piece sets, chosen in the board menu and kept in this browser. */
-export const BOARD_THEMES = ['brown', 'blue', 'green', 'ic', 'purple'] as const;
-export const PIECE_SETS = ['cburnett', 'merida', 'chessnut', 'mpchess', 'spatial', 'celtic'] as const;
+export const BOARD_THEMES = ['brown', 'blue', 'green', 'ic', 'purple', 'blue2', 'blue3', 'grey', 'olive', 'pink'] as const;
+export const PIECE_SETS = ['cburnett', 'merida', 'alpha', 'companion', 'staunty', 'maestro', 'kosal', 'mpchess', 'spatial'] as const;
 
 export type BoardTheme = typeof BOARD_THEMES[number];
 export type PieceSet = typeof PIECE_SETS[number];

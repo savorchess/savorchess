@@ -5,8 +5,9 @@
 - **Figurine notation font** `lichess.chess.woff2`, by the pgn4web authors, is distributed by Lichess under GPLv2 or later. [Lichess credits](https://github.com/lichess-org/lila/blob/master/COPYING.md) · [Editable font source](https://github.com/lichess-org/lila/blob/master/public/font/lichess.chess.sfd)
 - **Piece sets** in `src/assets/pieces/`, chosen in the board menu, come from the [Lichess piece collection](https://github.com/lichess-org/lila/blob/master/COPYING.md) and keep their own licenses:
   - **Cburnett**, by Colin M. L. Burnett, and **Merida**, by Armando Hernandez Marroquin: GPLv2 or later.
-  - **Chessnut**, by Alexis Luengas: Apache License 2.0. [Source and license](https://github.com/LexLuengas/chessnut-pieces)
-  - **MP Chess**, by Maxime Chupin: GPLv3 or later. [Source](https://github.com/chupinmaxime)
-  - **Spatial** and **Celtic**, by Maurizio Monge: MIT License, Copyright (c) Maurizio Monge. [Source and license](https://github.com/maurimo/chess-art)
-- **Board colors** in the board menu (Brown, Blue, Green, IC, Purple) use the same color values as the Lichess board themes; no Lichess board image is bundled.
+  - **MP Chess**, by Maxime Chupin: GPLv3 or later. **Spatial**, by Maurizio Monge: MIT License, Copyright (c) Maurizio Monge. [Source and license](https://github.com/maurimo/chess-art)
+  - **Alpha**, by Eric Bentzen, and **Companion**, by David L. Brown: freeware fonts from [enpassant.dk](http://www.enpassant.dk/chess/fonteng.htm). Alpha is "free for personal non commercial use".
+  - **Staunty** and **Maestro**, by sadsnake1: CC BY-NC-SA 4.0.
+  - **Kosal**, by Kosal Sen: CC BY 4.0.
+- **Board colors** in the board menu use the same color values as the Lichess board themes; no Lichess board image is bundled.
 

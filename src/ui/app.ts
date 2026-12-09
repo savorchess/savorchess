@@ -1565,7 +1565,9 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
           'aria-haspopup': 'true', 'aria-expanded': String(appearanceMenuOpen),
         },
         on: { click: () => { appearanceMenuOpen = !appearanceMenuOpen; render(); } },
-      }, '☰'),
+      }, [h('svg.gs-toolbar-icon', { attrs: { viewBox: '0 0 24 24', 'aria-hidden': 'true' } }, [
+        h('path', { attrs: { d: 'M4 6h16M4 12h16M4 18h16' } }),
+      ])]),
       appearanceMenuOpen ? h('div.gs-appearance-menu', { attrs: { role: 'group', 'aria-label': msg.appearance.menu } }, [
         h('div.gs-appearance-title', msg.appearance.board),
         h('div.gs-appearance-options', BOARD_THEMES.map((theme) => h('button.gs-appearance-option', {
