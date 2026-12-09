@@ -266,28 +266,6 @@ export const en: Catalog = {
     noEvaluation: (move: string) => `The engine returned no evaluation for ${move}.`,
   },
 
-  markdown: {
-    title: (title: string) => `# Study: ${title}`,
-    event: (name: string, date: string) => `- **Event:** ${name} (${date})`,
-    result: (result: string) => `- **Result:** ${result}`,
-    method: (guessTheMove: boolean) => `- **Method:** ${guessTheMove ? 'Guess the Move (Leitão / Kaidanov)' : "Sorcerer's Moves (Bronstein)"}`,
-    updated: (updatedAt: string) => `- **Updated:** ${updatedAt}`,
-    summary: '## One-sentence game summary (Aagaard)',
-    guess: '## Guess the Move and blind spots',
-    score: (points: number, maxPoints: number) => `- **Score:** ${points} / ${maxPoints} (${Math.round((points / maxPoints) * 100)}%)`,
-    blindSpots: (count: number) => `- **Visualization blind spots:** ${count}`,
-    move: (move: string, master: string, points: number, maxPoints: number) => `### Move ${move} (Master: ${master}) — ${points}/${maxPoints} pts`,
-    verdict: (text: string) => `- **Verdict:** ${text}`,
-    validLine: (number: number, line: string) => `- **Line ${number} (valid):** ${line}`,
-    lineBlindSpot: (number: number, line: string, reason: string) => `- **Line ${number} (blind spot):** ${line} → ${reason}`,
-    note: (text: string) => `- **Note:** ${text}`,
-    sorcerer: "## Sorcerer's Moves (passes and marks)",
-    memory: '### Memory after the first pass',
-    marks: '### Pencil marks',
-    notebook: '## Notebook notes',
-    notebookMove: (number: number, san: string, text: string) => `- **Move ${number} (${san || 'Start'}):** ${text}`,
-  },
-
   scoring: {
     onlyMove: 'Only legal move (0 points).',
     masterMove: "Master's move! (3 points)",
@@ -297,10 +275,6 @@ export const en: Catalog = {
     alternative: (diffPct: number) => `Alternative move. Difference from the master: ${diffPct.toFixed(1)}% (2 points).`,
     slightlyInferior: (diffPct: number) => `Slightly inferior move. Difference from the master: ${diffPct.toFixed(1)}% (1 point).`,
     inferior: (diffPct: number) => `Inferior move. Evaluation loss against the master: ${diffPct.toFixed(1)}% (-1 point).`,
-    noMove: 'No move or variation recorded.',
-    firstMoveBlindSpot: (masterSan: string) => `Visualization error on the first move. The master played ${masterSan} (0 points).`,
-    laterBlindSpot: (masterSan: string) => `You found the master's move (${masterSan}), but missed something while calculating the variation.`,
-    legalAlternative: (userFirstSan: string | undefined, masterSan: string) => `Legal alternative (${userFirstSan}). Start Stockfish to score it from 0 to 4 based on the evaluation difference from the master's move (${masterSan}).`,
   },
 
   guess: {
