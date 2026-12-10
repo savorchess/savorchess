@@ -65,6 +65,7 @@ export const pt = {
   },
 
   explorer: {
+    toggle: 'Mostrar ou ocultar o explorador de aberturas',
     title: 'Explorador de aberturas (mestres)',
     move: 'Lance',
     games: 'Partidas',

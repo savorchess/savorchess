@@ -564,7 +564,11 @@ h2, h3 {
   font-size: 12px;
 }
 
-.gs-explorer { margin-top:8px; padding:8px; border-radius:4px; background:var(--surface); font-size:13px; }
+.gs-explorer-tools { display:flex; justify-content:flex-start; margin-top:4px; }
+.gs-explorer-toggle { display:flex; align-items:center; justify-content:center; width:25px; height:24px; padding:1px; border:0; border-radius:3px; background:transparent; color:#aaa; cursor:pointer; }
+.gs-explorer-toggle:hover { color:var(--text); background:var(--surface-2); }
+.gs-explorer-toggle.active { color:var(--info); }
+.gs-explorer { margin-top:4px; padding:8px; border-radius:4px; background:var(--surface); font-size:13px; }
 .gs-explorer-head { display:flex; align-items:baseline; gap:8px; margin-bottom:6px; color:var(--muted); }
 .gs-explorer-head strong { color:var(--text); font-weight:500; }
 .gs-explorer-opening { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }

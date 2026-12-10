@@ -155,6 +155,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let appearance: Appearance = loadAppearance();
   applyAppearance(appearance);
   let appearanceMenuOpen = false;
+  let explorerOpen = (() => { try { return localStorage.getItem('savorchess.explorer') !== 'off'; } catch { return true; } })();
   let explorer: { fen: string; result?: ExplorerResult; failure?: ExplorerFailure } | undefined;
   let explorerRequest: AbortController | undefined;
   let explorerTimer: number | undefined;
@@ -2336,9 +2337,26 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     if (move) playPgnMove(move);
   }
 
+  function toggleExplorer(): void {
+    explorerOpen = !explorerOpen;
+    try { localStorage.setItem('savorchess.explorer', explorerOpen ? 'on' : 'off'); } catch { /* The choice still applies until the page closes. */ }
+    if (!explorerOpen) { explorerRequest?.abort(); window.clearTimeout(explorerTimer); explorer = undefined; }
+    render();
+  }
+
   function renderExplorer(): VNode | null {
     if (!pgnEditor || editorView() !== 'original_pgn') return null;
     const text = msg.explorer;
+    const toggle = h('div.gs-explorer-tools', [
+      h('button.gs-icon-btn.gs-explorer-toggle', {
+        class: { active: explorerOpen },
+        attrs: { type: 'button', title: text.toggle, 'aria-label': text.toggle, 'aria-pressed': String(explorerOpen) },
+        on: { click: toggleExplorer },
+      }, [h('svg.gs-toolbar-icon', { attrs: { viewBox: '0 0 24 24', 'aria-hidden': 'true' } }, [
+        h('path', { attrs: { 'stroke-linejoin': 'round', d: 'M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5ZM12 6.5v13' } }),
+      ])]),
+    ]);
+    if (!explorerOpen) return h('div.gs-explorer-wrap', [toggle]);
     const fen = pgnEditor.fen;
     ensureExplorer(fen);
     const data = explorer?.fen === fen ? explorer : undefined;
@@ -2388,13 +2406,13 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
         ]) : null,
       ];
     }
-    return h('section.gs-explorer', { attrs: { 'aria-label': text.title } }, [
+    return h('div.gs-explorer-wrap', [toggle, h('section.gs-explorer', { attrs: { 'aria-label': text.title } }, [
       h('div.gs-explorer-head', [
         h('strong', text.title),
         result?.opening ? h('span.gs-explorer-opening', `${result.opening.eco} ${result.opening.name}`) : null,
       ]),
       ...body,
-    ]);
+    ])]);
   }
 
   function renderGameAnnotations(): VNode {

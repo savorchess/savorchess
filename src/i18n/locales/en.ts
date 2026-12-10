@@ -69,6 +69,7 @@ export const en: Catalog = {
   },
 
   explorer: {
+    toggle: 'Show or hide the opening explorer',
     title: 'Opening explorer (masters)',
     move: 'Move',
     games: 'Games',
