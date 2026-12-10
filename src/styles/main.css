@@ -563,3 +563,28 @@ h2, h3 {
   color: var(--muted);
   font-size: 12px;
 }
+
+.gs-explorer { margin-top:8px; padding:8px; border-radius:4px; background:var(--surface); font-size:13px; }
+.gs-explorer-head { display:flex; align-items:baseline; gap:8px; margin-bottom:6px; color:var(--muted); }
+.gs-explorer-head strong { color:var(--text); font-weight:500; }
+.gs-explorer-opening { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.gs-explorer table { width:100%; border-collapse:collapse; }
+.gs-explorer th { padding:2px 6px; color:var(--muted); font-size:11px; font-weight:400; text-align:left; }
+.gs-explorer td { padding:3px 6px; }
+.gs-explorer .num { text-align:right; white-space:nowrap; }
+.gs-explorer .san { width:56px; font-weight:600; }
+.gs-explorer-move { cursor:pointer; }
+.gs-explorer-move:hover, .gs-explorer-move:focus-visible { background:var(--surface-2); outline:none; }
+.gs-explorer-total td { border-top:1px solid var(--border); color:var(--muted); }
+.gs-explorer-bar { display:flex; width:100%; min-width:120px; height:18px; overflow:hidden; border-radius:3px; font-size:11px; line-height:18px; text-align:center; }
+.gs-explorer-bar > span { overflow:hidden; white-space:nowrap; }
+.gs-explorer-bar .white { background:#fff; color:#333; }
+.gs-explorer-bar .draws { background:#777; color:#fff; }
+.gs-explorer-bar .black { background:#000; color:#ddd; }
+.gs-explorer-games h3 { margin:10px 0 2px; color:var(--muted); font-size:11px; font-weight:400; text-transform:uppercase; letter-spacing:.04em; }
+.gs-explorer-games a { color:var(--text); text-decoration:none; }
+.gs-explorer-games a:hover { text-decoration:underline; }
+.gs-explorer-games .names { overflow:hidden; max-width:0; white-space:nowrap; text-overflow:ellipsis; width:100%; }
+.gs-explorer-games .vs { color:var(--muted); }
+.gs-explorer-games .result, .gs-explorer-games .year { color:var(--muted); white-space:nowrap; text-align:right; }
+.gs-explorer-status { margin:4px 0; color:var(--muted); }

@@ -42,6 +42,8 @@ jobs:
         run: node --experimental-strip-types scripts/verify-portal-library.mjs
       - name: Verify Lichess study links
         run: node --experimental-strip-types scripts/verify-lichess-link.mjs
+      - name: Verify opening explorer
+        run: node --experimental-strip-types scripts/verify-opening-explorer.mjs
       - name: Verify PGN portability
         run: |
           pgn_dir=$(mktemp -d)

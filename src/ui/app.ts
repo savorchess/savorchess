@@ -16,6 +16,7 @@ import { describeBlindSpot, tokenToRawString, validateCandidateLine } from '../d
 import { gameTitle, loadSampleGames, MAX_STUDY_CHAPTERS, parsePgnFile, parseSinglePgn } from '../domain/pgn';
 import { PgnEditor, type MoveDirection, type PgnPath } from '../domain/pgn-editor';
 import { scoreGuessGame, GUESS_CATEGORIES, guessChoices } from '../domain/guess-the-move';
+import { fetchMasters, lichessGameUrl, resultShares, totalGames, type ExplorerFailure, type ExplorerResult } from '../domain/opening-explorer';
 import { BOARD_THEMES, PIECE_SETS, applyAppearance, loadAppearance, saveAppearance, type Appearance } from './appearance';
 import { lichessPgnUrl, MAX_LICHESS_PGN_CHARS, parseLichessStudyLink } from '../domain/lichess-link';
 import { loadTutorialsPgn } from '../domain/tutorials';
@@ -154,6 +155,9 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let appearance: Appearance = loadAppearance();
   applyAppearance(appearance);
   let appearanceMenuOpen = false;
+  let explorer: { fen: string; result?: ExplorerResult; failure?: ExplorerFailure } | undefined;
+  let explorerRequest: AbortController | undefined;
+  let explorerTimer: number | undefined;
   let lichessLinkDraft = '';
   let lichessLoading = false;
   let catalogName: CatalogName | undefined;
@@ -2304,6 +2308,92 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
         inSorcererPhase('reflection') ? null : inSorcererPhase('memory_replay') ? renderMemoryReplay() : renderMoveTable(),
         guessTheMove ? renderGuessStatus() : null,
       ]),
+      renderExplorer(),
+    ]);
+  }
+
+  /** Loads the masters data for the position on the board; quick moves through the game wait 250 ms. */
+  function ensureExplorer(fen: string): void {
+    if (explorer?.fen === fen) return;
+    explorerRequest?.abort();
+    window.clearTimeout(explorerTimer);
+    explorer = { fen };
+    const request = new AbortController();
+    explorerRequest = request;
+    explorerTimer = window.setTimeout(() => {
+      fetchMasters(fen, request.signal).then((result) => {
+        if (explorerRequest === request) { explorer = { fen, result }; render(); }
+      }, (error: unknown) => {
+        if (request.signal.aborted || explorerRequest !== request) return;
+        explorer = { fen, failure: error === 'rate-limited' ? 'rate-limited' : 'unavailable' };
+        render();
+      });
+    }, 250);
+  }
+
+  function playExplorerMove(san: string): void {
+    const move = pgnEditor?.moveFromSan(san);
+    if (move) playPgnMove(move);
+  }
+
+  function renderExplorer(): VNode | null {
+    if (!pgnEditor || editorView() !== 'original_pgn') return null;
+    const text = msg.explorer;
+    const fen = pgnEditor.fen;
+    ensureExplorer(fen);
+    const data = explorer?.fen === fen ? explorer : undefined;
+    const result = data?.result;
+    const number = (value: number) => value.toLocaleString(msg.locale);
+    const bar = (entry: { white: number; draws: number; black: number }) => {
+      const shares = resultShares(entry);
+      return h('span.gs-explorer-bar', { attrs: { title: `${shares[0]}% / ${shares[1]}% / ${shares[2]}%` } },
+        (['white', 'draws', 'black'] as const).map((kind, i) => h(`span.${kind}`, { style: { width: `${shares[i]}%` } }, shares[i] >= 12 ? `${shares[i]}%` : '')));
+    };
+    let body: Array<VNode | null>;
+    if (data?.failure) {
+      body = [h('p.gs-explorer-status', { attrs: { role: 'status' } }, data.failure === 'rate-limited' ? text.rateLimited : text.unavailable)];
+    } else if (!result) {
+      body = [h('p.gs-explorer-status', { attrs: { role: 'status' } }, text.loading)];
+    } else if (!result.moves.length && !totalGames(result)) {
+      body = [h('p.gs-explorer-status', { attrs: { role: 'status' } }, text.noGames)];
+    } else {
+      body = [
+        h('table.gs-explorer-moves', [
+          h('thead', h('tr', [h('th', text.move), h('th.num', text.games), h('th', text.results)])),
+          h('tbody', [
+            ...result.moves.map((move) => h('tr.gs-explorer-move', {
+              key: move.san,
+              attrs: { tabindex: '0', role: 'button', 'aria-label': `${move.san}, ${number(totalGames(move))} ${text.games}` },
+              on: {
+                click: () => playExplorerMove(move.san),
+                keydown: (event: KeyboardEvent) => {
+                  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); playExplorerMove(move.san); }
+                },
+              },
+            }, [h('td.san', move.san), h('td.num', number(totalGames(move))), h('td', bar(move))])),
+            h('tr.gs-explorer-total', [h('td.san', 'Σ'), h('td.num', number(totalGames(result))), h('td', bar(result))]),
+          ]),
+        ]),
+        result.topGames.length ? h('div.gs-explorer-games', [
+          h('h3', text.topGames),
+          h('table', h('tbody', result.topGames.map((game) => h('tr', { key: game.id }, [
+            h('td.names', h('a', { attrs: { href: lichessGameUrl(game.id), target: '_blank', rel: 'noopener noreferrer' } }, [
+              h('span', `${game.white.name}${game.white.rating ? ` (${game.white.rating})` : ''}`),
+              h('span.vs', ' – '),
+              h('span', `${game.black.name}${game.black.rating ? ` (${game.black.rating})` : ''}`),
+            ])),
+            h('td.result', game.winner === 'white' ? '1-0' : game.winner === 'black' ? '0-1' : '½-½'),
+            h('td.year', game.year ? String(game.year) : ''),
+          ])))),
+        ]) : null,
+      ];
+    }
+    return h('section.gs-explorer', { attrs: { 'aria-label': text.title } }, [
+      h('div.gs-explorer-head', [
+        h('strong', text.title),
+        result?.opening ? h('span.gs-explorer-opening', `${result.opening.eco} ${result.opening.name}`) : null,
+      ]),
+      ...body,
     ]);
   }
 

@@ -68,6 +68,18 @@ export const en: Catalog = {
     counterplay: 'Counterplay',
   },
 
+  explorer: {
+    title: 'Opening explorer (masters)',
+    move: 'Move',
+    games: 'Games',
+    results: 'White / draws / Black',
+    topGames: 'Top games',
+    loading: 'Loading…',
+    noGames: 'No master games reach this position.',
+    unavailable: 'Could not reach the Lichess explorer.',
+    rateLimited: 'Too many requests to Lichess. Try again in a minute.',
+  },
+
   appearance: {
     menu: 'Board settings',
     board: 'Board',
