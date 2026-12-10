@@ -161,6 +161,11 @@ export class PgnEditor {
       .map((candidate) => normalizeMove(this.position, candidate));
   }
 
+  /** The legal move written as `san` in the current position, if there is one. */
+  moveFromSan(san: string): Move | undefined {
+    return parseSan(this.position, san);
+  }
+
   play(move: Move): boolean {
     const node = this.nodeAt(this.path);
     if (!node || !this.position.isLegal(move)) return false;

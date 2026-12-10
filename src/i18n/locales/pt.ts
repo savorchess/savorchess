@@ -64,6 +64,18 @@ export const pt = {
     counterplay: 'Contrajogo',
   },
 
+  explorer: {
+    title: 'Explorador de aberturas (mestres)',
+    move: 'Lance',
+    games: 'Partidas',
+    results: 'Brancas / empates / Pretas',
+    topGames: 'Melhores partidas',
+    loading: 'Carregando…',
+    noGames: 'Nenhuma partida de mestres chega a esta posição.',
+    unavailable: 'Não foi possível acessar o explorador do Lichess.',
+    rateLimited: 'Muitas consultas ao Lichess. Tente de novo em um minuto.',
+  },
+
   appearance: {
     menu: 'Configurações do tabuleiro',
     board: 'Tabuleiro',
