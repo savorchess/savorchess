@@ -17,7 +17,8 @@ const I18N = {
     "portal.title": "Enter SavorChess",
     "portal.close": "Back",
     "portal.oauth": "Continue with Lichess",
-    "portal.foot": "Sign in on lichess.org. Your password stays with Lichess.",
+    "portal.google": "Continue with Google",
+    "portal.foot": "Your password stays with Lichess or Google. SavorChess never sees it.",
 
     "oss.title": "Open source, standing on the shoulders of Lichess",
     "oss.body": "SavorChess is built with open-source libraries created by the Lichess project — chessground (the board) and chessops (the rules) — both licensed under GPL-3.0-or-later. In return, SavorChess is — and will always remain — free software under the same license. The source code is public.",
@@ -30,11 +31,12 @@ const I18N = {
 
     "footer.legal": "Not affiliated with, or endorsed by, Lichess. Built with love for the game.",
     "footer.license": "Released under GPL-3.0-or-later.",
+    "footer.privacy": "Privacy",
 
     "auth.cancelled": "Sign-in was cancelled. You can try again.",
     "auth.invalid": "This sign-in link expired or is invalid. Start again from this page.",
-    "auth.unavailable": "We couldn't connect to Lichess. Please try again in a moment.",
-    "auth.expired": "Your session ended. Sign in with Lichess to return to your studies.",
+    "auth.unavailable": "We couldn't complete the sign-in. Please try again in a moment.",
+    "auth.expired": "Your session ended. Sign in again to return to your studies.",
   },
   pt: {
     "eyebrow": "Código aberto · Ferramenta de estudo para enxadristas",
@@ -54,7 +56,8 @@ const I18N = {
     "portal.title": "Entrar no SavorChess",
     "portal.close": "Voltar",
     "portal.oauth": "Continuar com Lichess",
-    "portal.foot": "Entre em lichess.org. Sua senha fica com o Lichess.",
+    "portal.google": "Continuar com Google",
+    "portal.foot": "Sua senha fica com o Lichess ou o Google. O SavorChess nunca a vê.",
 
     "oss.title": "Código aberto, sobre os ombros do Lichess",
     "oss.body": "O SavorChess é construído com bibliotecas de código aberto criadas pelo projeto Lichess — chessground (o tabuleiro) e chessops (as regras) — ambas sob a licença GPL-3.0-or-later. Em troca, o SavorChess é — e sempre será — software livre sob a mesma licença. O código-fonte é público.",
@@ -67,11 +70,12 @@ const I18N = {
 
     "footer.legal": "Sem vínculo oficial ou endosso do Lichess. Feito com amor pelo jogo.",
     "footer.license": "Distribuído sob a licença GPL-3.0-or-later.",
+    "footer.privacy": "Privacidade",
 
     "auth.cancelled": "O login foi cancelado. Você pode tentar de novo.",
     "auth.invalid": "Este link de login expirou ou é inválido. Comece novamente por esta página.",
-    "auth.unavailable": "Não foi possível conectar ao Lichess. Tente novamente em instantes.",
-    "auth.expired": "Sua sessão terminou. Entre com o Lichess para voltar aos estudos.",
+    "auth.unavailable": "Não foi possível concluir o login. Tente novamente em instantes.",
+    "auth.expired": "Sua sessão terminou. Entre novamente para voltar aos estudos.",
   },
 };
 
@@ -152,6 +156,11 @@ function init() {
   );
   $("#login-open").addEventListener("click", () => login.showModal());
   $("#login-close").addEventListener("click", () => login.close());
+
+  fetch("/auth/providers", { headers: { Accept: "application/json" } })
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((p) => { $("#login-google").hidden = !p.google; })
+    .catch(() => {});
 
   $("#year").textContent = new Date().getFullYear();
 

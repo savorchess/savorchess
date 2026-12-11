@@ -46,17 +46,17 @@ export function postgresAuthStore(sql) {
         return true;
       });
     },
-    async saveSession(id, { id: subject, username }, seconds) {
+    async saveSession(id, { id: subject, username }, seconds, provider = 'lichess') {
       await sql.begin(async (tx) => {
-        await tx`SELECT pg_advisory_xact_lock(hashtextextended(${'lichess:' + subject}, 0))`;
+        await tx`SELECT pg_advisory_xact_lock(hashtextextended(${provider + ':' + subject}, 0))`;
         const [identity] = await tx`
-          SELECT account_id FROM savor.identities WHERE provider = 'lichess' AND subject = ${subject}
+          SELECT account_id FROM savor.identities WHERE provider = ${provider} AND subject = ${subject}
         `;
         let accountId = identity?.account_id;
         if (!accountId) {
           const [account] = await tx`INSERT INTO savor.accounts (display_name) VALUES (${username}) RETURNING id`;
           accountId = account.id;
-          await tx`INSERT INTO savor.identities VALUES ('lichess', ${subject}, ${accountId})`;
+          await tx`INSERT INTO savor.identities VALUES (${provider}, ${subject}, ${accountId})`;
         } else {
           await tx`UPDATE savor.accounts SET display_name = ${username} WHERE id = ${accountId} AND display_name <> ${username}`;
         }

@@ -7,6 +7,7 @@ import { createLibraryRoutes, saveWelcomeGift } from './library.mjs';
 
 const files = new Map([
   ['/landing/', '../landing/index.html'],
+  ['/privacidade/', '../landing/privacidade.html'],
   ['/landing/main.js', '../landing/main.js'],
   ['/landing/styles.css', '../landing/styles.css'],
   ['/landing/assets/icon.png', '../landing/assets/icon.png'],
@@ -40,9 +41,9 @@ async function serveFile(req, res, file, publicAsset = false) {
   }
 }
 
-export function createPortalServer(origin, { authStore, libraryStore, allowLocal = false } = {}) {
+export function createPortalServer(origin, { authStore, libraryStore, allowLocal = false, google } = {}) {
   if (!origin) throw new Error('Set SAVORCHESS_ORIGIN to the public HTTPS origin of the portal.');
-  const auth = createAuthRoutes({ origin, allowLocal, store: authStore });
+  const auth = createAuthRoutes({ origin, allowLocal, store: authStore, google });
   const library = libraryStore && createLibraryRoutes({ origin, sessionFor: auth.sessionFor, store: libraryStore });
   return createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');

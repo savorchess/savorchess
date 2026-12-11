@@ -22,12 +22,13 @@ const first = { id: randomUUID(), username: 'Primeira' };
 const second = { id: randomUUID(), username: 'Segunda' };
 const callbacks = new Map();
 const sessions = new Map();
+const savedProviders = [];
 const durable = {
   session: (id) => sessions.get(id),
   saveLogin: (id, data) => { callbacks.set(id, data); return true; },
   login: (id) => callbacks.get(id),
   removeLogin: (id) => callbacks.delete(id),
-  saveSession: (id, profile) => { sessions.set(id, profile.id === 'first' ? first : second); return true; },
+  saveSession: (id, profile, seconds, provider) => { sessions.set(id, profile.id === 'first' ? first : second); savedProviders.push([provider, profile]); return true; },
   removeSession: (id) => sessions.delete(id),
 };
 const lichess = async (url, options) => {
@@ -76,6 +77,51 @@ await localAuth({
   headers: { host: new URL(localOrigin).host, cookie: localSessionCookie },
 }, response(), () => { servedLibrary = true; });
 assert.equal(servedLibrary, true);
+
+// Google sign-in: only configured when both settings exist, stores sub and name, never an e-mail.
+const clientId = '123456-abc.apps.googleusercontent.com';
+const idToken = (claims) => `x.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.y`;
+let googleClaims = { iss: 'https://accounts.google.com', aud: clientId, exp: Math.floor(Date.now() / 1000) + 600, sub: '1234567890', name: 'Maria  Silva', email: 'maria@example.com' };
+const googleRequests = [];
+const googleFetch = async (url, options) => {
+  googleRequests.push([String(url.href ?? url), options.body?.toString()]);
+  return Response.json({ id_token: idToken(googleClaims), access_token: 'ignored' });
+};
+const googleAuth = (settings = { clientId, clientSecret: 'secret' }) => createAuthRoutes({ origin, store: durable, fetcher: googleFetch, google: settings });
+assert.deepEqual(JSON.parse((await runAuth(googleAuth(), '/auth/providers')).body), { lichess: true, google: true });
+assert.deepEqual(JSON.parse((await runAuth(auth(), '/auth/providers')).body), { lichess: true, google: false });
+assert.equal((await runAuth(auth(), '/auth/google')).headers.Location, '/landing/?auth=unavailable');
+assert.throws(() => googleAuth({ clientId: 'evil.example.com', clientSecret: 'secret' }));
+const googleStart = await runAuth(googleAuth(), '/auth/google');
+const googleUrl = new URL(googleStart.headers.Location);
+assert.equal(googleUrl.origin + googleUrl.pathname, 'https://accounts.google.com/o/oauth2/v2/auth');
+assert.equal(googleUrl.searchParams.get('scope'), 'openid profile');
+assert.equal(googleUrl.searchParams.get('client_id'), clientId);
+assert.equal(googleUrl.searchParams.get('redirect_uri'), origin + '/auth/google/callback');
+assert.equal(googleUrl.searchParams.get('code_challenge_method'), 'S256');
+const googleCookie = googleStart.headers['Set-Cookie'][0].split(';')[0];
+const googleState = googleUrl.searchParams.get('state');
+const googleCallback = '/auth/google/callback?code=4%2F0Aexample-code_1&state=' + googleState;
+// A login started for Lichess cannot be finished on the Google callback.
+const crossStart = await runAuth(googleAuth(), '/auth/lichess');
+const crossState = new URL(crossStart.headers.Location).searchParams.get('state');
+assert.equal((await runAuth(googleAuth(), '/auth/google/callback?code=abc&state=' + crossState, 'GET', crossStart.headers['Set-Cookie'][0].split(';')[0])).headers.Location, '/landing/?auth=invalid');
+const googleDone = await runAuth(googleAuth(), googleCallback, 'GET', googleCookie);
+assert.equal(googleDone.headers.Location, '/presente/');
+assert.equal(savedProviders.at(-1)[0], 'google');
+assert.deepEqual(savedProviders.at(-1)[1], { id: '1234567890', username: 'Maria Silva'.replace(' ', '  ') });
+assert.ok(!JSON.stringify(savedProviders).includes('maria@example.com'));
+const tokenRequest = googleRequests.at(-1);
+assert.equal(tokenRequest[0], 'https://oauth2.googleapis.com/token');
+assert.ok(tokenRequest[1].includes('client_secret=secret') && tokenRequest[1].includes('code_verifier='));
+// Wrong audience, expired token, or odd subject are rejected.
+for (const bad of [{ aud: 'other.apps.googleusercontent.com' }, { exp: 1 }, { sub: 'abc' }, { iss: 'https://evil.example' }]) {
+  googleClaims = { ...googleClaims, ...bad };
+  const attempt = await runAuth(googleAuth(), '/auth/google');
+  const result = await runAuth(googleAuth(), '/auth/google/callback?code=abc&state=' + new URL(attempt.headers.Location).searchParams.get('state'), 'GET', attempt.headers['Set-Cookie'][0].split(';')[0]);
+  assert.equal(result.headers.Location, '/landing/?auth=unavailable');
+  googleClaims = { iss: 'https://accounts.google.com', aud: clientId, exp: Math.floor(Date.now() / 1000) + 600, sub: '1234567890', name: 'Maria  Silva' };
+}
 
 const catalogs = new Map();
 const chapters = new Map();

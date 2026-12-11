@@ -24,6 +24,7 @@ const librarySql = postgres(libraryUrl, { ...options, max: 12 });
 const server = createPortalServer(origin, {
   authStore: postgresAuthStore(authSql), libraryStore: postgresLibraryStore(librarySql),
   allowLocal,
+  google: { clientId: process.env.SAVORCHESS_GOOGLE_CLIENT_ID, clientSecret: process.env.SAVORCHESS_GOOGLE_CLIENT_SECRET },
 });
 try {
   await checkRuntimeDatabase(authSql, librarySql);

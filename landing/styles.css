@@ -264,6 +264,9 @@ a { color: inherit; }
   font-size: 1.15rem;
   line-height: 1;
 }
+.oauth-google { flex: none; }
+.btn-oauth + .btn-oauth { margin-top: 10px; }
+.btn-oauth[hidden] { display: none; }
 .link { color: var(--accent-2); text-decoration: none; }
 .link:hover { text-decoration: underline; }
 
@@ -339,3 +342,13 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- privacy page ---------- */
+.legal { max-width: 760px; margin: 0 auto; padding: 40px var(--pad) 24px; line-height: 1.65; }
+.legal h1 { font-family: "Cinzel", serif; font-size: 1.8rem; margin: 0 0 6px; }
+.legal h2 { font-size: 1.1rem; margin: 26px 0 6px; color: var(--accent); }
+.legal p, .legal li { color: var(--text); font-size: 0.95rem; }
+.legal ul { padding-left: 20px; }
+.legal .updated { color: var(--muted-2); font-size: 0.82rem; }
+.legal-nav { display: flex; gap: 16px; margin: 0 0 18px; font-size: 0.9rem; }
+.legal hr { border: 0; border-top: 1px solid var(--line); margin: 44px 0; }
