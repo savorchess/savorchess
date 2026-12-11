@@ -42,7 +42,11 @@ body {
   background:var(--surface);
 }
 .sv-session-bar[hidden] { display:none; }
-#portal-account { margin-inline-start:auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); }
+#portal-link-status { margin-inline-start:auto; color:var(--muted); font-size:12px; }
+#portal-link-status:empty { display:none; }
+#portal-link-account { text-decoration:none; }
+#portal-link-account[hidden] { display:none; }
+#portal-account { margin-inline-start:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); }
 .sv-language.gs-input { width:auto; flex:none; padding:3px 6px; font-size:12px; }
 .sv-with-bar .gs-shell { height:calc(100vh - 44px); }
 

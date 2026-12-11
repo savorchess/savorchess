@@ -47,6 +47,9 @@ fi
 if [[ -z $("${query[@]}" -Atc 'SELECT 1 FROM savor.migrations WHERE version = 2') ]]; then
   "${query[@]}" -f server/db/migrations/002-library-revision.sql
 fi
+if [[ -z $("${query[@]}" -Atc 'SELECT 1 FROM savor.migrations WHERE version = 3') ]]; then
+  "${query[@]}" -f server/db/migrations/003-link-accounts.sql
+fi
 "${query[@]}" <<'SQL'
 DO $$
 BEGIN

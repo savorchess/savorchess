@@ -9,6 +9,14 @@ export const en: Catalog = {
     signOut: 'Sign out',
     localTitle: 'SavorChess — Active Game Study',
     language: 'Language',
+    linkGoogle: 'Link Google',
+    linkLichess: 'Link Lichess',
+    linkStatus: {
+      ok: 'Sign-in linked.',
+      cancelled: 'Linking was cancelled.',
+      invalid: 'Linking could not be completed.',
+      unavailable: 'Linking is unavailable right now.',
+    },
   },
 
   library: {

@@ -1,4 +1,4 @@
--- Transactional check for a development database with migrations 001 and 002.
+-- Transactional check for a development database with migrations 001 to 003.
 BEGIN;
 
 INSERT INTO savor.accounts (id, display_name) VALUES

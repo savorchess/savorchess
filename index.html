@@ -8,7 +8,9 @@
   <body>
     <header id="session-bar" class="sv-session-bar" hidden>
       <strong>SavorChess</strong>
+      <span id="portal-link-status" role="status"></span>
       <span id="portal-account"></span>
+      <a id="portal-link-account" class="gs-btn small" href="#" hidden></a>
       <select id="language-select" class="gs-input sv-language"></select>
       <form id="portal-logout" method="post" action="/auth/logout" hidden>
         <button class="gs-btn small" type="submit">Sair</button>

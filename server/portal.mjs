@@ -8,6 +8,7 @@ import { createLibraryRoutes, saveWelcomeGift } from './library.mjs';
 const files = new Map([
   ['/landing/', '../landing/index.html'],
   ['/privacidade/', '../landing/privacidade.html'],
+  ['/vincular/vincular.js', './vincular.js'],
   ['/landing/main.js', '../landing/main.js'],
   ['/landing/styles.css', '../landing/styles.css'],
   ['/landing/assets/icon.png', '../landing/assets/icon.png'],
@@ -86,6 +87,12 @@ export function createPortalServer(origin, { authStore, libraryStore, allowLocal
         else if ((await libraryStore.catalog(account.id)).studies.some(({ chapters }) => chapters.length)) {
           res.writeHead(303, { Location: '/portal/' }).end();
         } else await serveFile(req, res, './gift.html');
+        return;
+      }
+      if (pathname === '/vincular/') {
+        res.setHeader('Cache-Control', 'no-store');
+        if (!await auth.sessionFor(req)) res.writeHead(303, { Location: '/landing/' }).end();
+        else await serveFile(req, res, './vincular.html');
         return;
       }
       if (pathname === '/' || pathname === '/index.html' || pathname === '/landing' || pathname === '/landing/index.html') {

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SavorChess</title>
+    <link rel="icon" href="/landing/assets/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/landing/styles.css">
+    <style>
+      main { display: grid; min-height: 100vh; place-items: center; padding: var(--pad); }
+      .link-card {
+        width: min(100%, 40rem);
+        padding: clamp(1.5rem, 5vw, 3rem);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .link-card .brand-intro { flex-wrap: wrap; gap: 0.85rem; margin: 0 0 1.5rem; }
+      .link-card .brand-mark { width: 3.5rem; height: auto; border-radius: var(--radius-sm); }
+      .link-card .brand-name { font-size: 1.6rem; line-height: 1.15; }
+      .link-card h1 { margin: 0 0 0.6rem; font-size: 1.4rem; line-height: 1.3; }
+      .link-card p, .link-card li { color: var(--muted); }
+      .link-card ul { padding-left: 1.2rem; }
+      .link-card .note { color: var(--text); padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+      .link-actions { display: grid; gap: 0.6rem; margin-top: 1.4rem; }
+      .link-actions form { margin: 0; }
+      .link-actions .btn { width: 100%; }
+      .btn-quiet { background: transparent; border-color: var(--line); color: var(--text); }
+      .btn-quiet:hover, .btn-quiet:focus-visible { border-color: var(--accent); }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="bg-board" aria-hidden="true"></div>
+    <main>
+      <div class="link-card">
+        <div class="brand brand-intro">
+          <img class="brand-mark" src="/landing/assets/icon.png" alt="" width="56" height="56">
+          <span class="brand-name">Savor<span class="brand-accent">Chess</span></span>
+        </div>
+        <h1 id="link-title"></h1>
+        <p class="note" id="link-note" role="status" hidden></p>
+        <p id="link-intro"></p>
+        <ul id="link-benefits"></ul>
+        <div class="link-actions">
+          <a class="btn btn-oauth" id="link-start" href="#"><span id="link-start-label"></span></a>
+          <form id="link-skip" method="post" action="/auth/link/skip">
+            <button class="btn btn-quiet" type="submit" id="link-skip-label"></button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <script src="/vincular/vincular.js"></script>
+  </body>
+</html>
