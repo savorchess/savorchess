@@ -15,6 +15,8 @@ Configure two connections for the portal, preferably through the service's secre
 | `SAVORCHESS_AUTH_DATABASE_URL` | PostgreSQL login that inherits `savor_auth`. |
 | `SAVORCHESS_LIBRARY_DATABASE_URL` | PostgreSQL login that inherits `savor_library`. |
 | `SAVORCHESS_ORIGIN` | HTTPS origin with the same host forwarded by the proxy. |
+| `SAVORCHESS_GOOGLE_CLIENT_ID` | Optional. Google OAuth client ID. Google sign-in stays hidden unless both Google variables are set. |
+| `SAVORCHESS_GOOGLE_CLIENT_SECRET` | Optional. Google OAuth client secret. Keep it only in the server environment file. |
 
 Both logins use the same database and are separate from the table owner. The library login must run with row-level security (RLS) active and have neither superuser privileges nor RLS bypass. The portal sets `savor.account_id` for each transaction, based on the authenticated session. The SQL check creates two test accounts, switches identities on the same connection, and rolls back. Run it with PostgreSQL in normal mode.
 
