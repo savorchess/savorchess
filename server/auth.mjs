@@ -231,10 +231,11 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
           redirect(res, target === 'portal' ? `${PORTAL}?link=${storage.link ? 'ok' : 'unavailable'}` : afterLogin);
           return true;
         }
-      } else if (session) {
+      } else if (session && (!session.providers || session.providers.includes(kind))) {
         redirect(res, afterLogin);
         return true;
       }
+      // Signed in with a different method: "Continue with X" means a new sign-in with X, which replaces the session.
       if (kind === 'google' && !google) {
         redirect(res, linking && target === 'portal' ? `${PORTAL}?link=unavailable` : `${LANDING}?auth=unavailable`);
         return true;

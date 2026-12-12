@@ -124,7 +124,8 @@ async function boot(): Promise<void> {
         return;
       }
     } else useLichessWorkspace(account.id);
-    document.getElementById('portal-account')!.textContent = account.username;
+    const methods = (account.providers ?? []).map((provider) => (provider === 'google' ? 'Google' : provider === 'lichess' ? 'Lichess' : provider));
+    document.getElementById('portal-account')!.textContent = methods.length ? `${account.username} · ${methods.join(' + ')}` : account.username;
     showLinkStatus();
     void showLinkOption(account);
     document.getElementById('portal-logout')!.hidden = false;
