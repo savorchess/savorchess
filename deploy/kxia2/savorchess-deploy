@@ -10,6 +10,8 @@ APP=/srv/savorchess
 NODE_DIR=/opt/node-v22.23.5-linux-x64/bin
 SERVICE=savorchess
 ENV_FILE=/etc/savorchess/portal.env
+DB_PORT=5433
+DB_NAME=savorchess
 LOG=/var/log/savorchess-deploy.log
 LOCK=/run/savorchess-deploy.lock
 export PATH="$NODE_DIR:$PATH"
@@ -91,9 +93,21 @@ if [[ $found == "$previous" ]]; then
   exit 70
 fi
 
+# Migrations are applied by hand, before the deploy. Refuse only while the database is behind the
+# newest migration shipped in the target version. Migrations must stay compatible with the previous
+# version, because a rollback runs the old code against the migrated database.
 if ! git diff --quiet "$previous" "$found" -- server/db/migrations; then
-  log "REFUSED $tag: database migrations differ from $previous_name; apply them by hand first"
-  exit 67
+  needed=$(git ls-tree --name-only "$found" server/db/migrations/ | sed -n 's#.*/\([0-9]\{3\}\)-[^/]*\.sql$#\1#p' | sort | tail -n 1)
+  applied=$(runuser -u postgres -- psql -X -p "$DB_PORT" -d "$DB_NAME" -Atc 'SELECT coalesce(max(version), 0) FROM savor.migrations' 2>/dev/null || true)
+  if [[ ! $needed =~ ^[0-9]{3}$ || ! $applied =~ ^[0-9]+$ ]]; then
+    log "REFUSED $tag: could not compare the database migration version (needed '${needed:-?}', applied '${applied:-?}')"
+    exit 67
+  fi
+  if ((10#$applied < 10#$needed)); then
+    log "REFUSED $tag: the database is at migration $applied but $tag needs $needed; apply the migrations by hand first"
+    exit 67
+  fi
+  log "Database migration $applied covers $tag (needs $needed)"
 fi
 
 log "DEPLOY $previous_name ($previous) -> $tag ($found)"
