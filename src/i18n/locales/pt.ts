@@ -5,6 +5,14 @@ export const pt = {
     signOut: 'Sair',
     localTitle: 'GameSavor — Estudo Ativo de Partidas',
     language: 'Idioma',
+    linkGoogle: 'Vincular Google',
+    linkLichess: 'Vincular Lichess',
+    linkStatus: {
+      ok: 'Acesso vinculado.',
+      cancelled: 'A vinculação foi cancelada.',
+      invalid: 'Não foi possível concluir a vinculação.',
+      unavailable: 'Vinculação indisponível no momento.',
+    },
   },
 
   library: {

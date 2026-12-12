@@ -7,7 +7,9 @@ import { initLanguage, isLanguage, language, LANGUAGES, msg, onLanguageChange, s
 import { useLichessWorkspace, usePortalWorkspace } from './storage/workspace';
 import { PortalLibrary } from './storage/portal-library';
 
-async function readAccount(): Promise<{ id: string; username: string; library: boolean } | null> {
+type Account = { id: string; username: string; library: boolean; providers?: string[] };
+
+async function readAccount(): Promise<Account | null> {
   const response = await fetch('/auth/session', { cache: 'no-store' });
   if (response.status === 401) return null;
   if (!response.ok) throw new Error('Session unavailable.');
@@ -63,6 +65,35 @@ function showSessionBar(): void {
   document.getElementById('session-bar')!.hidden = false;
 }
 
+async function showLinkOption(account: Account): Promise<void> {
+  const link = document.getElementById('portal-link-account') as HTMLAnchorElement;
+  const owned = account.providers ?? [];
+  if (owned.length !== 1) return;
+  const target = owned[0] === 'lichess' ? 'google' : 'lichess';
+  if (target === 'google') {
+    const available = await fetch('/auth/providers').then((response) => response.json()).catch(() => ({}));
+    if (!available.google) return;
+  }
+  link.href = `/auth/link/${target}?to=portal`;
+  const label = () => { link.textContent = target === 'google' ? msg.session.linkGoogle : msg.session.linkLichess; };
+  onLanguageChange(label);
+  label();
+  link.hidden = false;
+}
+
+function showLinkStatus(): void {
+  const entry = new URL(location.href);
+  const status = entry.searchParams.get('link');
+  if (!status) return;
+  entry.searchParams.delete('link');
+  history.replaceState(history.state, '', entry);
+  if (!Object.hasOwn(msg.session.linkStatus, status)) return;
+  const note = document.getElementById('portal-link-status')!;
+  const show = () => { note.textContent = msg.session.linkStatus[status as keyof typeof msg.session.linkStatus]; };
+  onLanguageChange(show);
+  show();
+}
+
 async function boot(): Promise<void> {
   const appRoot = document.getElementById('app');
   if (!appRoot) return;
@@ -94,6 +125,8 @@ async function boot(): Promise<void> {
       }
     } else useLichessWorkspace(account.id);
     document.getElementById('portal-account')!.textContent = account.username;
+    showLinkStatus();
+    void showLinkOption(account);
     document.getElementById('portal-logout')!.hidden = false;
     const checkSession = async () => {
       try {

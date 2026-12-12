@@ -11,6 +11,9 @@ const GOOGLE_ISSUERS = new Set(['https://accounts.google.com', 'accounts.google.
 const GOOGLE_CLIENT_ID = /^[\w-]{1,128}\.apps\.googleusercontent\.com$/;
 const START_PATHS = new Map([['/auth/lichess', 'lichess'], ['/auth/google', 'google']]);
 const CALLBACK_PATHS = new Map([['/auth/lichess/callback', 'lichess'], ['/auth/google/callback', 'google']]);
+const LINK_PATHS = new Map([['/auth/link/lichess', 'lichess'], ['/auth/link/google', 'google']]);
+const LINK_PURPOSES = new Map([['presente', 'link-onboarding'], ['portal', 'link-portal']]);
+const OTHER_PROVIDER = { lichess: 'google', google: 'lichess' };
 const CODE_PATTERN = { lichess: /^\w{1,4096}$/, google: /^[\w./~-]{1,4096}$/ };
 const PORTAL = '/portal/';
 const LANDING = '/landing/';
@@ -80,7 +83,7 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
     saveLogin: (id, data, seconds) => store(logins, MAX_PENDING, id, data, seconds),
     saveSession: (id, account, seconds, provider = 'lichess') => store(sessions, MAX_SESSIONS, id, {
       account: provider === 'lichess' ? account : { ...account, id: `${provider}:${account.id}` },
-    }, seconds),
+    }, seconds) && { created: false },
   };
   const sessionFor = (req) => storage.session(cookieValue(req, sessionCookie));
 
@@ -154,7 +157,7 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
       res.writeHead(400).end('SavorChess: endereço inválido. / Invalid address.');
       return true;
     }
-    const expectedMethod = path === '/auth/logout' ? 'POST' : 'GET';
+    const expectedMethod = path === '/auth/logout' || path === '/auth/link/skip' ? 'POST' : 'GET';
     if (req.method !== expectedMethod && !(isPortal && req.method === 'HEAD')) {
       res.writeHead(405, { Allow: expectedMethod }).end();
       return true;
@@ -165,8 +168,10 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
     const loginId = cookieValue(req, loginCookie);
     const startProvider = START_PATHS.get(path);
     const callbackProvider = CALLBACK_PATHS.get(path);
-    const provider = startProvider ?? callbackProvider;
+    const linkProvider = LINK_PATHS.get(path);
+    const provider = startProvider ?? callbackProvider ?? linkProvider;
     const callback = provider && new URL(`/auth/${provider}/callback`, base).href;
+    const target = url.searchParams.get('to') === 'portal' ? 'portal' : 'presente';
     const clientId = secure ? base.host : `savorchess-${base.host}`;
     if (isPortal) {
       if (!session) redirect(res, LANDING);
@@ -185,28 +190,47 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
         await storage.removeLogin(loginId);
         redirect(res, LANDING, [cookie(sessionCookie, '', 0, secure), cookie(loginCookie, '', 0, secure)]);
       }
-    } else if (startProvider) {
-      if (session) {
+    } else if (path === '/auth/link/skip') {
+      if (req.headers.origin !== base.origin) res.writeHead(403).end();
+      else if (!session) redirect(res, LANDING);
+      else {
+        await storage.answerLinkPrompt?.(session.id);
+        redirect(res, target === 'portal' ? PORTAL : afterLogin);
+      }
+    } else if (startProvider || linkProvider) {
+      const kind = startProvider ?? linkProvider;
+      const linking = Boolean(linkProvider);
+      if (linking) {
+        if (!session) {
+          redirect(res, LANDING);
+          return true;
+        }
+        if (!storage.link || session.providers?.includes(kind)) {
+          redirect(res, target === 'portal' ? `${PORTAL}?link=${storage.link ? 'ok' : 'unavailable'}` : afterLogin);
+          return true;
+        }
+      } else if (session) {
         redirect(res, afterLogin);
         return true;
       }
-      if (startProvider === 'google' && !google) {
-        redirect(res, `${LANDING}?auth=unavailable`);
+      if (kind === 'google' && !google) {
+        redirect(res, linking && target === 'portal' ? `${PORTAL}?link=unavailable` : `${LANDING}?auth=unavailable`);
         return true;
       }
       await storage.removeLogin(loginId);
       const id = randomId();
       const verifier = randomId();
       const state = randomId();
-      if (!await storage.saveLogin(id, { verifier, state, callback }, LOGIN_SECONDS)) {
+      const purpose = linking ? LINK_PURPOSES.get(target) : 'login';
+      if (!await storage.saveLogin(id, { verifier, state, callback, purpose, accountId: linking ? session.id : null }, LOGIN_SECONDS)) {
         redirect(res, `${LANDING}?auth=unavailable`);
         return true;
       }
-      const authorization = new URL(startProvider === 'google' ? GOOGLE_AUTHORIZE : '/oauth', LICHESS);
+      const authorization = new URL(kind === 'google' ? GOOGLE_AUTHORIZE : '/oauth', LICHESS);
       authorization.search = new URLSearchParams({
-        response_type: 'code', client_id: startProvider === 'google' ? google.clientId : clientId, redirect_uri: callback, state,
+        response_type: 'code', client_id: kind === 'google' ? google.clientId : clientId, redirect_uri: callback, state,
         code_challenge_method: 'S256', code_challenge: createHash('sha256').update(verifier).digest('base64url'),
-        ...(startProvider === 'google' ? { scope: 'openid profile', prompt: 'select_account' } : {}),
+        ...(kind === 'google' ? { scope: 'openid profile', prompt: 'select_account' } : {}),
       }).toString();
       redirect(res, authorization.href, [cookie(loginCookie, id, LOGIN_SECONDS, secure)]);
     } else if (callbackProvider) {
@@ -221,20 +245,41 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
         return true;
       }
       const cookies = [cookie(loginCookie, '', 0, secure)];
+      const linking = login.purpose === 'link-onboarding' || login.purpose === 'link-portal';
+      const toPortal = login.purpose === 'link-portal';
+      // Where a link attempt ends: the portal shows a short status line; the onboarding step shows its own page.
+      const linkExit = (status) => toPortal && status !== 'conflict'
+        ? `${PORTAL}?link=${status}`
+        : status === 'ok' && !toPortal ? afterLogin
+          : `/vincular/?${new URLSearchParams({ from: OTHER_PROVIDER[callbackProvider], to: toPortal ? 'portal' : 'presente', status })}`;
+      if (linking && (!session || session.id !== login.accountId)) {
+        redirect(res, `${LANDING}?auth=invalid`, cookies);
+        return true;
+      }
       const code = url.searchParams.get('code');
       const error = url.searchParams.get('error');
       if (error || !CODE_PATTERN[callbackProvider].test(code ?? '') || (callbackProvider === 'google' && !google)) {
-        redirect(res, `${LANDING}?auth=${error === 'access_denied' ? 'cancelled' : 'invalid'}`, cookies);
+        const status = error === 'access_denied' ? 'cancelled' : 'invalid';
+        redirect(res, linking ? linkExit(status) : `${LANDING}?auth=${status}`, cookies);
         return true;
       }
       try {
         const account = callbackProvider === 'google' ? await googleIdentity(code, login) : await lichessIdentity(code, login, clientId);
+        if (linking) {
+          const result = await storage.link(login.accountId, callbackProvider, account.id, account.username);
+          redirect(res, linkExit(result === 'linked' || result === 'already' ? 'ok' : result === 'conflict' ? 'conflict' : 'unavailable'), cookies);
+          return true;
+        }
         await storage.removeSession(sessionId);
         const freshId = randomId();
-        if (!await storage.saveSession(freshId, account, SESSION_SECONDS, callbackProvider)) throw new Error('Session limit');
-        redirect(res, afterLogin, [...cookies, cookie(sessionCookie, freshId, SESSION_SECONDS, secure)]);
+        const saved = await storage.saveSession(freshId, account, SESSION_SECONDS, callbackProvider);
+        if (!saved) throw new Error('Session limit');
+        // A brand-new account is offered the chance to add its other sign-in method before the welcome gift.
+        const offerLink = saved.created && Boolean(storage.link) && (OTHER_PROVIDER[callbackProvider] !== 'google' || Boolean(google));
+        const next = offerLink ? `/vincular/?${new URLSearchParams({ from: callbackProvider, to: 'presente' })}` : afterLogin;
+        redirect(res, next, [...cookies, cookie(sessionCookie, freshId, SESSION_SECONDS, secure)]);
       } catch {
-        redirect(res, `${LANDING}?auth=unavailable`, cookies);
+        redirect(res, linking ? linkExit('unavailable') : `${LANDING}?auth=unavailable`, cookies);
       }
     } else res.writeHead(404).end();
     return true;

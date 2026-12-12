@@ -123,6 +123,87 @@ for (const bad of [{ aud: 'other.apps.googleusercontent.com' }, { exp: 1 }, { su
   googleClaims = { iss: 'https://accounts.google.com', aud: clientId, exp: Math.floor(Date.now() / 1000) + 600, sub: '1234567890', name: 'Maria  Silva' };
 }
 
+// Linking a second sign-in method to the signed-in account.
+const linked = [];
+const answered = [];
+let linkResult = 'linked';
+const accountSessions = new Map();
+const linkStore = {
+  session: (id) => accountSessions.get(id),
+  saveLogin: (id, data) => { callbacks.set(id, data); return true; },
+  login: (id) => callbacks.get(id),
+  removeLogin: (id) => callbacks.delete(id),
+  saveSession: (id, profile) => { accountSessions.set(id, { id: profile.id === 'newcomer' ? 'new-account' : 'account-1', username: profile.username, providers: ['lichess'] }); return { created: profile.id === 'newcomer' }; },
+  removeSession: (id) => accountSessions.delete(id),
+  link: (account, provider, subject, username) => { linked.push([account, provider, subject, username]); return linkResult; },
+  answerLinkPrompt: (account) => { answered.push(account); },
+};
+const linkFetch = async (url, options) => {
+  if (String(url.href ?? url) === 'https://oauth2.googleapis.com/token') return googleFetch(url, options);
+  return lichess(url, options);
+};
+const linkAuth = (settings = { clientId, clientSecret: 'secret' }) => createAuthRoutes({ origin, store: linkStore, fetcher: linkFetch, google: settings });
+accountSessions.set('A'.repeat(43), { id: 'account-1', username: 'Primeira', providers: ['lichess'] });
+const sessionOf = `__Host-savorchess-session=${'A'.repeat(43)}`;
+const cookieOf = (response, index = 0) => response.headers['Set-Cookie'][index].split(';')[0];
+const finishLink = async (handler, start, query = 'code=4%2F0Aexample&') => {
+  const state = new URL(start.headers.Location).searchParams.get('state');
+  return runAuth(handler, `/auth/google/callback?${query}state=${state}`, 'GET', `${cookieOf(start)}; ${sessionOf}`);
+};
+
+assert.equal((await runAuth(linkAuth(), '/auth/link/google')).headers.Location, '/landing/');
+for (const [target, purpose] of [['presente', 'link-onboarding'], ['portal', 'link-portal']]) {
+  const handler = linkAuth();
+  const start = await runAuth(handler, `/auth/link/google?to=${target}`, 'GET', sessionOf);
+  assert.match(start.headers.Location, /^https:\/\/accounts\.google\.com\//);
+  const pendingLogin = [...callbacks.values()].at(-1);
+  assert.equal(pendingLogin.purpose, purpose);
+  assert.equal(pendingLogin.accountId, 'account-1');
+  linkResult = 'linked';
+  const done = await finishLink(handler, start);
+  assert.equal(done.headers.Location, target === 'portal' ? '/portal/?link=ok' : '/presente/');
+  assert.deepEqual(linked.at(-1), ['account-1', 'google', '1234567890', 'Maria  Silva']);
+  linkResult = 'conflict';
+  const conflict = await finishLink(handler, await runAuth(handler, `/auth/link/google?to=${target}`, 'GET', sessionOf));
+  assert.equal(conflict.headers.Location, `/vincular/?from=lichess&to=${target}&status=conflict`);
+  linkResult = 'linked';
+  const cancelled = await finishLink(handler, await runAuth(handler, `/auth/link/google?to=${target}`, 'GET', sessionOf), 'error=access_denied&');
+  assert.equal(cancelled.headers.Location, target === 'portal' ? '/portal/?link=cancelled' : '/vincular/?from=lichess&to=presente&status=cancelled');
+}
+// A link started by one account cannot be finished by another session, and a sign-in method the account already has is not restarted.
+accountSessions.set('B'.repeat(43), { id: 'account-2', username: 'Segunda', providers: ['lichess'] });
+const hijackStart = await runAuth(linkAuth(), '/auth/link/google?to=portal', 'GET', sessionOf);
+const hijackState = new URL(hijackStart.headers.Location).searchParams.get('state');
+assert.equal((await runAuth(linkAuth(), '/auth/google/callback?code=4%2F0Aexample&state=' + hijackState, 'GET', `${cookieOf(hijackStart)}; __Host-savorchess-session=${'B'.repeat(43)}`)).headers.Location, '/landing/?auth=invalid');
+accountSessions.set('C'.repeat(43), { id: 'account-3', username: 'Terceira', providers: ['google', 'lichess'] });
+assert.equal((await runAuth(linkAuth(), '/auth/link/google?to=portal', 'GET', `__Host-savorchess-session=${'C'.repeat(43)}`)).headers.Location, '/portal/?link=ok');
+assert.equal((await runAuth(linkAuth({}), '/auth/link/google?to=portal', 'GET', sessionOf)).headers.Location, '/portal/?link=unavailable');
+
+// "Not now" / "keep separate": POST only, same origin only, and it records the answer.
+const skipRequest = (headers) => {
+  const res = response();
+  return linkAuth()({ method: 'POST', url: '/auth/link/skip?to=portal', headers: { host, ...headers } }, res).then(() => res);
+};
+assert.equal((await skipRequest({ origin: 'https://evil.example', cookie: sessionOf })).status, 403);
+assert.equal((await skipRequest({ origin, cookie: undefined })).headers.Location, '/landing/');
+const skipped = await skipRequest({ origin, cookie: sessionOf });
+assert.equal(skipped.headers.Location, '/portal/');
+assert.deepEqual(answered, ['account-1']);
+assert.equal((await runAuth(linkAuth(), '/auth/link/skip', 'GET', sessionOf)).status, 405);
+
+// A brand-new account is sent to the link step before the gift; a returning one is not.
+const newcomerFetch = async (url, options) => {
+  if (url.pathname === '/api/account') return Response.json({ id: 'newcomer', username: 'Novato' });
+  return lichess(url, options);
+};
+const newcomerAuth = (settings) => createAuthRoutes({ origin, store: linkStore, fetcher: newcomerFetch, google: settings });
+for (const [settings, expected] of [[{ clientId, clientSecret: 'secret' }, '/vincular/?from=lichess&to=presente'], [undefined, '/presente/']]) {
+  const handler = newcomerAuth(settings);
+  const start = await runAuth(handler, '/auth/lichess');
+  const state = new URL(start.headers.Location).searchParams.get('state');
+  assert.equal((await runAuth(handler, '/auth/lichess/callback?code=example&state=' + state, 'GET', cookieOf(start))).headers.Location, expected);
+}
+
 const catalogs = new Map();
 const chapters = new Map();
 const store = {
