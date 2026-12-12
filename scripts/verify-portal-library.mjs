@@ -236,6 +236,12 @@ accountSessions.set('C'.repeat(43), { id: 'account-3', username: 'Terceira', pro
 assert.equal((await runAuth(linkAuth(), '/auth/link/google?to=portal', 'GET', `__Host-savorchess-session=${'C'.repeat(43)}`)).headers.Location, '/portal/?link=ok');
 assert.equal((await runAuth(linkAuth({}), '/auth/link/google?to=portal', 'GET', sessionOf)).headers.Location, '/portal/?link=unavailable');
 
+// Signed in with Google only, clicking "Continue with Lichess" starts a new Lichess sign-in; with a method the session already has, it just continues.
+accountSessions.set('D'.repeat(43), { id: 'account-4', username: 'SoGoogle', providers: ['google'] });
+const switchStart = await runAuth(linkAuth(), '/auth/lichess', 'GET', `__Host-savorchess-session=${'D'.repeat(43)}`);
+assert.match(switchStart.headers.Location, /^https:\/\/lichess\.org\/oauth/);
+assert.equal((await runAuth(linkAuth(), '/auth/google', 'GET', `__Host-savorchess-session=${'D'.repeat(43)}`)).headers.Location, '/presente/');
+
 // "Not now" / "keep separate": POST only, same origin only, and it records the answer.
 const skipRequest = (headers) => {
   const res = response();
