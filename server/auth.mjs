@@ -159,7 +159,7 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
       res.writeHead(400).end('SavorChess: endereço inválido. / Invalid address.');
       return true;
     }
-    const expectedMethod = ['/auth/logout', '/auth/link/skip', '/auth/link/merge'].includes(path) ? 'POST' : 'GET';
+    const expectedMethod = ['/auth/logout', '/auth/delete', '/auth/link/skip', '/auth/link/merge'].includes(path) ? 'POST' : 'GET';
     if (req.method !== expectedMethod && !(isPortal && req.method === 'HEAD')) {
       res.writeHead(405, { Allow: expectedMethod }).end();
       return true;
@@ -192,6 +192,20 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
         await storage.removeSession(sessionId);
         await storage.removeLogin(loginId);
         redirect(res, LANDING, [cookie(sessionCookie, '', 0, secure), cookie(loginCookie, '', 0, secure)]);
+      }
+    } else if (path === '/auth/delete') {
+      // The page asks the person to type their name first; this endpoint only trusts the same-origin POST and the session.
+      if (req.headers.origin !== base.origin) res.writeHead(403).end();
+      else if (!session) res.writeHead(401).end();
+      else if (!storage.deleteAccount) res.writeHead(501).end();
+      else {
+        let deleted = false;
+        try { deleted = await storage.deleteAccount(session.id); } catch { /* reported below */ }
+        if (!deleted) res.writeHead(500).end();
+        else {
+          await storage.removeLogin(loginId);
+          res.writeHead(204, { 'Set-Cookie': [cookie(sessionCookie, '', 0, secure), cookie(loginCookie, '', 0, secure), cookie(mergeCookie, '', 0, secure)] }).end();
+        }
       }
     } else if (path === '/auth/link/preview') {
       const preview = session && await storage.mergePreview?.(session.id, mergeId);

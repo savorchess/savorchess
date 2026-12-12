@@ -81,6 +81,49 @@ async function showLinkOption(account: Account): Promise<void> {
   link.hidden = false;
 }
 
+function showDeleteOption(account: Account): void {
+  if (!account.library) return;
+  const open = document.getElementById('portal-delete-account') as HTMLButtonElement;
+  const dialog = document.getElementById('portal-delete-dialog') as HTMLDialogElement;
+  const input = document.getElementById('portal-delete-input') as HTMLInputElement;
+  const confirm = document.getElementById('portal-delete-confirm') as HTMLButtonElement;
+  const cancel = document.getElementById('portal-delete-cancel') as HTMLButtonElement;
+  const error = document.getElementById('portal-delete-error')!;
+  const label = () => {
+    const text = msg.session.deleteAccount;
+    open.textContent = text.open;
+    document.getElementById('portal-delete-title')!.textContent = text.title;
+    document.getElementById('portal-delete-warning')!.textContent = text.warning;
+    document.getElementById('portal-delete-prompt')!.textContent = text.prompt;
+    cancel.textContent = text.cancel;
+    confirm.textContent = text.confirm;
+  };
+  onLanguageChange(label);
+  label();
+  open.hidden = false;
+  open.onclick = () => {
+    input.value = '';
+    confirm.disabled = true;
+    error.textContent = '';
+    dialog.showModal();
+    input.focus();
+  };
+  cancel.onclick = () => dialog.close();
+  input.oninput = () => { confirm.disabled = input.value.trim() !== account.username; };
+  document.getElementById('portal-delete-form')!.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (input.value.trim() !== account.username) return;
+    confirm.disabled = true;
+    fetch('/auth/delete', { method: 'POST', cache: 'no-store' })
+      .then((response) => {
+        if (!response.ok) throw new Error('Delete failed.');
+        // The library lives on the server; leave nothing of it in this browser.
+        location.replace('/landing/?auth=deleted');
+      })
+      .catch(() => { error.textContent = msg.session.deleteAccount.failed; confirm.disabled = false; });
+  });
+}
+
 function showLinkStatus(): void {
   const entry = new URL(location.href);
   const status = entry.searchParams.get('link');
@@ -128,6 +171,7 @@ async function boot(): Promise<void> {
     document.getElementById('portal-account')!.textContent = methods.length ? `${account.username} · ${methods.join(' + ')}` : account.username;
     showLinkStatus();
     void showLinkOption(account);
+    showDeleteOption(account);
     document.getElementById('portal-logout')!.hidden = false;
     const checkSession = async () => {
       try {

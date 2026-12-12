@@ -46,6 +46,15 @@ body {
 #portal-link-status:empty { display:none; }
 #portal-link-account { text-decoration:none; }
 #portal-link-account[hidden] { display:none; }
+#portal-delete-account[hidden] { display:none; }
+.sv-delete-dialog { max-width:420px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:inherit; padding:16px; }
+.sv-delete-dialog::backdrop { background:rgba(0,0,0,.5); }
+.sv-delete-dialog h2 { margin:0 0 8px; font-size:16px; }
+.sv-delete-dialog input { display:block; width:100%; margin-top:6px; box-sizing:border-box; }
+#portal-delete-error { color:#c0392b; min-height:1.4em; }
+.sv-delete-actions { display:flex; justify-content:flex-end; gap:8px; }
+.sv-delete-actions .danger { background:#b3261e; color:#fff; border-color:#b3261e; }
+.sv-delete-actions .danger:disabled { opacity:.5; }
 #portal-account { margin-inline-start:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); }
 .sv-language.gs-input { width:auto; flex:none; padding:3px 6px; font-size:12px; }
 .sv-with-bar .gs-shell { height:calc(100vh - 44px); }

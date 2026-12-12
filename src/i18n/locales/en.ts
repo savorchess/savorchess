@@ -11,6 +11,15 @@ export const en: Catalog = {
     language: 'Language',
     linkGoogle: 'Link Google',
     linkLichess: 'Link Lichess',
+    deleteAccount: {
+      open: 'Delete account',
+      title: 'Delete my account',
+      warning: 'This permanently deletes your account, linked sign-ins, and every study and chapter in your library. It cannot be undone. Download any PGNs you want to keep first. Old backups expire on their own within 6 months.',
+      prompt: 'To confirm, type your username:',
+      cancel: 'Cancel',
+      confirm: 'Delete forever',
+      failed: 'Could not delete right now. Try again.',
+    },
     linkStatus: {
       ok: 'Sign-in linked.',
       merged: 'Accounts merged.',
