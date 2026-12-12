@@ -9,6 +9,7 @@ export const pt = {
     linkLichess: 'Vincular Lichess',
     linkStatus: {
       ok: 'Acesso vinculado.',
+      merged: 'Contas unidas.',
       cancelled: 'A vinculação foi cancelada.',
       invalid: 'Não foi possível concluir a vinculação.',
       unavailable: 'Vinculação indisponível no momento.',

@@ -13,6 +13,7 @@ export const en: Catalog = {
     linkLichess: 'Link Lichess',
     linkStatus: {
       ok: 'Sign-in linked.',
+      merged: 'Accounts merged.',
       cancelled: 'Linking was cancelled.',
       invalid: 'Linking could not be completed.',
       unavailable: 'Linking is unavailable right now.',

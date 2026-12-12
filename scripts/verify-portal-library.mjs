@@ -137,7 +137,19 @@ const linkStore = {
   removeSession: (id) => accountSessions.delete(id),
   link: (account, provider, subject, username) => { linked.push([account, provider, subject, username]); return linkResult; },
   answerLinkPrompt: (account) => { answered.push(account); },
+  stageMerge: (account, provider, subject, mergeId) => { staged.push([account, provider, subject, mergeId]); return true; },
+  discardMerge: (account) => { discarded.push(account); },
+  mergePreview: (account, mergeId) => (mergeId === staged.at(-1)?.[3] && account === 'account-1' ? { keep: 'mine', name: 'Primeira', blocked: null } : undefined),
+  merge: (account, mergeId, freshId) => {
+    mergeCalls.push([account, mergeId, freshId]);
+    if (mergeResult === 'merged') accountSessions.set(freshId, { id: 'account-1', username: 'Primeira', providers: ['google', 'lichess'] });
+    return mergeResult;
+  },
 };
+const staged = [];
+const discarded = [];
+const mergeCalls = [];
+let mergeResult = 'merged';
 const linkFetch = async (url, options) => {
   if (String(url.href ?? url) === 'https://oauth2.googleapis.com/token') return googleFetch(url, options);
   return lichess(url, options);
@@ -170,6 +182,51 @@ for (const [target, purpose] of [['presente', 'link-onboarding'], ['portal', 'li
   const cancelled = await finishLink(handler, await runAuth(handler, `/auth/link/google?to=${target}`, 'GET', sessionOf), 'error=access_denied&');
   assert.equal(cancelled.headers.Location, target === 'portal' ? '/portal/?link=cancelled' : '/vincular/?from=lichess&to=presente&status=cancelled');
 }
+// A conflict stages a merge (cookie bound to the signed-in account); the preview and the merge need that cookie.
+{
+  const handler = linkAuth();
+  const start = await runAuth(handler, '/auth/link/google?to=portal', 'GET', sessionOf);
+  linkResult = 'conflict';
+  const conflict = await finishLink(handler, start);
+  assert.equal(conflict.headers.Location, '/vincular/?from=lichess&to=portal&status=conflict');
+  const mergeCookie = conflict.headers['Set-Cookie'].map((c) => c.split(';')[0]).find((c) => c.startsWith('__Host-savorchess-merge='));
+  assert.ok(mergeCookie, 'a conflict sets the merge cookie');
+  assert.deepEqual(staged.at(-1).slice(0, 3), ['account-1', 'google', '1234567890']);
+  assert.match(conflict.headers['Set-Cookie'].find((c) => c.startsWith('__Host-savorchess-merge=')), /HttpOnly.*Secure|Secure.*HttpOnly/);
+  linkResult = 'linked';
+  assert.equal((await runAuth(handler, '/auth/link/preview', 'GET', sessionOf)).status, 404);
+  assert.equal((await runAuth(handler, '/auth/link/preview', 'GET', mergeCookie)).status, 404);
+  const preview = await runAuth(handler, '/auth/link/preview', 'GET', `${sessionOf}; ${mergeCookie}`);
+  assert.equal(preview.status, 200);
+  assert.equal(JSON.parse(preview.body).name, 'Primeira');
+  // Merging is POST-only, same-origin only, and needs the session.
+  const mergeRequest = (path, headers) => {
+    const res = response();
+    return handler({ method: 'POST', url: path, headers: { host, ...headers } }, res).then(() => res);
+  };
+  assert.equal((await runAuth(handler, '/auth/link/merge', 'GET', `${sessionOf}; ${mergeCookie}`)).status, 405);
+  assert.equal((await mergeRequest('/auth/link/merge?to=portal', { origin: 'https://evil.example', cookie: `${sessionOf}; ${mergeCookie}` })).status, 403);
+  assert.equal((await mergeRequest('/auth/link/merge?to=portal', { origin, cookie: mergeCookie })).headers.Location, '/landing/');
+  assert.equal(mergeCalls.length, 0, 'nothing merges without origin and session');
+  mergeResult = 'same-provider';
+  const refused = await mergeRequest('/auth/link/merge?to=presente', { origin, cookie: `${sessionOf}; ${mergeCookie}` });
+  assert.equal(refused.headers.Location, '/vincular/?to=presente&status=same-provider');
+  mergeResult = 'merged';
+  const merged = await mergeRequest('/auth/link/merge?to=portal', { origin, cookie: `${sessionOf}; ${mergeCookie}` });
+  assert.equal(merged.headers.Location, '/portal/?link=merged');
+  assert.equal(mergeCalls.at(-1)[0], 'account-1');
+  assert.equal(mergeCalls.at(-1)[1], mergeCookie.split('=')[1]);
+  const newSession = merged.headers['Set-Cookie'].find((c) => c.startsWith('__Host-savorchess-session='));
+  assert.ok(newSession && newSession.split(';')[0].split('=')[1] === mergeCalls.at(-1)[2], 'the merge opens a session on the surviving account');
+  assert.ok(merged.headers['Set-Cookie'].some((c) => c.startsWith('__Host-savorchess-merge=;') && c.includes('Max-Age=0')));
+  assert.equal(accountSessions.has('A'.repeat(43)), false, 'the old session is closed after a merge');
+  accountSessions.set('A'.repeat(43), { id: 'account-1', username: 'Primeira', providers: ['lichess'] });
+  // "Keep separate" discards the pending merge and clears its cookie.
+  const keep = await mergeRequest('/auth/link/skip?to=portal', { origin, cookie: `${sessionOf}; ${mergeCookie}` });
+  assert.equal(keep.headers.Location, '/portal/');
+  assert.equal(discarded.at(-1), 'account-1');
+  assert.ok(keep.headers['Set-Cookie'].some((c) => c.startsWith('__Host-savorchess-merge=;')));
+}
 // A link started by one account cannot be finished by another session, and a sign-in method the account already has is not restarted.
 accountSessions.set('B'.repeat(43), { id: 'account-2', username: 'Segunda', providers: ['lichess'] });
 const hijackStart = await runAuth(linkAuth(), '/auth/link/google?to=portal', 'GET', sessionOf);
@@ -188,7 +245,7 @@ assert.equal((await skipRequest({ origin: 'https://evil.example', cookie: sessio
 assert.equal((await skipRequest({ origin, cookie: undefined })).headers.Location, '/landing/');
 const skipped = await skipRequest({ origin, cookie: sessionOf });
 assert.equal(skipped.headers.Location, '/portal/');
-assert.deepEqual(answered, ['account-1']);
+assert.deepEqual(answered, ['account-1', 'account-1']);
 assert.equal((await runAuth(linkAuth(), '/auth/link/skip', 'GET', sessionOf)).status, 405);
 
 // A brand-new account is sent to the link step before the gift; a returning one is not.
