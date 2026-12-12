@@ -3,6 +3,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 const LICHESS = 'https://lichess.org';
 const LOGIN_SECONDS = 600;
 const SESSION_SECONDS = 12 * 60 * 60;
+const MERGE_SECONDS = 600;
 const MAX_PENDING = 1000;
 const MAX_SESSIONS = 5000;
 const GOOGLE_AUTHORIZE = 'https://accounts.google.com/o/oauth2/v2/auth';
@@ -72,6 +73,7 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
   const afterLogin = '/presente/';
   const loginCookie = secure ? '__Host-savorchess-oauth' : 'savorchess-oauth';
   const sessionCookie = secure ? '__Host-savorchess-session' : 'savorchess-session';
+  const mergeCookie = secure ? '__Host-savorchess-merge' : 'savorchess-merge';
   const logins = new Map();
   const sessions = new Map();
 
@@ -157,7 +159,7 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
       res.writeHead(400).end('SavorChess: endereço inválido. / Invalid address.');
       return true;
     }
-    const expectedMethod = path === '/auth/logout' || path === '/auth/link/skip' ? 'POST' : 'GET';
+    const expectedMethod = ['/auth/logout', '/auth/link/skip', '/auth/link/merge'].includes(path) ? 'POST' : 'GET';
     if (req.method !== expectedMethod && !(isPortal && req.method === 'HEAD')) {
       res.writeHead(405, { Allow: expectedMethod }).end();
       return true;
@@ -166,6 +168,7 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
     const sessionId = cookieValue(req, sessionCookie);
     const session = await storage.session(sessionId);
     const loginId = cookieValue(req, loginCookie);
+    const mergeId = cookieValue(req, mergeCookie);
     const startProvider = START_PATHS.get(path);
     const callbackProvider = CALLBACK_PATHS.get(path);
     const linkProvider = LINK_PATHS.get(path);
@@ -190,12 +193,31 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
         await storage.removeLogin(loginId);
         redirect(res, LANDING, [cookie(sessionCookie, '', 0, secure), cookie(loginCookie, '', 0, secure)]);
       }
+    } else if (path === '/auth/link/preview') {
+      const preview = session && await storage.mergePreview?.(session.id, mergeId);
+      res.writeHead(preview ? 200 : 404, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify(preview ?? null));
+    } else if (path === '/auth/link/merge') {
+      if (req.headers.origin !== base.origin) res.writeHead(403).end();
+      else if (!session) redirect(res, LANDING);
+      else {
+        const freshId = randomId();
+        const result = storage.merge ? await storage.merge(session.id, mergeId, freshId, SESSION_SECONDS) : 'gone';
+        const cleared = cookie(mergeCookie, '', 0, secure);
+        if (result === 'merged') {
+          await storage.removeSession(sessionId);
+          redirect(res, target === 'portal' ? `${PORTAL}?link=merged` : afterLogin, [cookie(sessionCookie, freshId, SESSION_SECONDS, secure), cleared]);
+        } else {
+          redirect(res, `/vincular/?${new URLSearchParams({ to: target, status: result })}`, [cleared]);
+        }
+      }
     } else if (path === '/auth/link/skip') {
       if (req.headers.origin !== base.origin) res.writeHead(403).end();
       else if (!session) redirect(res, LANDING);
       else {
         await storage.answerLinkPrompt?.(session.id);
-        redirect(res, target === 'portal' ? PORTAL : afterLogin);
+        await storage.discardMerge?.(session.id);
+        redirect(res, target === 'portal' ? PORTAL : afterLogin, [cookie(mergeCookie, '', 0, secure)]);
       }
     } else if (startProvider || linkProvider) {
       const kind = startProvider ?? linkProvider;
@@ -267,6 +289,14 @@ export function createAuthRoutes({ origin, allowLocal = false, fetcher = fetch, 
         const account = callbackProvider === 'google' ? await googleIdentity(code, login) : await lichessIdentity(code, login, clientId);
         if (linking) {
           const result = await storage.link(login.accountId, callbackProvider, account.id, account.username);
+          if (result === 'conflict' && storage.stageMerge) {
+            // The person just proved control of an identity that belongs to another account: remember it briefly so
+            // the confirmation screen can offer to merge the two.
+            const pendingId = randomId();
+            if (await storage.stageMerge(login.accountId, callbackProvider, account.id, pendingId, MERGE_SECONDS)) {
+              cookies.push(cookie(mergeCookie, pendingId, MERGE_SECONDS, secure));
+            }
+          }
           redirect(res, linkExit(result === 'linked' || result === 'already' ? 'ok' : result === 'conflict' ? 'conflict' : 'unavailable'), cookies);
           return true;
         }

@@ -59,6 +59,7 @@ jobs:
           docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/migrations/001-library.sql
           docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/migrations/002-library-revision.sql
           docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/migrations/003-link-accounts.sql
+          docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/migrations/004-merge-accounts.sql
           docker exec -i "$TEST_POSTGRES_CONTAINER" psql -X -U savor_ci -d savor_ci -v ON_ERROR_STOP=1 < server/db/check-isolation.sql
       - name: Verify portal startup check with runtime roles
         env:

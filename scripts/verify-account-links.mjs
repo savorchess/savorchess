@@ -4,13 +4,37 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import postgres from 'postgres';
 import { postgresAuthStore } from '../server/db/auth-store.mjs';
 
-const { SAVORCHESS_AUTH_DATABASE_URL: url, SAVORCHESS_LOCAL_PG_SOCKET: socket } = process.env;
-if (!url) throw new Error('Set SAVORCHESS_AUTH_DATABASE_URL.');
-const sql = postgres(url, { connect_timeout: 5, max: 4, ...(socket ? { path: socket } : {}) });
+const { SAVORCHESS_AUTH_DATABASE_URL: url, SAVORCHESS_LIBRARY_DATABASE_URL: libraryUrl, SAVORCHESS_LOCAL_PG_SOCKET: socket } = process.env;
+if (!url || !libraryUrl) throw new Error('Set SAVORCHESS_AUTH_DATABASE_URL and SAVORCHESS_LIBRARY_DATABASE_URL.');
+const sql = postgres(url, { connect_timeout: 5, max: 6, ...(socket ? { path: socket } : {}) });
+const librarySql = postgres(libraryUrl, { connect_timeout: 5, max: 2, ...(socket ? { path: socket } : {}) });
 const store = postgresAuthStore(sql);
 const token = () => randomBytes(32).toString('base64url');
 const unique = () => randomUUID().replaceAll('-', '').slice(0, 12);
 const names = () => sql`SELECT 1`; // keeps the pool warm for the timing-sensitive concurrent block
+
+const seed = (account, studies, chapters = 2) => librarySql.begin(async (tx) => {
+  await tx`SELECT set_config('savor.account_id', ${account}, true)`;
+  for (let i = 0; i < studies; i++) {
+    const [{ id }] = await tx`INSERT INTO savor.studies (owner_id, name) VALUES (${account}, ${'Estudo ' + i}) RETURNING id`;
+    for (let c = 1; c <= chapters; c++) {
+      await tx`INSERT INTO savor.chapters (study_id, ordinal, name, pgn, progress) VALUES (${id}, ${c}, ${'Cap ' + c}, '1. e4 *', '{}'::jsonb)`;
+    }
+  }
+});
+const libraryOf = (account) => librarySql.begin(async (tx) => {
+  await tx`SELECT set_config('savor.account_id', ${account}, true)`;
+  const [row] = await tx`SELECT (SELECT count(*)::int FROM savor.studies) AS studies, (SELECT count(*)::int FROM savor.chapters) AS chapters`;
+  return row;
+});
+async function person(provider, name, ageDays = 0) {
+  const sessionToken = token();
+  const subject = (provider === 'google' ? '7' : 'li') + unique().replace(/\D/g, '').padEnd(10, '9') + unique();
+  await store.saveSession(sessionToken, { id: subject, username: name }, 300, provider);
+  const account = await store.session(sessionToken);
+  if (ageDays) await sql`UPDATE savor.accounts SET created_at = now() - ${ageDays} * interval '1 day' WHERE id = ${account.id}`;
+  return { ...account, subject, sessionToken, provider };
+}
 
 try {
   await names();
@@ -99,7 +123,90 @@ try {
   const plain = token();
   await store.saveLogin(plain, { state: 's', verifier: 'v', callback: 'c' }, 60);
   assert.equal((await store.login(plain)).purpose, 'login');
-  console.log('OK: sign-in linking, account names, conflicts and pending sign-ins on PostgreSQL.');
+
+  // ---- Merging accounts ----
+  // Older Lichess account with a library, newer Google account with a gift study: the older one survives.
+  const old = await person('lichess', 'VelhaConta', 30);
+  const young = await person('google', 'Nome Real Google', 1);
+  await seed(old.id, 3);
+  await seed(young.id, 1);
+  const stage = async (account, other, seconds = 300) => {
+    const id = token();
+    assert.equal(await store.stageMerge(account.id, other.provider, other.subject, id, seconds), true);
+    return id;
+  };
+  assert.equal(await store.stageMerge(young.id, 'lichess', old.subject, token(), 300), true);
+  assert.equal(await store.stageMerge(young.id, 'lichess', young.subject, token(), 300), false, 'own identity cannot be staged');
+  const pendingId = await stage(young, old);
+  assert.equal(await store.mergePreview(old.id, pendingId), undefined, 'another account cannot read the pending merge');
+  const preview = await store.mergePreview(young.id, pendingId);
+  assert.equal(preview.keep, 'other');
+  assert.equal(preview.name, 'VelhaConta');
+  assert.equal(preview.blocked, null);
+  assert.deepEqual([preview.mine.studies, preview.mine.chapters, preview.other.studies, preview.other.chapters], [1, 2, 3, 6]);
+  // The library role cannot call the merge functions.
+  await assert.rejects(librarySql`SELECT savor.merge_accounts(${old.id}, ${young.id})`, /permission denied/);
+  await assert.rejects(librarySql`SELECT * FROM savor.library_counts(${old.id})`, /permission denied/);
+  // The wrong account, an expired request and a missing cookie do nothing.
+  assert.equal(await store.merge(old.id, pendingId, token(), 300), 'gone');
+  assert.equal(await store.merge(young.id, undefined, token(), 300), 'gone');
+  const expired = await stage(young, old, 0);
+  assert.equal(await store.merge(young.id, expired, token(), 300), 'gone');
+  // Staging again replaces an earlier request of the same account. Two simultaneous confirmations: exactly one merges.
+  assert.equal(await store.merge(young.id, pendingId, token(), 300), 'gone');
+  const raceId = await stage(young, old);
+  const freshA = token();
+  const freshB = token();
+  const raced = await Promise.all([store.merge(young.id, raceId, freshA, 300), store.merge(young.id, raceId, freshB, 300)]);
+  assert.deepEqual([...raced].sort(), ['gone', 'merged']);
+  const winner = raced[0] === 'merged' ? freshA : freshB;
+  const survivor = await store.session(winner);
+  assert.equal(survivor.id, old.id);
+  assert.equal(survivor.username, 'VelhaConta');
+  assert.deepEqual(survivor.providers, ['google', 'lichess']);
+  assert.deepEqual(await libraryOf(old.id), { studies: 4, chapters: 8 });
+  assert.equal(await store.session(young.sessionToken), undefined, 'the absorbed account has no sessions left');
+  assert.equal((await sql`SELECT 1 FROM savor.accounts WHERE id = ${young.id}`).length, 0);
+  assert.equal((await store.session((await (async () => { const t = token(); await store.saveSession(t, { id: young.subject, username: 'Outro Nome' }, 300, 'google'); return t; })()))).id, old.id, 'the Google sign-in now opens the surviving account');
+
+  // The Lichess name wins even when the Lichess identity was on the newer account.
+  const olderGoogle = await person('google', 'Nome Google Antigo', 20);
+  const newerLichess = await person('lichess', 'NovoLichess', 2);
+  await store.stageMerge(newerLichess.id, 'google', olderGoogle.subject, 'x'.repeat(43), 300);
+  const swap = await store.mergePreview(newerLichess.id, 'x'.repeat(43));
+  assert.equal(swap.keep, 'other');
+  assert.equal(swap.name, 'NovoLichess');
+  const swapSession = token();
+  assert.equal(await store.merge(newerLichess.id, 'x'.repeat(43), swapSession, 300), 'merged');
+  assert.equal((await store.session(swapSession)).username, 'NovoLichess');
+  assert.equal((await store.session(swapSession)).id, olderGoogle.id);
+
+  // Two accounts that both have a Google sign-in cannot be merged, and nothing changes.
+  const lonely = await person('google', 'SoGoogle', 5);
+  const both = await person('lichess', 'LichessEGoogle', 6);
+  assert.equal(await store.link(both.id, 'google', '8' + unique().replace(/\D/g, '').padEnd(10, '4'), 'Segundo Google'), 'linked');
+  const blockedId = token();
+  assert.equal(await store.stageMerge(lonely.id, 'lichess', both.subject, blockedId, 300), true);
+  assert.equal((await store.mergePreview(lonely.id, blockedId)).blocked, 'same-provider');
+  assert.equal(await store.merge(lonely.id, blockedId, token(), 300), 'same-provider');
+  assert.ok(await store.session(lonely.sessionToken));
+  assert.ok(await store.session(both.sessionToken));
+
+  // Libraries that together exceed the portal limits cannot be merged, and nothing changes.
+  const big = await person('lichess', 'Grande', 9);
+  const bigger = await person('google', 'MaisGrande', 8);
+  await seed(big.id, 100, 1);
+  await seed(bigger.id, 40, 1);
+  const bigId = token();
+  assert.equal(await store.stageMerge(bigger.id, 'lichess', big.subject, bigId, 300), true);
+  assert.equal((await store.mergePreview(bigger.id, bigId)).blocked, 'too-large');
+  assert.equal(await store.merge(bigger.id, bigId, token(), 300), 'too-large');
+  assert.deepEqual(await libraryOf(big.id), { studies: 100, chapters: 100 });
+  assert.deepEqual(await libraryOf(bigger.id), { studies: 40, chapters: 40 });
+  await store.discardMerge(bigger.id);
+  assert.equal(await store.mergePreview(bigger.id, bigId), undefined);
+
+  console.log('OK: sign-in linking, merging accounts, account names, conflicts and pending sign-ins on PostgreSQL.');
 } finally {
-  await sql.end({ timeout: 1 });
+  await Promise.all([sql.end({ timeout: 1 }), librarySql.end({ timeout: 1 })]);
 }

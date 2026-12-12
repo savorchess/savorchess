@@ -46,8 +46,17 @@
         <p class="note" id="link-note" role="status" hidden></p>
         <p id="link-intro"></p>
         <ul id="link-benefits"></ul>
+        <div id="link-merge-box" hidden>
+          <p id="link-merge-intro"></p>
+          <ul id="link-merge-accounts"></ul>
+          <p id="link-merge-result"></p>
+          <p id="link-merge-warning" class="note"></p>
+        </div>
         <div class="link-actions">
           <a class="btn btn-oauth" id="link-start" href="#"><span id="link-start-label"></span></a>
+          <form id="link-merge" method="post" action="/auth/link/merge" hidden>
+            <button class="btn btn-oauth" type="submit" id="link-merge-label"></button>
+          </form>
           <form id="link-skip" method="post" action="/auth/link/skip">
             <button class="btn btn-quiet" type="submit" id="link-skip-label"></button>
           </form>

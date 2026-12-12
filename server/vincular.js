@@ -28,6 +28,19 @@ const TEXT = {
       cancelled: 'A vinculação foi cancelada. Você pode tentar de novo ou continuar sem vincular.',
       invalid: 'Não foi possível concluir a vinculação. Tente novamente ou continue sem vincular.',
       unavailable: 'Não foi possível vincular agora. Tente novamente em instantes ou continue sem vincular.',
+      'same-provider': 'Não é possível unir: as duas contas já têm acessos diferentes do mesmo tipo. Continue com contas separadas.',
+      'too-large': 'Não é possível unir: as duas bibliotecas juntas passariam do limite do SavorChess. Continue com contas separadas.',
+      gone: 'O pedido de união expirou. Comece de novo pelo botão ao lado do seu nome, ou continue com contas separadas.',
+    },
+    merge: {
+      title: 'Unir as duas contas?',
+      intro: (other) => `Você já usa o SavorChess com este acesso do ${other}, em outra conta. Compare as duas:`,
+      account: (label, a) => `${label}: ${a.name} (${a.providers.join(' + ')}), ${a.studies} ${a.studies === 1 ? 'estudo' : 'estudos'} e ${a.chapters} ${a.chapters === 1 ? 'capítulo' : 'capítulos'}`,
+      current: 'Conta em que você está',
+      found: 'Conta encontrada',
+      result: (name) => `Ao unir, os estudos das duas ficam juntos em uma só conta chamada «${name}», e você entra pelos dois acessos.`,
+      warning: 'Nenhum estudo é apagado, mas a união não pode ser desfeita.',
+      confirm: 'Unir as contas',
     },
   },
   en: {
@@ -57,6 +70,19 @@ const TEXT = {
       cancelled: 'Linking was cancelled. You can try again or continue without linking.',
       invalid: 'Linking could not be completed. Try again or continue without linking.',
       unavailable: 'Linking is unavailable right now. Try again shortly or continue without linking.',
+      'same-provider': 'These accounts cannot be merged: both already have different sign-ins of the same kind. Continue with separate accounts.',
+      'too-large': 'These accounts cannot be merged: the two libraries together would exceed the SavorChess limit. Continue with separate accounts.',
+      gone: 'The merge request expired. Start again from the button next to your name, or continue with separate accounts.',
+    },
+    merge: {
+      title: 'Merge the two accounts?',
+      intro: (other) => `You already use SavorChess with this ${other} sign-in, in another account. Compare the two:`,
+      account: (label, a) => `${label}: ${a.name} (${a.providers.join(' + ')}), ${a.studies} ${a.studies === 1 ? 'study' : 'studies'} and ${a.chapters} ${a.chapters === 1 ? 'chapter' : 'chapters'}`,
+      current: 'The account you are in',
+      found: 'The account found',
+      result: (name) => `Merging puts the studies of both together in a single account named «${name}», and you sign in with both methods.`,
+      warning: 'No study is deleted, but merging cannot be undone.',
+      confirm: 'Merge the accounts',
     },
   },
 };
@@ -84,8 +110,38 @@ if (status && Object.hasOwn(text.notes, status)) {
   $('link-note').textContent = status === 'conflict' ? text.notes.conflict(NAMES[other]) : text.notes[status];
   $('link-note').hidden = false;
 }
-if (status === 'conflict') {
+if (status === 'conflict' || status === 'same-provider' || status === 'too-large' || status === 'gone') {
   $('link-start').hidden = true;
   $('link-intro').hidden = true;
   $('link-benefits').hidden = true;
+  if (status !== 'conflict') {
+    $('link-title').textContent = text.conflictTitle;
+    $('link-skip-label').textContent = text.skipSeparate;
+  }
+}
+if (status === 'conflict') {
+  // Offer the merge only when the server still remembers that this person proved control of both sign-ins.
+  fetch('/auth/link/preview', { headers: { Accept: 'application/json' } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((preview) => {
+      if (!preview) return;
+      const t = text.merge;
+      $('link-title').textContent = t.title;
+      $('link-note').hidden = true;
+      $('link-merge-intro').textContent = t.intro(NAMES[other]);
+      $('link-merge-accounts').replaceChildren(...[[t.current, preview.mine], [t.found, preview.other]].map(([label, account]) =>
+        Object.assign(document.createElement('li'), { textContent: t.account(label, { ...account, providers: account.providers.map((p) => NAMES[p] ?? p) }) })));
+      if (preview.blocked) {
+        $('link-merge-result').hidden = true;
+        $('link-merge-warning').textContent = text.notes[preview.blocked];
+      } else {
+        $('link-merge-result').textContent = t.result(preview.name);
+        $('link-merge-warning').textContent = t.warning;
+        $('link-merge').action = `/auth/link/merge?to=${to}`;
+        $('link-merge-label').textContent = t.confirm;
+        $('link-merge').hidden = false;
+      }
+      $('link-merge-box').hidden = false;
+    })
+    .catch(() => {});
 }

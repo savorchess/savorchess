@@ -1,5 +1,5 @@
 const libraryTables = ['savor.studies', 'savor.chapters', 'savor.library_revisions'];
-const authTables = ['savor.accounts', 'savor.identities', 'savor.sessions', 'savor.oauth_logins'];
+const authTables = ['savor.accounts', 'savor.identities', 'savor.sessions', 'savor.oauth_logins', 'savor.pending_merges'];
 
 async function checkRole(sql, expected, forbidden, ownTables, otherTables, library) {
   const [role] = await sql`
