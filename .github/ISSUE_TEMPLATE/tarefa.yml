@@ -1,0 +1,13 @@
+name: Tarefa técnica
+description: Trabalho de manutenção, operação ou melhoria interna
+labels: [operação]
+body:
+  - type: textarea
+    id: descricao
+    attributes: {label: O que precisa ser feito e por quê}
+    validations: {required: true}
+  - type: textarea
+    id: pronto
+    attributes: {label: Pronto quando…}
+  - type: markdown
+    attributes: {value: "Repositório público: não inclua IPs, caminhos de servidor, chaves ou detalhes de backup."}

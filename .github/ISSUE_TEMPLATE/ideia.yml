@@ -1,0 +1,14 @@
+name: Ideia ou funcionalidade
+description: Proponha algo novo para o SavorChess
+labels: [produto, ideia]
+body:
+  - type: textarea
+    id: motivo
+    attributes: {label: Qual problema isso resolve?}
+    validations: {required: true}
+  - type: textarea
+    id: proposta
+    attributes: {label: Como você imagina que funcione?}
+  - type: textarea
+    id: pronto
+    attributes: {label: Pronto quando…, description: Critérios para dar a tarefa por concluída}

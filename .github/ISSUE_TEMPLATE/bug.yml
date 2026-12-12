@@ -1,0 +1,17 @@
+name: Erro
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: textarea
+    id: passos
+    attributes: {label: Passo a passo para repetir o erro}
+    validations: {required: true}
+  - type: textarea
+    id: esperado
+    attributes: {label: O que deveria acontecer e o que aconteceu}
+    validations: {required: true}
+  - type: input
+    id: ambiente
+    attributes: {label: Navegador e sistema}
+  - type: markdown
+    attributes: {value: "Não cole senhas, tokens nem dados pessoais. Para falhas de segurança use o relato privado (SECURITY.md)."}
