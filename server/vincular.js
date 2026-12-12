@@ -24,7 +24,7 @@ const TEXT = {
     skip: 'Agora não',
     skipSeparate: 'Continuar com contas separadas',
     notes: {
-      conflict: (other) => `Já existe uma conta SavorChess com este acesso do ${other}. A união de contas ainda não está disponível: por ora você pode continuar com contas separadas e vincular mais tarde.`,
+      conflict: (other) => `Já existe uma conta SavorChess com este acesso do ${other}. Não foi possível mostrar a opção de unir as contas agora: recarregue esta página (Ctrl+Shift+R) ou comece de novo pelo botão ao lado do seu nome. Se preferir, continue com contas separadas.`,
       cancelled: 'A vinculação foi cancelada. Você pode tentar de novo ou continuar sem vincular.',
       invalid: 'Não foi possível concluir a vinculação. Tente novamente ou continue sem vincular.',
       unavailable: 'Não foi possível vincular agora. Tente novamente em instantes ou continue sem vincular.',
@@ -66,7 +66,7 @@ const TEXT = {
     skip: 'Not now',
     skipSeparate: 'Continue with separate accounts',
     notes: {
-      conflict: (other) => `A SavorChess account already exists with this ${other} sign-in. Merging accounts is not available yet: for now you can continue with separate accounts and link later.`,
+      conflict: (other) => `A SavorChess account already exists with this ${other} sign-in. The option to merge the accounts could not be shown right now: reload this page (Ctrl+Shift+R) or start again from the button next to your name. If you prefer, continue with separate accounts.`,
       cancelled: 'Linking was cancelled. You can try again or continue without linking.',
       invalid: 'Linking could not be completed. Try again or continue without linking.',
       unavailable: 'Linking is unavailable right now. Try again shortly or continue without linking.',
