@@ -206,7 +206,24 @@ try {
   await store.discardMerge(bigger.id);
   assert.equal(await store.mergePreview(bigger.id, bigId), undefined);
 
-  console.log('OK: sign-in linking, merging accounts, account names, conflicts and pending sign-ins on PostgreSQL.');
+  // Deleting an account removes its sign-ins, sessions, library and revision, and touches no other account.
+  const doomed = await person('lichess', 'Excluida', 5);
+  const bystander = await person('google', 'Vizinha', 4);
+  await store.link(doomed.id, 'google', '5' + unique().replace(/\D/g, '').padEnd(10, '3'), 'Excluida G');
+  await seed(doomed.id, 3, 2);
+  await seed(bystander.id, 2, 2);
+  assert.deepEqual(await libraryOf(doomed.id), { studies: 3, chapters: 6 });
+  assert.equal(await store.deleteAccount(doomed.id), true);
+  assert.equal(await store.session(doomed.sessionToken), undefined);
+  assert.deepEqual(await libraryOf(doomed.id), { studies: 0, chapters: 0 });
+  const [{ left }] = await sql`SELECT (SELECT count(*)::int FROM savor.identities WHERE account_id = ${doomed.id}) AS left`;
+  assert.equal(left, 0);
+  assert.equal(await store.deleteAccount(doomed.id), false, 'a second delete finds nothing');
+  assert.deepEqual(await libraryOf(bystander.id), { studies: 2, chapters: 4 });
+  assert.ok(await store.session(bystander.sessionToken));
+  await assert.rejects(librarySql`SELECT savor.delete_account(${bystander.id})`, /permission denied/);
+
+  console.log('OK: sign-in linking, merging and deleting accounts, account names, conflicts and pending sign-ins on PostgreSQL.');
 } finally {
   await Promise.all([sql.end({ timeout: 1 }), librarySql.end({ timeout: 1 })]);
 }

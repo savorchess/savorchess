@@ -175,6 +175,10 @@ export function postgresAuthStore(sql) {
         throw error;
       }
     },
+    async deleteAccount(accountId) {
+      const [{ deleted }] = await sql`SELECT savor.delete_account(${accountId}) AS deleted`;
+      return Boolean(deleted);
+    },
     async answerLinkPrompt(accountId) {
       await sql`UPDATE savor.accounts SET link_prompt_answered_at = now() WHERE id = ${accountId} AND link_prompt_answered_at IS NULL`;
     },

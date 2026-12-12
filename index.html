@@ -12,10 +12,23 @@
       <span id="portal-account"></span>
       <a id="portal-link-account" class="gs-btn small" href="#" hidden></a>
       <select id="language-select" class="gs-input sv-language"></select>
+      <button id="portal-delete-account" class="gs-btn small" type="button" hidden></button>
       <form id="portal-logout" method="post" action="/auth/logout" hidden>
         <button class="gs-btn small" type="submit">Sair</button>
       </form>
     </header>
+    <dialog id="portal-delete-dialog" class="sv-delete-dialog">
+      <form method="dialog" id="portal-delete-form">
+        <h2 id="portal-delete-title"></h2>
+        <p id="portal-delete-warning"></p>
+        <label><span id="portal-delete-prompt"></span> <input id="portal-delete-input" class="gs-input" autocomplete="off" /></label>
+        <p id="portal-delete-error" role="alert"></p>
+        <div class="sv-delete-actions">
+          <button id="portal-delete-cancel" class="gs-btn small" type="button"></button>
+          <button id="portal-delete-confirm" class="gs-btn small danger" type="submit" disabled></button>
+        </div>
+      </form>
+    </dialog>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

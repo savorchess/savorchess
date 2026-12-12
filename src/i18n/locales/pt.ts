@@ -7,6 +7,15 @@ export const pt = {
     language: 'Idioma',
     linkGoogle: 'Vincular Google',
     linkLichess: 'Vincular Lichess',
+    deleteAccount: {
+      open: 'Excluir conta',
+      title: 'Excluir minha conta',
+      warning: 'Isto apaga para sempre a sua conta, os acessos vinculados, todos os estudos e capítulos da biblioteca. Não dá para desfazer. Baixe os PGNs que quiser guardar antes. Cópias de segurança antigas expiram sozinhas em até 6 meses.',
+      prompt: 'Para confirmar, digite o seu nome de usuário:',
+      cancel: 'Cancelar',
+      confirm: 'Excluir para sempre',
+      failed: 'Não foi possível excluir agora. Tente de novo.',
+    },
     linkStatus: {
       ok: 'Acesso vinculado.',
       merged: 'Contas unidas.',

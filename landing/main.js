@@ -37,6 +37,7 @@ const I18N = {
     "auth.invalid": "This sign-in link expired or is invalid. Start again from this page.",
     "auth.unavailable": "We couldn't complete the sign-in. Please try again in a moment.",
     "auth.expired": "Your session ended. Sign in again to return to your studies.",
+    "auth.deleted": "Your account was deleted.",
   },
   pt: {
     "eyebrow": "Código aberto · Ferramenta de estudo para enxadristas",
@@ -76,6 +77,7 @@ const I18N = {
     "auth.invalid": "Este link de login expirou ou é inválido. Comece novamente por esta página.",
     "auth.unavailable": "Não foi possível concluir o login. Tente novamente em instantes.",
     "auth.expired": "Sua sessão terminou. Entre novamente para voltar aos estudos.",
+    "auth.deleted": "Sua conta foi excluída.",
   },
 };
 
