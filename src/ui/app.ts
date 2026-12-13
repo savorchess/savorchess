@@ -2303,12 +2303,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
                 'aria-pressed': String(guessTheMove),
               },
               on: { click: () => selectEditorView('guess_the_move') },
-            }, [h('svg.gs-toolbar-icon', { attrs: { viewBox: '0 0 24 24', 'aria-hidden': 'true' } }, [
-              h('path', { attrs: { 'stroke-linejoin': 'round', d: 'M4 12V4l4.5 2a10 10 0 0 1 7 0L20 4v8a8 8 0 0 1-16 0Z' } }),
-              h('circle', { attrs: { cx: 8.5, cy: 11, r: 1.75 } }),
-              h('circle', { attrs: { cx: 15.5, cy: 11, r: 1.75 } }),
-              h('path', { attrs: { 'stroke-linejoin': 'round', d: 'm10.5 14 1.5 2 1.5-2' } }),
-            ])]),
+            }, msg.views.guessTheMove),
             h('button.gs-icon-btn.gs-original-pgn-toggle', {
               class: { active: originalPgn },
               attrs: { type: 'button', title: msg.pgn.openNotation, 'aria-label': 'PGN', 'aria-pressed': String(originalPgn) },
