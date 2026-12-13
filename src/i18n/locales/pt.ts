@@ -358,6 +358,8 @@ export const pt = {
 
   analysis: {
     invalidMove: (token: string, explanation: string) => `Lance impossível em ${token}: ${explanation}`,
+    engineView: (engineSymbol: string, userSymbol: string, compatible: boolean) => `Avaliação da engine: ${engineSymbol}. A sua: ${userSymbol || 'nenhuma'}. ${compatible ? 'Compatível.' : 'Diferente: reveja a posição final da linha.'}`,
+    progress: (done: number, total: number) => `Analisando ${done}/${total}…`,
     button: 'Analisar variantes',
     missingTitle: 'Insira a sua avaliação em todas as variantes antes de analisar:',
     done: 'Variantes analisadas. Os comentários do SavorChess aparecem nas variantes de cada posição.',

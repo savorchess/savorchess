@@ -1,7 +1,11 @@
+import { Chess } from 'chessops/chess';
+import { parseFen } from 'chessops/fen';
+import { symbolForScore, type SymbolLimits } from '../engine/eval-symbols';
+import type { EngineAdapter } from '../engine/types';
 import { msg } from '../i18n/index';
 import { describeBlindSpot, validateCandidateLine } from './blind-calc';
 import { judgeGuess, linesNeedingEvaluation } from './guess-the-move';
-import type { CandidateLine, LineFeedback, ParsedGame, PlyAnalysis, StudySession } from './types';
+import type { CandidateLine, EvalSymbol, LineFeedback, ParsedGame, PlyAnalysis, StudySession } from './types';
 
 const FEEDBACK_AUTHOR = '[SavorChess]';
 
@@ -54,6 +58,56 @@ export function validateLines(game: ParsedGame, ply: number, lines: readonly Can
   });
 }
 
+/** Symbol for the last position of a line: the engine's, or the exact result when the game ended there. */
+async function engineSymbolFor(
+  fen: string,
+  engine: Pick<EngineAdapter, 'evaluate'>,
+  limits: SymbolLimits,
+  moveMs: number,
+  signal: AbortSignal,
+): Promise<EvalSymbol | undefined> {
+  const position = Chess.fromSetup(parseFen(fen).unwrap()).unwrap();
+  const whiteToMove = position.turn === 'white';
+  if (position.isCheckmate()) return whiteToMove ? '-+' : '+-';
+  if (position.isStalemate() || position.isInsufficientMaterial()) return '=';
+  signal.throwIfAborted();
+  const result = await engine.evaluate({ fen, movetimeMs: moveMs, multipv: 1 });
+  signal.throwIfAborted();
+  const score = result.lines[0]?.score;
+  return score ? symbolForScore(score, whiteToMove, limits) : undefined;
+}
+
+/** Runs the whole analysis: validation of every line plus the engine's symbol for each valid one. */
+export async function analyzeVariantLines(
+  game: ParsedGame,
+  session: StudySession,
+  engine: Pick<EngineAdapter, 'evaluate' | 'label'>,
+  limits: SymbolLimits,
+  moveMs: number,
+  signal: AbortSignal,
+  onProgress: (completed: number, total: number) => void,
+): Promise<Record<number, PlyAnalysis>> {
+  const plies = plysWithLines(game, session);
+  const total = plies.reduce((sum, ply) => sum + analyzableLines(game, ply, session.entries[ply].lines).length, 0);
+  const result: Record<number, PlyAnalysis> = {};
+  let completed = 0;
+  for (const ply of plies) {
+    const lines = session.entries[ply].lines;
+    const byId = new Map(analyzableLines(game, ply, lines).map((line) => [line.id, line]));
+    const feedback = validateLines(game, ply, lines);
+    for (const item of feedback) {
+      const line = byId.get(item.lineId)!;
+      if (!item.invalid) {
+        const finalFen = validateCandidateLine(game.positions[ply].fen, line).finalFen;
+        item.engineSymbol = await engineSymbolFor(finalFen, engine, limits, moveMs, signal);
+      }
+      onProgress(++completed, total);
+    }
+    result[ply] = { signature: linesSignature(lines), lines: feedback, better: [], engineName: engine.label };
+  }
+  return result;
+}
+
 export function currentAnalysis(session: StudySession, ply: number): PlyAnalysis | undefined {
   const analysis = session.variantAnalysis?.[ply];
   const lines = session.entries[ply]?.lines;
@@ -65,6 +119,9 @@ export function feedbackNotes(analysis: PlyAnalysis): string[] {
   return analysis.lines.flatMap((feedback) => {
     const parts: string[] = [];
     if (feedback.invalid) parts.push(msg.analysis.invalidMove(feedback.invalid.rawToken, feedback.invalid.text));
+    else if (feedback.engineSymbol) {
+      parts.push(msg.analysis.engineView(feedback.engineSymbol, feedback.userSymbol ?? '', feedback.engineSymbol === feedback.userSymbol));
+    }
     return parts.length ? [`${FEEDBACK_AUTHOR} ${parts.join(' ')}`] : [];
   });
 }

@@ -22,7 +22,7 @@ import { lichessPgnUrl, MAX_LICHESS_PGN_CHARS, parseLichessStudyLink } from '../
 import { loadTutorialsPgn } from '../domain/tutorials';
 import { isPencilComment, makeStudyPgn, positionNotes, type PencilMark } from '../domain/study-pgn';
 import { NativeWsEngineAdapter, WasmEngineAdapter } from '../engine/adapters';
-import { currentAnalysis, feedbackNotes, linesSignature, missingEvaluations, plysWithLines, validateLines } from '../domain/variant-analysis';
+import { analyzeVariantLines, currentAnalysis, feedbackNotes, missingEvaluations, plysWithLines } from '../domain/variant-analysis';
 import { loadSymbolLimits, resetSymbolLimits, saveSymbolLimits, type SymbolLimits } from '../engine/eval-symbols';
 import { ENGINE_MOVE_MS_MAX, ENGINE_MOVE_MS_MIN, ENGINE_MOVE_MS_STEP, loadEngineMoveMs, saveEngineMoveMs } from '../engine/settings';
 import type { EngineAdapter } from '../engine/types';
@@ -155,6 +155,8 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   // Variations still without the user's evaluation, listed after pressing 'Analisar variantes'.
   let analysisMissing: { ply: number; line: CandidateLine }[] = [];
   let analysisDone = false;
+  let analysisError = '';
+  let analysisRun: { controller: AbortController; completed: number; total: number } | undefined;
   let engine: EngineAdapter | undefined;
   let engineStatus: 'loading' | 'ready' | 'error' | undefined;
   let engineError = '';
@@ -1171,6 +1173,9 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   function selectGame(gameId = ''): void {
     memoryCorrection = undefined;
     guessRun?.controller.abort();
+    analysisRun?.controller.abort();
+    analysisMissing = [];
+    analysisDone = false;
     masterAdvanceBlocked = false;
     guessError = '';
     stopSorcerer();
@@ -2272,21 +2277,36 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     ]);
   }
 
-  function analyzeVariants(): void {
+  async function analyzeVariants(): Promise<void> {
     const game = currentGame();
+    if (analysisRun || engineStatus === 'loading') return;
     analysisMissing = missingEvaluations(game, state.session);
     analysisDone = false;
-    if (!analysisMissing.length) {
-      const result: Record<number, PlyAnalysis> = {};
-      for (const ply of plysWithLines(game, state.session)) {
-        const lines = state.session.entries[ply].lines;
-        result[ply] = { signature: linesSignature(lines), lines: validateLines(game, ply, lines), better: [] };
-      }
-      state.session.variantAnalysis = result;
-      analysisDone = true;
-      persist();
+    analysisError = '';
+    if (analysisMissing.length) {
+      render();
+      return;
     }
+    const run = { controller: new AbortController(), completed: 0, total: 0 };
+    analysisRun = run;
+    const temporaryEngine = engineStatus === 'ready' && engine ? undefined : new WasmEngineAdapter();
+    const evaluator = temporaryEngine ?? engine!;
     render();
+    try {
+      const result = await analyzeVariantLines(game, state.session, evaluator, symbolLimits, engineMoveMs, run.controller.signal,
+        (completed, total) => { run.completed = completed; run.total = total; render(); });
+      if (!run.controller.signal.aborted) {
+        state.session.variantAnalysis = result;
+        analysisDone = true;
+        persist();
+      }
+    } catch (error) {
+      if (!run.controller.signal.aborted) analysisError = error instanceof Error ? error.message : msg.guess.failed;
+    } finally {
+      temporaryEngine?.dispose();
+      analysisRun = undefined;
+      render();
+    }
   }
 
   function renderVariantAnalysis(): VNode | null {
@@ -2298,7 +2318,14 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
       return msg.analysis.positionLabel(moveNumber, pos.turnAfter === 'white' ? msg.sides.white : msg.sides.black);
     };
     return h('div.gs-guess-status.gs-variant-analysis', [
-      h('button.gs-btn.small.primary', { attrs: { type: 'button' }, on: { click: analyzeVariants } }, msg.analysis.button),
+      analysisRun
+        ? h('span', { attrs: { role: 'status' } }, msg.analysis.progress(analysisRun.completed, analysisRun.total))
+        : h('button.gs-btn.small.primary', {
+          attrs: { type: 'button', disabled: engineStatus === 'loading' },
+          on: { click: () => { void analyzeVariants(); } },
+        }, msg.analysis.button),
+      analysisRun ? h('button.gs-btn.small', { attrs: { type: 'button' }, on: { click: () => { analysisRun?.controller.abort(); } } }, msg.guess.cancel) : null,
+      analysisError ? h('span', { attrs: { role: 'alert' } }, analysisError) : null,
       analysisMissing.length ? h('div', { attrs: { role: 'alert' } }, [
         h('p', msg.analysis.missingTitle),
         h('ul', analysisMissing.map(({ ply, line }) => h('li', { key: line.id }, [
