@@ -127,6 +127,8 @@ export interface SorcererSession {
 /** What the variant analysis said about one calculated line. */
 export interface LineFeedback {
   lineId: string;
+  /** The line as the user typed it, so the feedback makes sense outside the app. */
+  label?: string;
   /** Set when the line has an impossible move. */
   invalid?: { rawToken: string; text: string };
   /** The user's own evaluation when the analysis ran, and what the engine says for the line's last position. */

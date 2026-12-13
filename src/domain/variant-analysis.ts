@@ -1,11 +1,14 @@
 import { Chess } from 'chessops/chess';
-import { parseFen } from 'chessops/fen';
+import { makeFen, parseFen } from 'chessops/fen';
+import { parseUci } from 'chessops/util';
+import { makeSan } from 'chessops/san';
 import { symbolForScore, type SymbolLimits } from '../engine/eval-symbols';
-import type { EngineAdapter } from '../engine/types';
+import type { EngineAdapter, EngineEvalResult } from '../engine/types';
 import { msg } from '../i18n/index';
-import { describeBlindSpot, validateCandidateLine } from './blind-calc';
-import { judgeGuess, linesNeedingEvaluation } from './guess-the-move';
-import type { CandidateLine, EvalSymbol, LineFeedback, ParsedGame, PlyAnalysis, StudySession } from './types';
+import { describeBlindSpot, formatRawLine, formatSanLine, tokenToRawString, validateCandidateLine } from './blind-calc';
+import { engineUci, judgeGuess, linesNeedingEvaluation } from './guess-the-move';
+import { scoreToPlayerPerspective } from './scoring';
+import type { BetterOption, CandidateLine, EvalSymbol, LineFeedback, ParsedGame, PlyAnalysis, StudySession } from './types';
 
 const FEEDBACK_AUTHOR = '[SavorChess]';
 
@@ -43,6 +46,94 @@ export function missingEvaluations(game: ParsedGame, session: StudySession): Mis
     linesNeedingEvaluation(game, ply, session.entries[ply].lines).map((line) => ({ ply, line })));
 }
 
+function moveNumberAt(game: ParsedGame, ply: number): number {
+  const pos = game.positions[ply];
+  return pos.moveNumber + (ply > 0 && pos.turnAfter === 'white' ? 1 : 0);
+}
+
+/** A better option is at least this much better than the move in the line, in percent. */
+const BETTER_THRESHOLD_PCT = 20;
+const MAX_BETTER_PER_MOVE = 3;
+const ALTERNATIVES_SEARCHED = 6;
+const PV_PLIES_SHOWN = 4;
+
+function pvAsSan(fen: string, pv: string[]): string {
+  const position = Chess.fromSetup(parseFen(fen).unwrap()).unwrap();
+  const startNumber = position.fullmoves;
+  const startTurn = position.turn;
+  const sans: string[] = [];
+  for (const uci of pv.slice(0, PV_PLIES_SHOWN)) {
+    const move = parseUci(uci);
+    if (!move || !position.isLegal(move)) break;
+    sans.push(makeSan(position, move));
+    position.play(move);
+  }
+  return formatSanLine(sans, startNumber, startTurn);
+}
+
+/**
+ * For each move of a valid line, looks for alternatives for the same side that are clearly better
+ * (by the same ratio the scoring uses: loss over max(|better score|, 1 pawn)). At most three per move.
+ */
+async function betterOptionsFor(
+  startFen: string,
+  line: CandidateLine,
+  uciMoves: string[],
+  userTurn: 'white' | 'black',
+  engine: Pick<EngineAdapter, 'evaluate'>,
+  limits: SymbolLimits,
+  moveMs: number,
+  signal: AbortSignal,
+  cache: Map<string, EngineEvalResult>,
+  tick: () => void,
+): Promise<BetterOption[]> {
+  const position = Chess.fromSetup(parseFen(startFen).unwrap()).unwrap();
+  const options: BetterOption[] = [];
+  for (const [offset, playedUci] of uciMoves.entries()) {
+    const fen = makeFen(position.toSetup());
+    const turn = position.turn;
+    const played = engineUci(position, playedUci);
+    const search = async (searchMoves?: string[]) => {
+      const key = `${fen}|${searchMoves?.join(',') ?? ''}`;
+      let result = cache.get(key);
+      if (!result) {
+        signal.throwIfAborted();
+        result = await engine.evaluate({ fen, movetimeMs: moveMs, multipv: searchMoves ? 1 : ALTERNATIVES_SEARCHED, searchMoves });
+        signal.throwIfAborted();
+        cache.set(key, result);
+      }
+      return result;
+    };
+    const top = (await search()).lines;
+    const playedLine = top.find(({ pv }) => pv[0] && engineUci(position, pv[0]) === played)
+      ?? (await search([played])).lines.find(({ pv }) => pv[0] && engineUci(position, pv[0]) === played);
+    if (playedLine) {
+      const playedScore = scoreToPlayerPerspective(playedLine.score);
+      top.filter(({ pv }) => pv[0] && engineUci(position, pv[0]) !== played)
+        .map((candidate) => {
+          const score = scoreToPlayerPerspective(candidate.score);
+          return { candidate, gain: score - playedScore, pct: ((score - playedScore) / Math.max(Math.abs(score), 1)) * 100 };
+        })
+        .filter(({ pct }) => pct >= BETTER_THRESHOLD_PCT)
+        .sort((a, b) => b.gain - a.gain)
+        .slice(0, MAX_BETTER_PER_MOVE)
+        .forEach(({ candidate, pct }) => options.push({
+          lineId: line.id,
+          offset,
+          opponent: turn !== userTurn,
+          san: pvAsSan(fen, candidate.pv),
+          symbol: symbolForScore(candidate.score, turn === 'white', limits),
+          gainPct: Math.round(pct),
+        }));
+    }
+    tick();
+    const move = parseUci(playedUci);
+    if (!move || !position.isLegal(move)) break;
+    position.play(move);
+  }
+  return options;
+}
+
 /** Checks that every move of every line is possible; the first impossible move is explained. */
 export function validateLines(game: ParsedGame, ply: number, lines: readonly CandidateLine[]): LineFeedback[] {
   const { fen } = game.positions[ply];
@@ -50,6 +141,7 @@ export function validateLines(game: ParsedGame, ply: number, lines: readonly Can
     const result = validateCandidateLine(fen, line);
     return {
       lineId: line.id,
+      label: formatRawLine(line.tokens, moveNumberAt(game, ply), game.positions[ply].turnAfter),
       userSymbol: line.evalSymbol,
       ...(result.valid || !result.blindSpot ? {} : {
         invalid: { rawToken: result.blindSpot.rawToken, text: describeBlindSpot(result.blindSpot) },
@@ -88,22 +180,28 @@ export async function analyzeVariantLines(
   onProgress: (completed: number, total: number) => void,
 ): Promise<Record<number, PlyAnalysis>> {
   const plies = plysWithLines(game, session);
-  const total = plies.reduce((sum, ply) => sum + analyzableLines(game, ply, session.entries[ply].lines).length, 0);
+  const countMoves = (ply: number) => analyzableLines(game, ply, session.entries[ply].lines)
+    .reduce((sum, line) => sum + validateCandidateLine(game.positions[ply].fen, line).uciMoves.length + 1, 0);
+  const total = plies.reduce((sum, ply) => sum + countMoves(ply), 0);
   const result: Record<number, PlyAnalysis> = {};
+  const cache = new Map<string, EngineEvalResult>();
   let completed = 0;
+  const tick = () => onProgress(++completed, total);
   for (const ply of plies) {
     const lines = session.entries[ply].lines;
+    const startFen = game.positions[ply].fen;
+    const userTurn = game.positions[ply].turnAfter;
     const byId = new Map(analyzableLines(game, ply, lines).map((line) => [line.id, line]));
     const feedback = validateLines(game, ply, lines);
+    const better: BetterOption[] = [];
     for (const item of feedback) {
       const line = byId.get(item.lineId)!;
-      if (!item.invalid) {
-        const finalFen = validateCandidateLine(game.positions[ply].fen, line).finalFen;
-        item.engineSymbol = await engineSymbolFor(finalFen, engine, limits, moveMs, signal);
-      }
-      onProgress(++completed, total);
+      const validated = validateCandidateLine(startFen, line);
+      if (!item.invalid) item.engineSymbol = await engineSymbolFor(validated.finalFen, engine, limits, moveMs, signal);
+      tick();
+      better.push(...await betterOptionsFor(startFen, line, validated.uciMoves, userTurn, engine, limits, moveMs, signal, cache, tick));
     }
-    result[ply] = { signature: linesSignature(lines), lines: feedback, better: [], engineName: engine.label };
+    result[ply] = { signature: linesSignature(lines), lines: feedback, better, engineName: engine.label };
   }
   return result;
 }
@@ -115,14 +213,19 @@ export function currentAnalysis(session: StudySession, ply: number): PlyAnalysis
 }
 
 /** Feedback lines for the PGN and the screen, always signed so they differ from the user's own notes. */
-export function feedbackNotes(analysis: PlyAnalysis): string[] {
+export function feedbackNotes(analysis: PlyAnalysis, withLabel = true): string[] {
   return analysis.lines.flatMap((feedback) => {
     const parts: string[] = [];
     if (feedback.invalid) parts.push(msg.analysis.invalidMove(feedback.invalid.rawToken, feedback.invalid.text));
     else if (feedback.engineSymbol) {
       parts.push(msg.analysis.engineView(feedback.engineSymbol, feedback.userSymbol ?? '', feedback.engineSymbol === feedback.userSymbol));
     }
-    return parts.length ? [`${FEEDBACK_AUTHOR} ${parts.join(' ')}`] : [];
+    for (const option of analysis.better.filter(({ lineId }) => lineId === feedback.lineId)) {
+      parts.push(msg.analysis.better(option.opponent, option.san, option.symbol, option.gainPct));
+    }
+    if (!parts.length) return [];
+    const label = withLabel && feedback.label ? ` ${msg.analysis.lineLabel(feedback.label)}` : '';
+    return [`${FEEDBACK_AUTHOR}${label} ${parts.join(' ')}`];
   });
 }
 

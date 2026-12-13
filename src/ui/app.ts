@@ -2339,7 +2339,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     const analysis = currentAnalysis(state.session, ply);
     const feedback = analysis?.lines.find((item) => item.lineId === line.id);
     if (!analysis || !feedback) return [];
-    return feedbackNotes({ ...analysis, lines: [feedback] }).map((text) => h('span.gs-savorchess-comment', { key: `${line.id}-fb` }, [' ', text]));
+    return feedbackNotes({ ...analysis, lines: [feedback] }, false).map((text) => h('span.gs-savorchess-comment', { key: `${line.id}-fb` }, [' ', text]));
   }
 
   function renderGuessStatus(): VNode | null {
