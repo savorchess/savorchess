@@ -55,6 +55,8 @@ const patch = init([
 
 const portuguesePieceLetters: Record<string, string> = { C: 'N', D: 'Q', T: 'R' };
 const SORCERER_MOVE_MS = 10_000;
+// Lance do Mestre compares lines with the engine, which cannot rate 'unclear' or 'counterplay'.
+const GUESS_EVAL_SYMBOLS = EVAL_SYMBOLS.map(({ symbol }) => symbol).filter((symbol) => symbol !== '∞' && symbol !== '⇄');
 
 type EditorView = StudyMethod | 'original_pgn';
 type PgnPopup = { kind: 'move'; path: PgnPath; x: number; y: number } | { kind: 'promotion'; moves: Move[]; play: (move: Move) => void };
@@ -1816,7 +1818,8 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
                                (key.length === 1 && key !== ' ')) {
                       event.preventDefault();
                     }
-                  })
+                  },
+                  GUESS_EVAL_SYMBOLS)
               : line.evalSymbol ? h('span.gs-inline-evaluation', line.evalSymbol) : null,
             nested ? ')' : '',
           ]),
