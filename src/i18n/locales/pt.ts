@@ -308,6 +308,7 @@ export const pt = {
     loading: 'Carregando engine…',
     inUse: (name: string) => `${name} em uso.`,
     unload: 'Descarregar',
+    moveTime: (ms: number) => `Tempo por lance: ${(ms / 1000).toLocaleString('pt-BR')} s`,
     loadFailed: 'Não foi possível carregar a engine.',
     nativeName: 'Engine nativa',
     bridgeUnreachable: 'Não foi possível acessar a bridge local. Rode npm run bridge em um terminal do GameSavor e tente novamente.',

@@ -307,6 +307,7 @@ export const en: Catalog = {
     loading: 'Loading engine…',
     inUse: (name: string) => `${name} in use.`,
     unload: 'Unload',
+    moveTime: (ms: number) => `Time per move: ${(ms / 1000).toLocaleString('en')} s`,
     loadFailed: 'The engine could not be loaded.',
     nativeName: 'Native engine',
     bridgeUnreachable: 'The local bridge could not be reached. Run npm run bridge in a SavorChess terminal and try again.',
