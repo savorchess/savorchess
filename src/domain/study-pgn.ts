@@ -4,6 +4,7 @@ import { formatPercent, msg } from '../i18n/index';
 import { describeBlindSpot, formatRawLine, tokenToRawString } from './blind-calc';
 import { GUESS_CATEGORIES, type GuessReport } from './guess-the-move';
 import { evaluationCodes } from './pgn-symbols';
+import { currentAnalysis, feedbackNotes } from './variant-analysis';
 import { EVAL_SYMBOLS, type CandidateLine, type ParsedGame, type PliedPosition, type StudySession } from './types';
 
 const LEGACY_STUDY_TAG = '[%gamesavor-study 1 ';
@@ -85,6 +86,8 @@ function isStudyData(value: unknown): value is StudyPgnData {
     (value.orientation === undefined || value.orientation === 'white' || value.orientation === 'black') &&
     [value.gameNoteBefore, value.gameNoteAfter, value.oneSentenceSummary, value.updatedAt, sorcerer.reflectionText].every(isString) &&
     isPlyMap(value.notebookNotes, isString) &&
+    (value.variantAnalysis === undefined || isPlyMap(value.variantAnalysis, (item) => isRecord(item) && isString(item.signature) &&
+      Array.isArray(item.lines) && Array.isArray(item.better))) &&
     isPlyMap(value.entries, (entry) => isRecord(entry) && Number.isSafeInteger(entry.ply) &&
       typeof entry.freeNote === 'string' && typeof entry.evaluated === 'boolean' &&
       (entry.guessMove === undefined || isRawMove(entry.guessMove)) &&
@@ -295,6 +298,7 @@ export function positionNotes(session: StudySession, pos: PliedPosition): string
       result?.blindSpot ? [`${result.blindSpot.rawToken} · ${describeBlindSpot(result.blindSpot)}`] : []) : []),
     entry?.guessMove ? msg.pgnNotes.guessSuggestion(tokenToRawString(entry.guessMove)) : '',
     variants.length ? `${msg.pgnNotes.calculatedVariations}\n${variants.join('\n')}` : '',
+    ...feedbackNotes(currentAnalysis(session, ply) ?? { signature: '', lines: [], better: [] }),
     session.sorcerer.markedPlies.includes(ply) ? msg.pgnNotes.pencilMark : '',
     session.sorcerer.notesByPly[ply],
     improvements.length ? `${msg.pgnNotes.sorcererVariations}\n${improvements.join('\n')}` : '',

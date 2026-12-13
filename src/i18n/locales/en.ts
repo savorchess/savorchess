@@ -355,6 +355,15 @@ export const en: Catalog = {
     inferior: (diffPct: number) => `Inferior move. Evaluation loss against the master: ${diffPct.toFixed(1)}% (-1 point).`,
   },
 
+  analysis: {
+    invalidMove: (token: string, explanation: string) => `Impossible move at ${token}: ${explanation}`,
+    button: 'Analyze variations',
+    missingTitle: 'Evaluate every variation yourself before analyzing:',
+    done: 'Variations analyzed. SavorChess comments appear on the variations of each position.',
+    nothing: 'No variations to analyze.',
+    positionLabel: (moveNumber: number, side: string) => `Move ${moveNumber} (${side})`,
+  },
+
   guess: {
     categories: {
       brilliant: 'Far better than the master and the engine’s first choice',

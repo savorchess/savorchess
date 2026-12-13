@@ -124,6 +124,36 @@ export interface SorcererSession {
   improvementsByPly: Record<number, CandidateLine[]>;
 }
 
+/** What the variant analysis said about one calculated line. */
+export interface LineFeedback {
+  lineId: string;
+  /** Set when the line has an impossible move. */
+  invalid?: { rawToken: string; text: string };
+  /** The user's own evaluation when the analysis ran, and what the engine says for the line's last position. */
+  userSymbol?: EvalSymbol;
+  engineSymbol?: EvalSymbol;
+}
+
+/** Better options the user should have considered, as a short line in SAN. */
+export interface BetterOption {
+  lineId: string;
+  /** Number of moves of the user's line played before the better option (0 = the suggested move itself). */
+  offset: number;
+  opponent: boolean;
+  san: string;
+  symbol: EvalSymbol;
+  /** How much better than the move in the line, in percent. */
+  gainPct: number;
+}
+
+export interface PlyAnalysis {
+  /** Fingerprint of the lines at analysis time; the feedback is hidden once the lines change. */
+  signature: string;
+  lines: LineFeedback[];
+  better: BetterOption[];
+  engineName?: string;
+}
+
 export interface StudySession {
   gameId: string;
   method: StudyMethod;
@@ -131,6 +161,8 @@ export interface StudySession {
   orientation?: Side;
   resumePly?: number;
   entries: Record<number, PlyChallengeEntry>;
+  /** Variant analysis by ply (Lance do Mestre). */
+  variantAnalysis?: Record<number, PlyAnalysis>;
   sorcerer: SorcererSession;
   notebookNotes: Record<number, string>;
   gameNoteBefore: string;
