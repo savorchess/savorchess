@@ -24,7 +24,10 @@ export function renderEvaluationSelect(
   label: string,
   change: (value: EvalSymbol | undefined) => void,
   keydown?: (event: KeyboardEvent) => void,
+  symbols: readonly EvalSymbol[] = EVAL_SYMBOLS.map(({ symbol }) => symbol),
 ): VNode {
+  // A saved symbol that is no longer offered stays visible, so opening a chapter never drops it silently.
+  const offered = EVAL_SYMBOLS.filter(({ symbol }) => symbols.includes(symbol) || symbol === value);
   return h('select.gs-inline-evaluation', {
     class: { 'gs-evaluation-placeholder': !value },
     attrs: { 'aria-label': label },
@@ -38,7 +41,7 @@ export function renderEvaluationSelect(
     },
   }, [
     h('option', { attrs: { value: '' }, props: { selected: !value } }, msg.moves.evaluate),
-    ...EVAL_SYMBOLS.map(({ symbol, label }) => h('option', {
+    ...offered.map(({ symbol, label }) => h('option', {
       attrs: { value: symbol },
       props: { selected: symbol === value },
     }, `${symbol} ${label}`)),
