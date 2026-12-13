@@ -7,7 +7,7 @@ import type { EngineAdapter, EngineScore } from '../engine/types';
 import { loadEngineMoveMs } from '../engine/settings';
 import { tokenToRawString, validateCandidateLine } from './blind-calc';
 import { calculateGuessTheMovePoints, scoreToPlayerPerspective } from './scoring';
-import type { BlindSpotDiagnostic, ParsedGame, PlyChallengeEntry, RawMoveToken } from './types';
+import type { BlindSpotDiagnostic, CandidateLine, ParsedGame, PlyChallengeEntry, RawMoveToken } from './types';
 
 const BRILLIANT_GAIN = 1;
 
@@ -65,6 +65,32 @@ function engineUci(position: Chess, uci: string): string {
   if (!move || !isNormal(move)) return uci;
   const side = castlingSide(position, move);
   return side ? makeUci({ ...move, to: kingCastlesTo(position.turn, side) }) : uci;
+}
+
+export type GuessVerdict = 'master' | 'different' | 'none';
+
+/**
+ * Compares a suggested first move with the master's move at the same position.
+ * Only an identical move counts as 'master'; a forced move, an illegal one or a position without a
+ * master move is 'none' (no feedback, nothing to evaluate).
+ */
+export function judgeGuess(game: ParsedGame, ply: number, token: RawMoveToken | undefined): GuessVerdict {
+  const position = game.positions[ply];
+  const masterUci = game.positions[ply + 1]?.uci;
+  if (!token || !position || !masterUci) return 'none';
+  const chess = Chess.fromSetup(parseFen(position.fen).unwrap()).unwrap();
+  if (isOnlyLegalMove(chess)) return 'none';
+  const validated = validateCandidateLine(position.fen, { id: String(ply), note: '', tokens: [token] });
+  if (!validated.valid) return 'none';
+  return engineUci(chess, validated.uciMoves[0]) === engineUci(chess, masterUci) ? 'master' : 'different';
+}
+
+/** Lines (and sub-lines) the user must still evaluate: every line whose first move is not the master's. */
+export function linesNeedingEvaluation(game: ParsedGame, ply: number, lines: readonly CandidateLine[]): CandidateLine[] {
+  return lines.flatMap((line) => [
+    ...(!line.evalSymbol && judgeGuess(game, ply, line.tokens[0]) !== 'master' ? [line] : []),
+    ...linesNeedingEvaluation(game, ply, line.variations ?? []),
+  ]);
 }
 
 export async function scoreGuessGame(

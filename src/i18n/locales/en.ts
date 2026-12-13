@@ -261,6 +261,10 @@ export const en: Catalog = {
     useArrows: 'Use the arrow keys to move through the game.',
     skipKeyLabel: 'Ctrl plus right arrow',
     skipHint: '{key} to skip the next move without making a suggestion.',
+    evaluateToContinue: 'Evaluate your move and every line you proposed to continue.',
+    sameAsMaster: "Great, the master thinks the same way. Let's go on!",
+    differentFromMaster: 'The master thought differently. Show your analysis: did you play better than the master? Try to enter the main critical lines of your proposal.',
+    sameAsMasterTick: "Same as the master's move",
     evaluationOptional: 'Evaluating the position is optional.',
   },
 

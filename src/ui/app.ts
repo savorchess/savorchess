@@ -15,7 +15,7 @@ import { makeUci, parseUci } from 'chessops/util';
 import { describeBlindSpot, tokenToRawString, validateCandidateLine } from '../domain/blind-calc';
 import { gameTitle, loadSampleGames, MAX_STUDY_CHAPTERS, parsePgnFile, parseSinglePgn } from '../domain/pgn';
 import { PgnEditor, type MoveDirection, type PgnPath } from '../domain/pgn-editor';
-import { scoreGuessGame, GUESS_CATEGORIES, guessChoices } from '../domain/guess-the-move';
+import { scoreGuessGame, GUESS_CATEGORIES, guessChoices, judgeGuess, linesNeedingEvaluation } from '../domain/guess-the-move';
 import { fetchMasters, lichessGameUrl, resultShares, totalGames, type ExplorerFailure, type ExplorerResult } from '../domain/opening-explorer';
 import { BOARD_THEMES, PIECE_SETS, applyAppearance, loadAppearance, saveAppearance, type Appearance } from './appearance';
 import { lichessPgnUrl, MAX_LICHESS_PGN_CHARS, parseLichessStudyLink } from '../domain/lichess-link';
@@ -151,6 +151,8 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let engineStatus: 'loading' | 'ready' | 'error' | undefined;
   let engineError = '';
   let masterAdvanceBlocked = false;
+  // Set with masterAdvanceBlocked when the block comes from lines still without the user's evaluation.
+  let evaluationRequired = false;
   let guessError = '';
   let guessRun: { controller: AbortController; completed: number; total: number } | undefined;
   let chapterMenuOpen = !activeChapter();
@@ -817,6 +819,13 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     return editorView() === 'guess_the_move' ? state.session.entries[ply]?.lines ?? [] : [];
   }
 
+  /** The user's suggestion at a position: the selected line's first move, else the first line's, else the saved one. */
+  function guessTokenAt(ply: number): RawMoveToken | undefined {
+    const entry = state.session.entries[ply];
+    const selected = ply === state.currentPly ? selectedLinePath(entry?.lines ?? []).at(-1) : undefined;
+    return selected?.tokens[0] ?? entry?.lines[0]?.tokens[0] ?? entry?.guessMove;
+  }
+
   function selectLine(line: CandidateLine, cursor: number): void {
     state.selectedLineId = line.id;
     state.lineCursor = cursor;
@@ -1106,10 +1115,18 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     const clamped = Math.max(0, Math.min(ply, limit));
     let reached = clamped;
     let recorded = false;
+    let blockedByEvaluation = false;
     if (guessTheMove && !skip) {
       for (let step = state.currentPly; step < clamped; step++) {
         if (g.positions[step].turnAfter !== state.orientation) continue;
         const entry = state.session.entries[step];
+        // A move different from the master's keeps the cursor on it until every line is evaluated.
+        if (step === state.currentPly && entry && judgeGuess(g, step, guessTokenAt(step)) === 'different' &&
+            linesNeedingEvaluation(g, step, entry.lines).length) {
+          reached = step;
+          blockedByEvaluation = true;
+          break;
+        }
         if (entry?.guessMove) continue;
         const chosen = step === state.currentPly ? selectedLinePath(entry?.lines ?? []).at(-1)?.tokens[0] : undefined;
         if (!entry || !chosen) {
@@ -1121,6 +1138,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
       }
     }
     masterAdvanceBlocked = reached < clamped;
+    evaluationRequired = blockedByEvaluation;
     if (reached === state.currentPly && masterAdvanceBlocked) {
       render();
       return;
@@ -1610,6 +1628,10 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
       pos = { fen: preview.finalFen, uci: preview.uciMoves.at(-1) ?? pos.uci };
       alternativeMove = preview.uciMoves.some((uci, index) => uci !== g.positions[state.currentPly + index + 1]?.uci);
     }
+    const verdict = !pgnEditor && editorView() === 'guess_the_move' && g.positions[state.currentPly]?.turnAfter === state.orientation
+      ? judgeGuess(g, state.currentPly, guessTokenAt(state.currentPly)) : 'none';
+    const masterUci = g.positions[state.currentPly + 1]?.uci;
+    const markedSquares = verdict === 'different' && masterUci ? [masterUci.slice(0, 2), masterUci.slice(2, 4)] : [];
     const topPlayer = state.orientation === 'white' ? g.black : g.white;
     const bottomPlayer = state.orientation === 'white' ? g.white : g.black;
     return h('main.gs-left-pane', [
@@ -1632,6 +1654,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
                       orientation: state.orientation,
                       lastMoveUci: pos.uci,
                       animationMs: correct === false && !memoryCorrection ? 650 : 180,
+                      markedSquares,
                     });
                     const shell = boardElement.closest<HTMLElement>('.gs-shell');
                     if (shell) {
@@ -1673,6 +1696,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
                     orientation: state.orientation,
                     lastMoveUci: pos.uci,
                     animationMs: correct === false && !memoryCorrection ? 650 : 180,
+                    markedSquares,
                   });
                 },
                 destroy(v) {
@@ -1712,6 +1736,10 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
             ),
           ])]),
         ]),
+        verdict === 'none' ? null : h('p.gs-guess-feedback', {
+          class: { master: verdict === 'master', different: verdict === 'different' },
+          attrs: { role: 'status' },
+        }, verdict === 'master' ? msg.guessTheMove.sameAsMaster : msg.guessTheMove.differentFromMaster),
         memory ? h('p.gs-memory-score', { attrs: { role: 'status' } }, (() => {
           const points = attempts.filter(Boolean).length;
           const percentage = attempts.length ? points / attempts.length : 0;
@@ -1789,20 +1817,23 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
       });
       if (!tokens.length) moveNotation.push(h('span', '…'));
 
+      const matchesMaster = judgeGuess(game, pos.ply, line.tokens[0]) === 'master';
       return [
         h(nested ? 'span.gs-inline-variation' : 'div.gs-inline-variation', {
           key: line.id,
           class: { selected, nested },
         }, [
           h('span.gs-inline-sequence', {
-            class: { 'gs-variation-unevaluated': !line.evalSymbol },
+            class: { 'gs-variation-unevaluated': !line.evalSymbol && !matchesMaster, 'gs-variation-master': matchesMaster },
           }, [
             nested ? '(' : '',
             selected && state.lineCursor === 0 ? h('span.gs-variation-start', {
               attrs: { title: msg.moves.variationStart },
             }) : null,
             ...moveNotation,
-            editable
+            matchesMaster
+              ? h('span.gs-master-tick', { attrs: { role: 'img', 'aria-label': msg.guessTheMove.sameAsMasterTick } }, '✓')
+              : editable
               ? renderEvaluationSelect(line.evalSymbol, nested ? msg.moves.subvariationEvaluation : msg.moves.variationEvaluation,
                   (value) => {
                     line.evalSymbol = value;
@@ -1889,9 +1920,9 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
 
     const blocked = !sorcerer && masterAdvanceBlocked && state.currentPly < lastPly;
     const blockedHint = (ply: number): VNode[] => blocked && ply === state.currentPly
-      ? [h('p.gs-guess-hint', { attrs: { role: 'status' } }, [
-        ...fillSlots(msg.guessTheMove.blockedHint, { arrow: h('strong', 'Ctrl+→'), space: h('strong', msg.guessTheMove.skipSpaceKey) }),
-      ])] : [];
+      ? [h('p.gs-guess-hint', { attrs: { role: 'status' } }, evaluationRequired
+        ? [msg.guessTheMove.evaluateToContinue]
+        : [...fillSlots(msg.guessTheMove.blockedHint, { arrow: h('strong', 'Ctrl+→'), space: h('strong', msg.guessTheMove.skipSpaceKey) })])] : [];
     if (visiblePly === 0) rows.push(moveRow(), ...blockedHint(0));
     rows.push(...variantsAt(game.positions[0]));
     for (let ply = 1; ply <= visiblePly; ply++) {

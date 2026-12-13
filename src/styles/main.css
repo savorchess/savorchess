@@ -607,3 +607,11 @@ h2, h3 {
 .gs-explorer-status { margin:4px 0; color:var(--muted); }
 .gs-engine-time { display:grid; gap:4px; font-size:.85em; }
 .gs-engine-time input { width:100%; }
+
+.gs-marked-square { position:absolute; width:12.5%; height:12.5%; background:rgba(255,170,0,.55); pointer-events:none; }
+.gs-guess-feedback { margin:8px 0 0; padding:6px 8px; border-radius:4px; font-size:.9em; }
+.gs-guess-feedback.master { background:rgba(60,160,80,.18); color:#7fd18f; }
+.gs-guess-feedback.different { background:rgba(255,170,0,.15); color:#ffc266; }
+.gs-inline-sequence.gs-variation-master { color:#7fd18f; }
+.gs-variation-master .gs-variation-number { color:inherit; }
+.gs-master-tick { margin-inline-start:4px; color:#7fd18f; font-weight:700; }
