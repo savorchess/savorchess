@@ -74,7 +74,7 @@ body {
 .gs-study-sidebar, .gs-right-pane, .gs-board-column { min-width: 0; }
 .gs-study-sidebar { height: 100%; overflow-y: auto; padding-right: 3px; }
 .gs-board-column { min-width: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
-.gs-board-column .gs-left-pane { height: auto; min-height: 0; overflow: visible; }
+.gs-board-column .gs-left-pane { height: auto; min-height: 0; overflow: visible; flex: 0 0 auto; }
 .gs-board-column .gs-left-pane > .gs-card { margin-bottom: 0; }
 .gs-right-pane { height: 100%; overflow-y: auto; padding-right: 3px; }
 .gs-selector-head, .gs-editor-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -609,7 +609,7 @@ h2, h3 {
 .gs-engine-time input { width:100%; }
 
 .gs-marked-square { position:absolute; width:12.5%; height:12.5%; background:rgba(255,92,92,.7); pointer-events:none; }
-.gs-guess-feedback { margin:8px 0 0; padding:6px 8px; border-radius:4px; font-size:.9em; }
+.gs-guess-feedback { align-self:stretch; margin:8px 0 0; padding:6px 8px; border-radius:4px; font-size:.9em; }
 .gs-guess-feedback.master { background:rgba(60,160,80,.18); color:#7fd18f; }
 .gs-guess-feedback.different { background:rgba(255,170,0,.15); color:#ffc266; }
 .gs-inline-sequence.gs-variation-master { color:#7fd18f; }
