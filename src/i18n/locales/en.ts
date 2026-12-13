@@ -359,6 +359,8 @@ export const en: Catalog = {
     invalidMove: (token: string, explanation: string) => `Impossible move at ${token}: ${explanation}`,
     engineView: (engineSymbol: string, userSymbol: string, compatible: boolean) => `Engine evaluation: ${engineSymbol}. Yours: ${userSymbol || 'none'}. ${compatible ? 'Compatible.' : 'Different: review the last position of the line.'}`,
     progress: (done: number, total: number) => `Analyzing ${done}/${total}…`,
+    better: (opponent: boolean, san: string, symbol: string, pct: number) => `Better option for ${opponent ? 'the opponent' : 'you'}: ${san} (${symbol}), ${pct}% better.`,
+    lineLabel: (text: string) => `Line ${text}:`,
     button: 'Analyze variations',
     missingTitle: 'Evaluate every variation yourself before analyzing:',
     done: 'Variations analyzed. SavorChess comments appear on the variations of each position.',

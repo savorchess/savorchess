@@ -60,7 +60,7 @@ function isOnlyLegalMove(position: Chess): boolean {
   return total === 1;
 }
 
-function engineUci(position: Chess, uci: string): string {
+export function engineUci(position: Chess, uci: string): string {
   const move = parseUci(uci);
   if (!move || !isNormal(move)) return uci;
   const side = castlingSide(position, move);

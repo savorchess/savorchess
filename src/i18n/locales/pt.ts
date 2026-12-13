@@ -360,6 +360,8 @@ export const pt = {
     invalidMove: (token: string, explanation: string) => `Lance impossível em ${token}: ${explanation}`,
     engineView: (engineSymbol: string, userSymbol: string, compatible: boolean) => `Avaliação da engine: ${engineSymbol}. A sua: ${userSymbol || 'nenhuma'}. ${compatible ? 'Compatível.' : 'Diferente: reveja a posição final da linha.'}`,
     progress: (done: number, total: number) => `Analisando ${done}/${total}…`,
+    better: (opponent: boolean, san: string, symbol: string, pct: number) => `Melhor opção para ${opponent ? 'o adversário' : 'você'}: ${san} (${symbol}), ${pct}% melhor.`,
+    lineLabel: (text: string) => `Linha ${text}:`,
     button: 'Analisar variantes',
     missingTitle: 'Insira a sua avaliação em todas as variantes antes de analisar:',
     done: 'Variantes analisadas. Os comentários do SavorChess aparecem nas variantes de cada posição.',
