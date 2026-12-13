@@ -22,6 +22,7 @@ import { lichessPgnUrl, MAX_LICHESS_PGN_CHARS, parseLichessStudyLink } from '../
 import { loadTutorialsPgn } from '../domain/tutorials';
 import { isPencilComment, makeStudyPgn, positionNotes, type PencilMark } from '../domain/study-pgn';
 import { NativeWsEngineAdapter, WasmEngineAdapter } from '../engine/adapters';
+import { loadSymbolLimits, resetSymbolLimits, saveSymbolLimits, type SymbolLimits } from '../engine/eval-symbols';
 import { ENGINE_MOVE_MS_MAX, ENGINE_MOVE_MS_MIN, ENGINE_MOVE_MS_STEP, loadEngineMoveMs, saveEngineMoveMs } from '../engine/settings';
 import type { EngineAdapter } from '../engine/types';
 import {
@@ -147,6 +148,8 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let pgnMoveError = '';
   let engineSettingsOpen = false;
   let engineMoveMs = loadEngineMoveMs();
+  let symbolLimits = loadSymbolLimits();
+  let symbolLimitsError = false;
   let engine: EngineAdapter | undefined;
   let engineStatus: 'loading' | 'ready' | 'error' | undefined;
   let engineError = '';
@@ -2226,9 +2229,41 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
             on: { input: (event: Event) => { engineMoveMs = saveEngineMoveMs(Number((event.target as HTMLInputElement).value)); render(); } },
           }),
         ]),
+        renderSymbolLimits(),
         engine ? h('button.gs-btn.small', { attrs: { type: 'button', disabled: Boolean(guessRun) }, on: { click: unloadEngine } }, msg.engine.unload) : null,
       ])] : []),
     ];
+  }
+
+  function renderSymbolLimits(): VNode {
+    const fields: { key: keyof SymbolLimits; label: string }[] = [
+      { key: 'equal', label: msg.engine.limitEqual },
+      { key: 'slight', label: msg.engine.limitSlight },
+      { key: 'clear', label: msg.engine.limitClear },
+    ];
+    return h('fieldset.gs-symbol-limits', [
+      h('legend', msg.engine.symbolLimits),
+      ...fields.map(({ key, label }) => h('label', [
+        h('span', label),
+        h('input', {
+          attrs: { type: 'number', min: '0.05', max: '20', step: '0.05', 'aria-invalid': String(symbolLimitsError) },
+          props: { value: (symbolLimits[key] / 100).toFixed(2) },
+          on: {
+            change: (event: Event) => {
+              const next = { ...symbolLimits, [key]: Math.round(Number((event.target as HTMLInputElement).value) * 100) };
+              symbolLimitsError = !saveSymbolLimits(next);
+              if (!symbolLimitsError) symbolLimits = next;
+              render();
+            },
+          },
+        }),
+      ])),
+      symbolLimitsError ? h('small', { attrs: { role: 'alert' } }, msg.engine.limitsInvalid) : null,
+      h('button.gs-btn.small', {
+        attrs: { type: 'button' },
+        on: { click: () => { symbolLimits = resetSymbolLimits(); symbolLimitsError = false; render(); } },
+      }, msg.engine.limitsRestore),
+    ]);
   }
 
   function renderGuessStatus(): VNode | null {
