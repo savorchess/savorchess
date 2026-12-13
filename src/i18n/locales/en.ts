@@ -357,6 +357,8 @@ export const en: Catalog = {
 
   analysis: {
     invalidMove: (token: string, explanation: string) => `Impossible move at ${token}: ${explanation}`,
+    engineView: (engineSymbol: string, userSymbol: string, compatible: boolean) => `Engine evaluation: ${engineSymbol}. Yours: ${userSymbol || 'none'}. ${compatible ? 'Compatible.' : 'Different: review the last position of the line.'}`,
+    progress: (done: number, total: number) => `Analyzing ${done}/${total}…`,
     button: 'Analyze variations',
     missingTitle: 'Evaluate every variation yourself before analyzing:',
     done: 'Variations analyzed. SavorChess comments appear on the variations of each position.',
