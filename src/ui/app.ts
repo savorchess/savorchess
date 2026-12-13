@@ -156,6 +156,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let analysisMissing: { ply: number; line: CandidateLine }[] = [];
   let analysisDone = false;
   let analysisError = '';
+  let guessReportOpen = true;
   let analysisRun: { controller: AbortController; completed: number; total: number } | undefined;
   let engine: EngineAdapter | undefined;
   let engineStatus: 'loading' | 'ready' | 'error' | undefined;
@@ -212,6 +213,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
       const lines = ensureCurrentLines();
       const path = selectedLinePath(lines);
       const line = path.at(-1);
+      if (line?.suggestion) return; // SavorChess suggestions are read-only; pick one of your own lines to edit.
       const move: RawMoveToken = { kind: 'coord', from, to };
       const cursor = state.lineCursor;
 
@@ -815,11 +817,23 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     return !!left && left.kind === right.kind && tokenToRawString(left) === tokenToRawString(right);
   }
 
+  /** The analysis' better options as read-only lines under the user's line they came from (never saved). */
+  function suggestionsOf(line: CandidateLine, ply = state.currentPly): CandidateLine[] {
+    if (line.suggestion) return [];
+    return (currentAnalysis(state.session, ply)?.better ?? []).flatMap((option, index) => option.lineId === line.id && option.tokens?.length ? [{
+      id: `sc-${line.id}-${index}`,
+      note: '',
+      branchOffset: option.offset,
+      tokens: [...line.tokens.slice(0, option.offset), ...option.tokens],
+      suggestion: { opponent: option.opponent, gainPct: option.gainPct, symbol: option.symbol },
+    }] : []);
+  }
+
   function selectedLinePath(lines: CandidateLine[]): CandidateLine[] {
     if (!state.selectedLineId) return [];
     for (const line of lines) {
       if (line.id === state.selectedLineId) return [line];
-      const nested = selectedLinePath(line.variations ?? []);
+      const nested = selectedLinePath([...(line.variations ?? []), ...suggestionsOf(line)]);
       if (nested.length) return [line, ...nested];
     }
     return [];
@@ -832,7 +846,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   /** The user's suggestion at a position: the selected line's first move, else the first line's, else the saved one. */
   function guessTokenAt(ply: number): RawMoveToken | undefined {
     const entry = state.session.entries[ply];
-    const selected = ply === state.currentPly ? selectedLinePath(entry?.lines ?? []).at(-1) : undefined;
+    const selected = ply === state.currentPly ? selectedLinePath(entry?.lines ?? []).filter((line) => !line.suggestion).at(-1) : undefined;
     return selected?.tokens[0] ?? entry?.lines[0]?.tokens[0] ?? entry?.guessMove;
   }
 
@@ -863,6 +877,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
       });
       if (!signal.aborted) {
         state.session.guessReport = report;
+        guessReportOpen = true;
         persist();
       }
     } catch (error) {
@@ -1138,7 +1153,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
           break;
         }
         if (entry?.guessMove) continue;
-        const chosen = step === state.currentPly ? selectedLinePath(entry?.lines ?? []).at(-1)?.tokens[0] : undefined;
+        const chosen = step === state.currentPly ? selectedLinePath(entry?.lines ?? []).filter((line) => !line.suggestion).at(-1)?.tokens[0] : undefined;
         if (!entry || !chosen) {
           reached = step;
           break;
@@ -1793,11 +1808,11 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
       const offset = line.branchOffset ?? 0;
       const tokens = line.tokens.slice(offset);
       const selected = pos.ply === state.currentPly && line.id === state.selectedLineId;
-      const children = line.variations ?? [];
+      const children = [...(line.variations ?? []), ...suggestionsOf(line, pos.ply)];
       const branches = children.flatMap((child) => renderBranch(child, children, pos, true));
       if (!tokens.length && !selected) return branches;
 
-      const editable = pos.ply === state.currentPly;
+      const editable = pos.ply === state.currentPly && !line.suggestion;
       const pathIndex = activePath.indexOf(line);
       const nextBranch = activePath[pathIndex + 1];
       const visibleCursor = editable && pathIndex >= 0 && (
@@ -1837,14 +1852,16 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
           class: { selected, nested },
         }, [
           h('span.gs-inline-sequence', {
-            class: { 'gs-variation-unevaluated': !line.evalSymbol && !matchesMaster, 'gs-variation-master': matchesMaster },
+            class: { 'gs-variation-unevaluated': !line.evalSymbol && !matchesMaster && !line.suggestion, 'gs-variation-master': matchesMaster, 'gs-variation-suggestion': Boolean(line.suggestion) },
           }, [
             nested ? '(' : '',
             selected && state.lineCursor === 0 ? h('span.gs-variation-start', {
               attrs: { title: msg.moves.variationStart },
             }) : null,
             ...moveNotation,
-            matchesMaster
+            line.suggestion
+              ? h('span.gs-suggestion-note', [` ${line.suggestion.symbol} · ${msg.analysis.suggestionTag(line.suggestion.opponent, line.suggestion.gainPct)}`])
+              : matchesMaster
               ? h('span.gs-master-tick', { attrs: { role: 'img', 'aria-label': msg.guessTheMove.sameAsMasterTick } }, '✓')
               : editable
               ? renderEvaluationSelect(line.evalSymbol, nested ? msg.moves.subvariationEvaluation : msg.moves.variationEvaluation,
@@ -2339,7 +2356,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     const analysis = currentAnalysis(state.session, ply);
     const feedback = analysis?.lines.find((item) => item.lineId === line.id);
     if (!analysis || !feedback) return [];
-    return feedbackNotes({ ...analysis, lines: [feedback] }, false).map((text) => h('span.gs-savorchess-comment', { key: `${line.id}-fb` }, [' ', text]));
+    return feedbackNotes({ ...analysis, lines: [feedback], better: [] }, false).map((text) => h('span.gs-savorchess-comment', { key: `${line.id}-fb` }, [' ', text]));
   }
 
   function renderGuessStatus(): VNode | null {
@@ -2381,7 +2398,11 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
       h('th', { attrs: { scope: 'row', colspan: 2 } }, label),
       h('td', String(value)),
     ]);
-    return h('div.gs-guess-status.gs-guess-report', [
+    return h('div.gs-guess-status.gs-guess-report', [h('details.gs-guess-report-box', {
+      props: { open: guessReportOpen },
+      on: { toggle: (event: Event) => { guessReportOpen = (event.target as HTMLDetailsElement).open; } },
+    }, [
+      h('summary', msg.guess.reportSummary(report.points, report.masterPoints, relative ?? msg.guess.nothingToScore)),
       h('table.gs-guess-score-table', { attrs: { 'aria-label': msg.guess.table } }, [
         h('thead', [h('tr', [
           h('th', { attrs: { scope: 'col' } }, msg.guess.category),
@@ -2421,7 +2442,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
           ]);
         })),
       ]),
-    ]);
+    ])]);
   }
 
   function renderRightColumn(): VNode {

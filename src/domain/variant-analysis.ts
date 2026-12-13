@@ -8,7 +8,7 @@ import { msg } from '../i18n/index';
 import { describeBlindSpot, formatRawLine, formatSanLine, tokenToRawString, validateCandidateLine } from './blind-calc';
 import { engineUci, judgeGuess, linesNeedingEvaluation } from './guess-the-move';
 import { scoreToPlayerPerspective } from './scoring';
-import type { BetterOption, CandidateLine, EvalSymbol, LineFeedback, ParsedGame, PlyAnalysis, StudySession } from './types';
+import type { BetterOption, CandidateLine, EvalSymbol, LineFeedback, ParsedGame, PlyAnalysis, RawMoveToken, StudySession } from './types';
 
 const FEEDBACK_AUTHOR = '[SavorChess]';
 
@@ -57,7 +57,7 @@ const MAX_BETTER_PER_MOVE = 3;
 const ALTERNATIVES_SEARCHED = 6;
 const PV_PLIES_SHOWN = 4;
 
-function pvAsSan(fen: string, pv: string[]): string {
+function pvAsSan(fen: string, pv: string[]): { text: string; tokens: RawMoveToken[] } {
   const position = Chess.fromSetup(parseFen(fen).unwrap()).unwrap();
   const startNumber = position.fullmoves;
   const startTurn = position.turn;
@@ -68,7 +68,7 @@ function pvAsSan(fen: string, pv: string[]): string {
     sans.push(makeSan(position, move));
     position.play(move);
   }
-  return formatSanLine(sans, startNumber, startTurn);
+  return { text: formatSanLine(sans, startNumber, startTurn), tokens: sans.map((text) => ({ kind: 'san' as const, text })) };
 }
 
 /**
@@ -117,14 +117,18 @@ async function betterOptionsFor(
         .filter(({ pct }) => pct >= BETTER_THRESHOLD_PCT)
         .sort((a, b) => b.gain - a.gain)
         .slice(0, MAX_BETTER_PER_MOVE)
-        .forEach(({ candidate, pct }) => options.push({
+        .forEach(({ candidate, pct }) => {
+          const shown = pvAsSan(fen, candidate.pv);
+          options.push({
           lineId: line.id,
           offset,
           opponent: turn !== userTurn,
-          san: pvAsSan(fen, candidate.pv),
+          san: shown.text,
+          tokens: shown.tokens,
           symbol: symbolForScore(candidate.score, turn === 'white', limits),
           gainPct: Math.round(pct),
-        }));
+          });
+        });
     }
     tick();
     const move = parseUci(playedUci);

@@ -60,6 +60,8 @@ export interface CandidateLine {
   variations?: CandidateLine[];
   // The full line includes the shared prefix, which is hidden in the subvariation.
   branchOffset?: number;
+  /** Set only on read-only lines built from the variant analysis; never saved with the study. */
+  suggestion?: { opponent: boolean; gainPct: number; symbol: EvalSymbol };
 }
 
 export type BlindSpotType =
@@ -143,6 +145,8 @@ export interface BetterOption {
   offset: number;
   opponent: boolean;
   san: string;
+  /** The same line as moves, so it can be shown and navigated like the user's own lines. */
+  tokens?: RawMoveToken[];
   symbol: EvalSymbol;
   /** How much better than the move in the line, in percent. */
   gainPct: number;
