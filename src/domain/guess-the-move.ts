@@ -4,11 +4,11 @@ import { parseFen } from 'chessops/fen';
 import { isNormal } from 'chessops/types';
 import { kingCastlesTo, makeUci, parseUci } from 'chessops/util';
 import type { EngineAdapter, EngineScore } from '../engine/types';
+import { loadEngineMoveMs } from '../engine/settings';
 import { tokenToRawString, validateCandidateLine } from './blind-calc';
 import { calculateGuessTheMovePoints, scoreToPlayerPerspective } from './scoring';
 import type { BlindSpotDiagnostic, ParsedGame, PlyChallengeEntry, RawMoveToken } from './types';
 
-const SEARCH_MS = 250;
 const BRILLIANT_GAIN = 1;
 
 export const GUESS_CATEGORIES = {
@@ -78,6 +78,7 @@ export async function scoreGuessGame(
     brilliant: 0, better: 0, master: 0, strong: 0, acceptable: 0, weaker: 0, illegal: 0, forced: 0,
   };
   const report: GuessReport = { moves: [], points: 0, masterPoints: 0, counts };
+  const searchMs = loadEngineMoveMs();
 
   for (const { ply, token } of choices) {
     signal.throwIfAborted();
@@ -101,7 +102,7 @@ export async function scoreGuessGame(
       const user = engineUci(position, validated.uciMoves[0]);
       const search = async (searchMove?: string) => {
         signal.throwIfAborted();
-        const result = await engine.evaluate({ fen, movetimeMs: SEARCH_MS, multipv: 1, searchMoves: searchMove ? [searchMove] : undefined });
+        const result = await engine.evaluate({ fen, movetimeMs: searchMs, multipv: 1, searchMoves: searchMove ? [searchMove] : undefined });
         signal.throwIfAborted();
         return result;
       };

@@ -22,6 +22,7 @@ import { lichessPgnUrl, MAX_LICHESS_PGN_CHARS, parseLichessStudyLink } from '../
 import { loadTutorialsPgn } from '../domain/tutorials';
 import { isPencilComment, makeStudyPgn, positionNotes, type PencilMark } from '../domain/study-pgn';
 import { NativeWsEngineAdapter, WasmEngineAdapter } from '../engine/adapters';
+import { ENGINE_MOVE_MS_MAX, ENGINE_MOVE_MS_MIN, ENGINE_MOVE_MS_STEP, loadEngineMoveMs, saveEngineMoveMs } from '../engine/settings';
 import type { EngineAdapter } from '../engine/types';
 import {
   EVAL_SYMBOLS,
@@ -145,6 +146,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let pgnPopup: PgnPopup | undefined;
   let pgnMoveError = '';
   let engineSettingsOpen = false;
+  let engineMoveMs = loadEngineMoveMs();
   let engine: EngineAdapter | undefined;
   let engineStatus: 'loading' | 'ready' | 'error' | undefined;
   let engineError = '';
@@ -2185,6 +2187,14 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
           attrs: { role: 'status' },
           class: { 'gs-muted': engineStatus !== 'error' },
         }, engineStatus === 'loading' ? msg.engine.loading : engineStatus === 'ready' ? msg.engine.inUse(engine?.label ?? msg.engine.title) : engineError) : null,
+        h('label.gs-engine-time', [
+          h('span', msg.engine.moveTime(engineMoveMs)),
+          h('input', {
+            attrs: { type: 'range', min: String(ENGINE_MOVE_MS_MIN), max: String(ENGINE_MOVE_MS_MAX), step: String(ENGINE_MOVE_MS_STEP), disabled: Boolean(guessRun) },
+            props: { value: String(engineMoveMs) },
+            on: { input: (event: Event) => { engineMoveMs = saveEngineMoveMs(Number((event.target as HTMLInputElement).value)); render(); } },
+          }),
+        ]),
         engine ? h('button.gs-btn.small', { attrs: { type: 'button', disabled: Boolean(guessRun) }, on: { click: unloadEngine } }, msg.engine.unload) : null,
       ])] : []),
     ];
