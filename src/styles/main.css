@@ -615,3 +615,7 @@ h2, h3 {
 .gs-inline-sequence.gs-variation-master { color:#7fd18f; }
 .gs-variation-master .gs-variation-number { color:inherit; }
 .gs-master-tick { margin-inline-start:4px; color:#7fd18f; font-weight:700; }
+
+.gs-symbol-limits { display:grid; gap:4px; margin:0; padding:6px; border:1px solid var(--border); border-radius:4px; font-size:.85em; }
+.gs-symbol-limits label { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.gs-symbol-limits input { width:5.5em; }
