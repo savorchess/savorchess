@@ -356,6 +356,15 @@ export const pt = {
     inferior: (diffPct: number) => `Lance Inferior. Perda de ${diffPct.toFixed(1)}% da avaliação em relação ao mestre (-1 ponto).`,
   },
 
+  analysis: {
+    invalidMove: (token: string, explanation: string) => `Lance impossível em ${token}: ${explanation}`,
+    button: 'Analisar variantes',
+    missingTitle: 'Insira a sua avaliação em todas as variantes antes de analisar:',
+    done: 'Variantes analisadas. Os comentários do SavorChess aparecem nas variantes de cada posição.',
+    nothing: 'Nenhuma variante para analisar.',
+    positionLabel: (moveNumber: number, side: string) => `Lance ${moveNumber} (${side})`,
+  },
+
   guess: {
     categories: {
       brilliant: 'Muito melhor que o mestre e melhor da engine',

@@ -22,6 +22,7 @@ import { lichessPgnUrl, MAX_LICHESS_PGN_CHARS, parseLichessStudyLink } from '../
 import { loadTutorialsPgn } from '../domain/tutorials';
 import { isPencilComment, makeStudyPgn, positionNotes, type PencilMark } from '../domain/study-pgn';
 import { NativeWsEngineAdapter, WasmEngineAdapter } from '../engine/adapters';
+import { currentAnalysis, feedbackNotes, linesSignature, missingEvaluations, plysWithLines, validateLines } from '../domain/variant-analysis';
 import { loadSymbolLimits, resetSymbolLimits, saveSymbolLimits, type SymbolLimits } from '../engine/eval-symbols';
 import { ENGINE_MOVE_MS_MAX, ENGINE_MOVE_MS_MIN, ENGINE_MOVE_MS_STEP, loadEngineMoveMs, saveEngineMoveMs } from '../engine/settings';
 import type { EngineAdapter } from '../engine/types';
@@ -31,6 +32,7 @@ import {
   type CandidateLine,
   type EvalSymbol,
   type ParsedGame,
+  type PlyAnalysis,
   type PliedPosition,
   type RawMoveToken,
   type StudyMethod,
@@ -150,6 +152,9 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let engineMoveMs = loadEngineMoveMs();
   let symbolLimits = loadSymbolLimits();
   let symbolLimitsError = false;
+  // Variations still without the user's evaluation, listed after pressing 'Analisar variantes'.
+  let analysisMissing: { ply: number; line: CandidateLine }[] = [];
+  let analysisDone = false;
   let engine: EngineAdapter | undefined;
   let engineStatus: 'loading' | 'ready' | 'error' | undefined;
   let engineError = '';
@@ -1859,6 +1864,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
               : line.evalSymbol ? h('span.gs-inline-evaluation', line.evalSymbol) : null,
             nested ? ')' : '',
           ]),
+          ...renderLineFeedback(pos.ply, line),
           editable && selected ? h('span.gs-inline-actions', [
             tokens.length ? h('button.gs-btn.small', {
               attrs: { title: msg.moves.undo, 'aria-label': msg.moves.undo },
@@ -2266,7 +2272,57 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     ]);
   }
 
+  function analyzeVariants(): void {
+    const game = currentGame();
+    analysisMissing = missingEvaluations(game, state.session);
+    analysisDone = false;
+    if (!analysisMissing.length) {
+      const result: Record<number, PlyAnalysis> = {};
+      for (const ply of plysWithLines(game, state.session)) {
+        const lines = state.session.entries[ply].lines;
+        result[ply] = { signature: linesSignature(lines), lines: validateLines(game, ply, lines), better: [] };
+      }
+      state.session.variantAnalysis = result;
+      analysisDone = true;
+      persist();
+    }
+    render();
+  }
+
+  function renderVariantAnalysis(): VNode | null {
+    const game = currentGame();
+    if (state.currentPly < game.positions.length - 1 || !plysWithLines(game, state.session).length) return null;
+    const label = (ply: number) => {
+      const pos = game.positions[ply];
+      const moveNumber = pos.moveNumber + (ply > 0 && pos.turnAfter === 'white' ? 1 : 0);
+      return msg.analysis.positionLabel(moveNumber, pos.turnAfter === 'white' ? msg.sides.white : msg.sides.black);
+    };
+    return h('div.gs-guess-status.gs-variant-analysis', [
+      h('button.gs-btn.small.primary', { attrs: { type: 'button' }, on: { click: analyzeVariants } }, msg.analysis.button),
+      analysisMissing.length ? h('div', { attrs: { role: 'alert' } }, [
+        h('p', msg.analysis.missingTitle),
+        h('ul', analysisMissing.map(({ ply, line }) => h('li', { key: line.id }, [
+          `${label(ply)}: ${line.tokens.map(tokenToRawString).join(' ')}`,
+        ]))),
+      ]) : analysisDone ? h('p', { attrs: { role: 'status' } }, msg.analysis.done) : null,
+    ]);
+  }
+
+  function renderLineFeedback(ply: number, line: CandidateLine): VNode[] {
+    const analysis = currentAnalysis(state.session, ply);
+    const feedback = analysis?.lines.find((item) => item.lineId === line.id);
+    if (!analysis || !feedback) return [];
+    return feedbackNotes({ ...analysis, lines: [feedback] }).map((text) => h('span.gs-savorchess-comment', { key: `${line.id}-fb` }, [' ', text]));
+  }
+
   function renderGuessStatus(): VNode | null {
+    const analysis = renderVariantAnalysis();
+    const score = renderGuessScore();
+    if (!analysis) return score;
+    return h('div', [score, analysis]);
+  }
+
+  function renderGuessScore(): VNode | null {
     const game = currentGame();
     if (state.currentPly < game.positions.length - 1) return null;
 
