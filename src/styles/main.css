@@ -136,7 +136,7 @@ button.gs-study-select { min-width:0; height:24px; padding:0 5px; text-align:sta
 .gs-editor-card { display:flex; flex-direction:column; height:var(--gs-editor-height, auto); }
 .gs-editor-head { position:relative; flex:none; }
 .gs-editor-tools { display:flex; align-items:center; gap:5px; }
-.gs-editor-tools .gs-original-pgn-toggle { width:auto; padding-inline:6px; font-size:13px; white-space:nowrap; }
+.gs-editor-tools .gs-original-pgn-toggle, .gs-editor-tools .gs-target-toggle { width:auto; padding-inline:6px; font-size:13px; white-space:nowrap; }
 .gs-editor-head .gs-icon-btn.active { color:var(--accent); }
 .gs-guess-hint, .gs-guess-status { flex:none; margin:4px 0 0; padding:5px 8px; color:var(--muted); font-size:12px; }
 .gs-guess-hint { color:#d38b47; font-size:14px; line-height:1.4; }
