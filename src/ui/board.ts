@@ -18,6 +18,7 @@ const RANKS = ['8', '7', '6', '5', '4', '3', '2', '1'];
  */
 export class BoardController {
   private cg: CgApi | null = null;
+  private host: HTMLElement | null = null;
   private overlayEl: HTMLDivElement | null = null;
   private orientation: Side = 'white';
   private selectedOrigin: string | null = null;
@@ -32,6 +33,7 @@ export class BoardController {
     const cgHost = document.createElement('div');
     cgHost.className = 'gs-cg-host';
     container.appendChild(cgHost);
+    this.host = cgHost;
 
     this.cg = Chessground(cgHost, {
       fen,
@@ -61,6 +63,7 @@ export class BoardController {
     orientation: Side;
     lastMoveUci?: string;
     animationMs?: number;
+    markedSquares?: string[];
   }): void {
     this.orientation = params.orientation;
 
@@ -79,7 +82,26 @@ export class BoardController {
       });
     }
 
+    this.syncMarkedSquares(params.markedSquares ?? []);
     this.syncOverlayVisual();
+  }
+
+  /** Paints the background of the given squares under the pieces (used for the master's move). */
+  private syncMarkedSquares(squares: string[]): void {
+    const boardEl = this.host?.querySelector('cg-board');
+    if (!boardEl) return;
+    boardEl.querySelectorAll(':scope > .gs-marked-square').forEach((el) => el.remove());
+    for (const square of squares) {
+      const file = square.charCodeAt(0) - 97;
+      const rank = Number(square[1]) - 1;
+      if (file < 0 || file > 7 || !(rank >= 0 && rank <= 7)) continue;
+      const mark = document.createElement('div');
+      mark.className = 'gs-marked-square';
+      const column = this.orientation === 'white' ? file : 7 - file;
+      const row = this.orientation === 'white' ? 7 - rank : rank;
+      mark.style.cssText = `left:${column * 12.5}%;top:${row * 12.5}%`;
+      boardEl.insertBefore(mark, boardEl.firstChild);
+    }
   }
 
   private squareFromEvent(e: PointerEvent): string | null {
@@ -173,6 +195,7 @@ export class BoardController {
   destroy(): void {
     this.cg?.destroy();
     this.cg = null;
+    this.host = null;
     this.overlayEl = null;
   }
 }

@@ -259,6 +259,10 @@ export const pt = {
     skipKeyLabel: 'Ctrl mais seta para a direita',
     /** Placeholder: {key}. */
     skipHint: '{key} para pular o próximo lance sem fazer sua sugestão.',
+    evaluateToContinue: 'Avalie o seu lance e cada variante que propôs para continuar.',
+    sameAsMaster: 'Ótimo, o mestre também pensa assim, vamos em frente!',
+    differentFromMaster: 'O mestre pensou diferente, mostre sua análise, será que jogou melhor que o mestre? Tente inserir as principais linhas críticas da sua proposta.',
+    sameAsMasterTick: 'Igual ao lance do mestre',
     evaluationOptional: 'A avaliação da posição é opcional.',
   },
 
