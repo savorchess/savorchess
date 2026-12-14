@@ -56,6 +56,9 @@ fi
 if [[ -z $("${query[@]}" -Atc 'SELECT 1 FROM savor.migrations WHERE version = 5') ]]; then
   "${query[@]}" -f server/db/migrations/005-delete-account.sql
 fi
+if [[ -z $("${query[@]}" -Atc 'SELECT 1 FROM savor.migrations WHERE version = 6') ]]; then
+  "${query[@]}" -f server/db/migrations/006-messages.sql
+fi
 "${query[@]}" <<'SQL'
 DO $$
 BEGIN

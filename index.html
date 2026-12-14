@@ -11,6 +11,10 @@
       <span id="portal-link-status" role="status"></span>
       <span id="portal-account"></span>
       <a id="portal-link-account" class="gs-btn small" href="#" hidden></a>
+      <button id="portal-messages" class="gs-btn small sv-messages-btn" type="button" hidden>
+        <span aria-hidden="true">🔔</span> <span id="portal-messages-label"></span>
+        <span id="portal-messages-count" class="sv-badge" hidden></span>
+      </button>
       <select id="language-select" class="gs-input sv-language"></select>
       <button id="portal-delete-account" class="gs-btn small" type="button" hidden></button>
       <form id="portal-logout" method="post" action="/auth/logout" hidden>
@@ -28,6 +32,12 @@
           <button id="portal-delete-confirm" class="gs-btn small danger" type="submit" disabled></button>
         </div>
       </form>
+    </dialog>
+    <dialog id="portal-messages-dialog" class="sv-messages-dialog">
+      <h2 id="portal-messages-title"></h2>
+      <ul id="portal-messages-list" class="sv-messages-list"></ul>
+      <p id="portal-messages-empty" hidden></p>
+      <div class="sv-delete-actions"><button id="portal-messages-close" class="gs-btn small" type="button"></button></div>
     </dialog>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>

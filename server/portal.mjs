@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { extname } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { createAuthRoutes } from './auth.mjs';
-import { createLibraryRoutes, saveWelcomeGift } from './library.mjs';
+import { createLibraryRoutes, createMessageRoutes, saveWelcomeGift } from './library.mjs';
 
 const files = new Map([
   ['/landing/', '../landing/index.html'],
@@ -49,6 +49,7 @@ export function createPortalServer(origin, { authStore, libraryStore, allowLocal
   if (!origin) throw new Error('Set SAVORCHESS_ORIGIN to the public HTTPS origin of the portal.');
   const auth = createAuthRoutes({ origin, allowLocal, store: authStore, google });
   const library = libraryStore && createLibraryRoutes({ origin, sessionFor: auth.sessionFor, store: libraryStore });
+  const messages = libraryStore && createMessageRoutes({ origin, sessionFor: auth.sessionFor, store: libraryStore });
   return createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -61,6 +62,7 @@ export function createPortalServer(origin, { authStore, libraryStore, allowLocal
       const { pathname } = new URL(req.url, origin);
       if (await auth(req, res, () => serveFile(req, res, '../dist/index.html'))) return;
       if (library && await library(req, res, pathname)) return;
+      if (messages && await messages(req, res, pathname)) return;
       if (libraryStore && req.method === 'POST' && /^\/presente\/(pt|en)$/.test(pathname)) {
         res.setHeader('Cache-Control', 'no-store');
         if (req.headers.origin !== origin || req.headers.host !== new URL(origin).host) {

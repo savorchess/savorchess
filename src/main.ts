@@ -124,6 +124,71 @@ function showDeleteOption(account: Account): void {
   });
 }
 
+type InboxMessage = { id: string; title: string; body: string; created_at: string; read: boolean };
+
+/** Bell with the unread count; opening the list shows the administrator's messages and marks them read. */
+function showMessages(account: Account): void {
+  if (!account.library) return;
+  const open = document.getElementById('portal-messages') as HTMLButtonElement;
+  const label = document.getElementById('portal-messages-label')!;
+  const badge = document.getElementById('portal-messages-count')!;
+  const dialog = document.getElementById('portal-messages-dialog') as HTMLDialogElement;
+  const list = document.getElementById('portal-messages-list')!;
+  const empty = document.getElementById('portal-messages-empty')!;
+  let unread = 0;
+  let items: InboxMessage[] = [];
+  const draw = () => {
+    const text = msg.session.messages;
+    label.textContent = text.open;
+    open.setAttribute('aria-label', text.openWithUnread(unread));
+    badge.hidden = unread === 0;
+    badge.textContent = String(unread);
+    document.getElementById('portal-messages-title')!.textContent = text.title;
+    document.getElementById('portal-messages-close')!.textContent = text.close;
+    empty.hidden = items.length > 0;
+    empty.textContent = text.empty;
+    list.replaceChildren(...items.map((item) => {
+      const entry = document.createElement('li');
+      entry.className = item.read ? '' : 'unread';
+      const heading = document.createElement('strong');
+      heading.textContent = item.title;
+      const date = document.createElement('time');
+      date.dateTime = item.created_at;
+      date.textContent = new Date(item.created_at).toLocaleDateString(msg.locale);
+      const body = document.createElement('p');
+      body.textContent = item.body;
+      entry.append(heading, ' ', date, body);
+      return entry;
+    }));
+  };
+  const refresh = async () => {
+    try {
+      const response = await fetch('/api/messages', { cache: 'no-store' });
+      if (!response.ok) return;
+      const data = await response.json() as { unread: number; items: InboxMessage[] };
+      unread = data.unread;
+      items = data.items;
+      draw();
+    } catch { /* The inbox is optional; try again on the next visit to the tab. */ }
+  };
+  onLanguageChange(draw);
+  open.hidden = false;
+  draw();
+  open.onclick = () => {
+    draw();
+    dialog.showModal();
+    if (unread > 0) {
+      fetch('/api/messages/read', { method: 'POST', cache: 'no-store' })
+        .then((response) => { if (response.ok) { unread = 0; badge.hidden = true; open.setAttribute('aria-label', msg.session.messages.openWithUnread(0)); } })
+        .catch(() => {});
+    }
+  };
+  document.getElementById('portal-messages-close')!.onclick = () => dialog.close();
+  dialog.addEventListener('close', () => { items = items.map((item) => ({ ...item, read: true })); draw(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !dialog.open) void refresh(); });
+  void refresh();
+}
+
 function showLinkStatus(): void {
   const entry = new URL(location.href);
   const status = entry.searchParams.get('link');
@@ -172,6 +237,7 @@ async function boot(): Promise<void> {
     showLinkStatus();
     void showLinkOption(account);
     showDeleteOption(account);
+    showMessages(account);
     document.getElementById('portal-logout')!.hidden = false;
     const checkSession = async () => {
       try {

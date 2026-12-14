@@ -30,6 +30,24 @@ export function postgresLibraryStore(sql) {
         return row;
       });
     },
+    messages(account) {
+      return scoped(account, async (tx) => {
+        const items = await tx`
+          SELECT id, title, body, created_at, read_at IS NOT NULL AS read
+          FROM savor.messages WHERE account_id = ${account}
+          ORDER BY created_at DESC, id LIMIT 50
+        `;
+        const [{ unread }] = await tx`
+          SELECT count(*)::int AS unread FROM savor.messages WHERE account_id = ${account} AND read_at IS NULL
+        `;
+        return { unread, items };
+      });
+    },
+    markMessagesRead(account) {
+      return scoped(account, async (tx) => {
+        await tx`UPDATE savor.messages SET read_at = now() WHERE account_id = ${account} AND read_at IS NULL`;
+      });
+    },
     chapter(account, id) {
       return scoped(account, async (tx) => {
         const [chapter] = await tx`

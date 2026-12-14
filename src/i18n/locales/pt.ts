@@ -7,6 +7,7 @@ export const pt = {
     language: 'Idioma',
     linkGoogle: 'Vincular Google',
     linkLichess: 'Vincular Lichess',
+    messages: { open: 'Mensagens', openWithUnread: (n: number) => n > 0 ? `Mensagens (${n} não lidas)` : 'Mensagens', title: 'Mensagens do SavorChess', empty: 'Nenhuma mensagem por enquanto.', close: 'Fechar' },
     deleteAccount: {
       open: 'Excluir conta',
       title: 'Excluir minha conta',
