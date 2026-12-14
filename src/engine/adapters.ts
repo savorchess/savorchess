@@ -8,16 +8,23 @@ import type {
 } from './types';
 
 async function readEngineName(
-  sendAndWait: (command: string, predicate: (line: string) => boolean) => Promise<string>,
+  sendAndWait: (command: string, predicate: (line: string) => boolean, timeoutMs?: number) => Promise<string>,
+  timeoutMs?: number,
 ): Promise<string | undefined> {
   let name: string | undefined;
   await sendAndWait('uci', (line) => {
     const reportedName = /^id\s+name\s+(.+)$/.exec(line)?.[1].trim();
     if (reportedName) name = reportedName;
     return line === 'uciok';
-  });
+  }, timeoutMs);
   return name;
 }
+
+/**
+ * The first reply of the browser engine includes downloading its 1.8 MB WebAssembly file. From far away
+ * (Brazil to the server in Finland) that takes about 12 s, so the usual 10 s limit was not enough.
+ */
+const WASM_DOWNLOAD_TIMEOUT_MS = 120_000;
 
 /**
  * Native Stockfish adapter using a local WebSocket bridge (ws://127.0.0.1:8766).
@@ -232,7 +239,7 @@ export class WasmEngineAdapter implements EngineAdapter {
         if (line) this.listeners.forEach((fn) => fn(line));
       }
     };
-    const name = await readEngineName(this.sendAndWait.bind(this));
+    const name = await readEngineName(this.sendAndWait.bind(this), WASM_DOWNLOAD_TIMEOUT_MS);
     await this.sendAndWait('isready', (l) => l === 'readyok');
     this.engineName = name;
   }
