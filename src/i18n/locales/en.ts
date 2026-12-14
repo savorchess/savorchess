@@ -11,6 +11,7 @@ export const en: Catalog = {
     language: 'Language',
     linkGoogle: 'Link Google',
     linkLichess: 'Link Lichess',
+    messages: { open: 'Messages', openWithUnread: (n: number) => n > 0 ? `Messages (${n} unread)` : 'Messages', title: 'Messages from SavorChess', empty: 'No messages yet.', close: 'Close' },
     deleteAccount: {
       open: 'Delete account',
       title: 'Delete my account',

@@ -91,3 +91,23 @@ Initial limits are 128 studies, 1,024 chapters, and 64 MiB of PGN per account, w
 The command `node --experimental-strip-types scripts/verify-portal-library.mjs` exercises the client, routes, and network failures with simulated OAuth and storage.
 
 For an integrated PostgreSQL check, start local staging with `SAVORCHESS_LOCAL_DB_DIR` pointing to a dedicated temporary directory created with `mktemp -d /tmp/savorchess-staging.XXXXXX`. With the portal running, execute `node scripts/verify-postgres-isolation.mjs /tmp/savorchess-staging.XXXXXX` in another terminal, substituting the actual directory. The check invokes the API handlers in process, persists test sessions in PostgreSQL, and constrains the library pool to a single connection. It removes its test accounts and studies when it finishes.
+
+## Messages to users (migration 006)
+
+The app stores no e-mail address, so notices reach people through an inbox inside the portal (bell in the top bar, with the unread count). Only the administrator creates messages, as the database owner; the portal can only read an account's own messages and mark them read.
+
+Send one message (title up to 120 characters, body up to 2,000):
+
+```sql
+INSERT INTO savor.messages (account_id, title, body)
+SELECT id, 'Title', 'Body of the message.' FROM savor.accounts WHERE display_name = 'AccountName';
+```
+
+Send the same notice to every account:
+
+```sql
+INSERT INTO savor.messages (account_id, title, body)
+SELECT id, 'Title', 'Body of the message.' FROM savor.accounts;
+```
+
+Run it with `sudo -n -u postgres psql -p 5433 -d savorchess` on the server. Messages are deleted together with the account. Users cannot reply in this version.

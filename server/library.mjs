@@ -137,3 +137,27 @@ export function createLibraryRoutes({ origin, sessionFor, store }) {
     return true;
   };
 }
+
+/** Inbox of administrator messages: GET lists the latest 50 with the unread count; POST marks all read. */
+export function createMessageRoutes({ origin, sessionFor, store }) {
+  const host = new URL(origin).host;
+  return async (req, res, path) => {
+    if (path !== '/api/messages' && path !== '/api/messages/read') return false;
+    res.setHeader('Cache-Control', 'no-store');
+    if (req.headers.host !== host || (req.method === 'POST' && req.headers.origin !== origin)) {
+      json(res, 403);
+      return true;
+    }
+    const account = await sessionFor(req);
+    if (!account) { json(res, 401); return true; }
+    if (path === '/api/messages' && req.method === 'GET') json(res, 200, await store.messages(account.id));
+    else if (path === '/api/messages/read' && req.method === 'POST') {
+      await store.markMessagesRead(account.id);
+      res.writeHead(204).end();
+    } else {
+      res.setHeader('Allow', path === '/api/messages' ? 'GET' : 'POST');
+      json(res, 405);
+    }
+    return true;
+  };
+}

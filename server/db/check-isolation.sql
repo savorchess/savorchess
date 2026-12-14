@@ -1,9 +1,12 @@
--- Transactional check for a development database with migrations 001 to 005.
+-- Transactional check for a development database with migrations 001 to 006.
 BEGIN;
 
 INSERT INTO savor.accounts (id, display_name) VALUES
     ('aaaa0000-0000-4000-8000-000000000001', 'Test account A'),
     ('bbbb0000-0000-4000-8000-000000000002', 'Test account B');
+
+INSERT INTO savor.messages (id, account_id, title, body) VALUES
+    ('aaaa0000-0000-4000-8000-0000000000a1', 'aaaa0000-0000-4000-8000-000000000001', 'For A', 'Hello A');
 
 SET LOCAL ROLE savor_library;
 SET LOCAL savor.account_id = 'aaaa0000-0000-4000-8000-000000000001';
@@ -35,7 +38,40 @@ BEGIN
 END
 $$;
 
+-- Account A reads and marks its own message, but cannot create, edit or delete messages.
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM savor.messages) <> 1 THEN RAISE EXCEPTION 'Account A should see its message'; END IF;
+    UPDATE savor.messages SET read_at = now();
+    IF NOT FOUND THEN RAISE EXCEPTION 'Account A could not mark its message read'; END IF;
+    BEGIN
+        UPDATE savor.messages SET title = 'Rewritten';
+        RAISE EXCEPTION 'Account A rewrote a message';
+    EXCEPTION WHEN insufficient_privilege THEN NULL;
+    END;
+    BEGIN
+        INSERT INTO savor.messages (account_id, title, body)
+        VALUES ('aaaa0000-0000-4000-8000-000000000001', 'Self-sent', 'x');
+        RAISE EXCEPTION 'Account A created a message';
+    EXCEPTION WHEN insufficient_privilege THEN NULL;
+    END;
+    BEGIN
+        DELETE FROM savor.messages;
+        RAISE EXCEPTION 'Account A deleted a message';
+    EXCEPTION WHEN insufficient_privilege THEN NULL;
+    END;
+END
+$$;
+
 SET LOCAL savor.account_id = 'bbbb0000-0000-4000-8000-000000000002';
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT FROM savor.messages) THEN RAISE EXCEPTION 'Another account read account A''s messages'; END IF;
+    UPDATE savor.messages SET read_at = NULL;
+    IF FOUND THEN RAISE EXCEPTION 'Another account changed a message'; END IF;
+END
+$$;
 
 DO $$
 BEGIN

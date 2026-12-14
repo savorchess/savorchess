@@ -634,3 +634,14 @@ h2, h3 {
 .gs-help-btn { min-width:2em; font-weight:700; }
 
 .gs-engine-settings .gs-board-moves { display:flex; align-items:center; gap:6px; font-size:.85em; }
+
+.sv-messages-btn { position:relative; }
+.sv-badge { display:inline-block; min-width:1.4em; padding:0 5px; border-radius:999px; background:#ff5c5c; color:#fff; font-size:.8em; font-weight:700; text-align:center; }
+.sv-badge[hidden], #portal-messages[hidden] { display:none; }
+.sv-messages-dialog { max-width:min(520px, 92vw); width:100%; padding:16px; border:1px solid var(--border); border-radius:6px; background:var(--surface); color:var(--text); }
+.sv-messages-dialog::backdrop { background:rgba(0,0,0,.55); }
+.sv-messages-list { list-style:none; margin:8px 0; padding:0; max-height:60vh; overflow:auto; display:grid; gap:8px; }
+.sv-messages-list li { padding:8px 10px; border-radius:4px; background:var(--surface-2); border-inline-start:4px solid transparent; }
+.sv-messages-list li.unread { border-inline-start-color:var(--accent); }
+.sv-messages-list p { margin:4px 0 0; white-space:pre-wrap; }
+.sv-messages-list time { color:var(--muted); font-size:.85em; }
