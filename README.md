@@ -25,6 +25,14 @@ Open `http://127.0.0.1:4173/landing/`. The script creates a dedicated test datab
 
 The portal listens only on `127.0.0.1`. To open it from another computer (for example, when it runs in a virtual machine), forward the same port over SSH: `ssh -L 4173:127.0.0.1:4173 user@host`. Keep local port 4173: the Lichess OAuth client id includes the port, so another local port can break the login return.
 
+To test without Lichess or Google, create a throwaway local account (the script only touches the disposable local database):
+
+```bash
+scripts/conta-de-teste.sh criar [Name]   # prints a line to paste in the browser console
+scripts/conta-de-teste.sh listar
+scripts/conta-de-teste.sh apagar [Name]
+```
+
 If Firefox shows "Secure Connection Failed", the portal is not at fault: it speaks plain `http://` locally. Type `http://127.0.0.1:4173/landing/` in full, or use a private window, because the browser may be completing the address as `https://`.
 
 ## Build and deployment
