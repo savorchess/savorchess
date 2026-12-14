@@ -317,6 +317,7 @@ export const en: Catalog = {
     limitClear: 'Clear edge (+/-) below; above, decisive (+-)',
     limitsInvalid: 'Values must increase: equal < slight < clear, up to 20 pawns.',
     limitsRestore: 'Restore defaults',
+    showBoardMoves: 'Show my calculated moves on the board',
     moveTime: (ms: number) => `Time per move: ${(ms / 1000).toLocaleString('en')} s`,
     loadFailed: 'The engine could not be loaded.',
     nativeName: 'Native engine',

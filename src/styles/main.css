@@ -609,9 +609,9 @@ h2, h3 {
 .gs-engine-time input { width:100%; }
 
 .gs-marked-square { position:absolute; width:12.5%; height:12.5%; background:rgba(255,92,92,.7); pointer-events:none; }
-.gs-guess-feedback { align-self:stretch; margin:8px 0 0; padding:6px 8px; border-radius:4px; font-size:.9em; }
-.gs-guess-feedback.master { background:rgba(60,160,80,.18); color:#7fd18f; }
-.gs-guess-feedback.different { background:rgba(255,170,0,.15); color:#ffc266; }
+.gs-guess-feedback { align-self:stretch; margin:8px 0 0; padding:9px 12px; border-radius:4px; border-inline-start:4px solid var(--muted); background:var(--surface-2); color:var(--text); font-size:1.05em; line-height:1.4; }
+.gs-guess-feedback.master { border-inline-start-color:var(--accent); }
+.gs-guess-feedback.different { border-inline-start-color:#ff5c5c; }
 .gs-inline-sequence.gs-variation-master { color:#7fd18f; }
 .gs-variation-master .gs-variation-number { color:inherit; }
 .gs-master-tick { margin-inline-start:4px; color:#7fd18f; font-weight:700; }
@@ -627,3 +627,5 @@ h2, h3 {
 .gs-variation-suggestion .gs-variation-number { color:inherit; }
 .gs-suggestion-note { font-size:.85em; font-weight:700; color:#5cc8ff; }
 .gs-guess-report-box > summary { cursor:pointer; font-weight:700; padding-block:4px; }
+
+.gs-engine-settings .gs-board-moves { display:flex; align-items:center; gap:6px; font-size:.85em; }

@@ -24,6 +24,7 @@ import { isPencilComment, makeStudyPgn, positionNotes, type PencilMark } from '.
 import { NativeWsEngineAdapter, WasmEngineAdapter } from '../engine/adapters';
 import { analyzeVariantLines, currentAnalysis, feedbackNotes, missingEvaluations, plysWithLines } from '../domain/variant-analysis';
 import { loadSymbolLimits, resetSymbolLimits, saveSymbolLimits, type SymbolLimits } from '../engine/eval-symbols';
+import { loadShowBoardMoves, saveShowBoardMoves } from '../engine/settings';
 import { ENGINE_MOVE_MS_MAX, ENGINE_MOVE_MS_MIN, ENGINE_MOVE_MS_STEP, loadEngineMoveMs, saveEngineMoveMs } from '../engine/settings';
 import type { EngineAdapter } from '../engine/types';
 import {
@@ -152,6 +153,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let engineMoveMs = loadEngineMoveMs();
   let symbolLimits = loadSymbolLimits();
   let symbolLimitsError = false;
+  let showBoardMoves = loadShowBoardMoves();
   // Variations still without the user's evaluation, listed after pressing 'Analisar variantes'.
   let analysisMissing: { ply: number; line: CandidateLine }[] = [];
   let analysisDone = false;
@@ -1651,7 +1653,9 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     if (memoryCorrection) pos = memoryCorrection;
     const line = selectedLinePath(linesAt(state.currentPly)).at(-1);
     let alternativeMove = false;
-    if (line && state.lineCursor > 0) {
+    // Blind mode: the board stays at the game position unless the user chose to see their moves,
+    // or is following a read-only SavorChess suggestion.
+    if (line && state.lineCursor > 0 && (showBoardMoves || line.suggestion)) {
       const preview = validateCandidateLine(pos.fen, { ...line, tokens: line.tokens.slice(0, state.lineCursor) });
       pos = { fen: preview.finalFen, uci: preview.uciMoves.at(-1) ?? pos.uci };
       alternativeMove = preview.uciMoves.some((uci, index) => uci !== g.positions[state.currentPly + index + 1]?.uci);
@@ -2256,6 +2260,14 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
             props: { value: String(engineMoveMs) },
             on: { input: (event: Event) => { engineMoveMs = saveEngineMoveMs(Number((event.target as HTMLInputElement).value)); render(); } },
           }),
+        ]),
+        h('label.gs-board-moves', [
+          h('input', {
+            attrs: { type: 'checkbox' },
+            props: { checked: showBoardMoves },
+            on: { change: (event: Event) => { showBoardMoves = saveShowBoardMoves((event.target as HTMLInputElement).checked); render(); } },
+          }),
+          h('span', msg.engine.showBoardMoves),
         ]),
         renderSymbolLimits(),
         engine ? h('button.gs-btn.small', { attrs: { type: 'button', disabled: Boolean(guessRun) }, on: { click: unloadEngine } }, msg.engine.unload) : null,

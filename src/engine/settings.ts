@@ -28,3 +28,23 @@ export function saveEngineMoveMs(value: number): number {
   }
   return clamped;
 }
+
+const BOARD_MOVES_KEY = 'savorchess.showBoardMoves';
+
+/** Whether the board shows the user's own calculated moves; off by default (blind visualization training). */
+export function loadShowBoardMoves(): boolean {
+  try {
+    return localStorage.getItem(BOARD_MOVES_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function saveShowBoardMoves(value: boolean): boolean {
+  try {
+    localStorage.setItem(BOARD_MOVES_KEY, value ? '1' : '0');
+  } catch {
+    // The choice still applies until the page closes.
+  }
+  return value;
+}
