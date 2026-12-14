@@ -267,6 +267,10 @@ export const pt = {
   },
 
   sorcerer: {
+    help: 'Ajuda sobre o Lance do Mago',
+    helpIntro: 'O Lance do Mago é uma leitura da partida pelo método sugerido por Bronstein. Você passa por quatro etapas:',
+    helpSteps: ['1ª passada: veja a partida lance a lance, sem demorar, e marque com ESPAÇO os lances que lhe chamarem a atenção.', 'Memória: reconstitua a partida de memória, jogando os lances das brancas e das pretas.', 'Anotação: escreva o que você percebeu, onde a partida mudou de rumo e por que os jogadores decidiram assim.', '2ª passada: revise a partida com as suas marcas, anotações e ideias de melhoria.'],
+    helpClose: 'Clique no ? de novo ou aperte Esc para fechar este texto.',
     stages: 'Etapas do Lance do Mago',
     firstPass: '1ª passada',
     memory: 'Memória',
@@ -383,6 +387,8 @@ export const pt = {
       illegal: 'Lance ilegal',
     },
     reportSummary: (points: number, reference: number, performance: string) => `Apuração: ${points} de ${reference} pts (${performance})`,
+    collapse: '▲ Recolher apuração',
+    expand: '▼ Ver apuração',
     cancelling: 'Cancelando…',
     progress: (completed: number, total: number) => `Apurando ${completed}/${total} lances…`,
     cancel: 'Cancelar',
