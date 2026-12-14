@@ -135,8 +135,9 @@ button.gs-study-select { min-width:0; height:24px; padding:0 5px; text-align:sta
 .gs-board-column .gs-left-pane .gs-card { border-color:transparent; background:transparent; }
 .gs-editor-card { display:flex; flex-direction:column; height:var(--gs-editor-height, auto); }
 .gs-editor-head { position:relative; flex:none; }
-.gs-editor-tools { display:flex; align-items:center; gap:5px; }
-.gs-editor-tools .gs-original-pgn-toggle, .gs-editor-tools .gs-target-toggle { width:auto; padding-inline:6px; font-size:13px; white-space:nowrap; }
+.gs-editor-tools { display:flex; align-items:center; gap:0; }
+.gs-editor-tools > button + button { border-inline-start:1px solid var(--border); border-radius:0; margin-inline-start:8px; padding-inline-start:8px; }
+.gs-editor-tools .gs-original-pgn-toggle, .gs-editor-tools .gs-target-toggle, .gs-editor-tools .gs-sorcerer-toggle { width:auto; padding-inline:6px; font-size:15px; white-space:nowrap; }
 .gs-editor-head .gs-icon-btn.active { color:var(--accent); }
 .gs-guess-hint, .gs-guess-status { flex:none; margin:4px 0 0; padding:5px 8px; color:var(--muted); font-size:12px; }
 .gs-guess-hint { color:#d38b47; font-size:14px; line-height:1.4; }
@@ -626,6 +627,10 @@ h2, h3 {
 .gs-inline-sequence.gs-variation-suggestion { color:#5cc8ff; font-weight:700; }
 .gs-variation-suggestion .gs-variation-number { color:inherit; }
 .gs-suggestion-note { font-size:.85em; font-weight:700; color:#5cc8ff; }
-.gs-guess-report-box > summary { cursor:pointer; font-weight:700; padding-block:4px; }
+.gs-guess-report-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-block:4px; }
+.gs-guess-report-body { max-height:40vh; overflow:auto; }
+.gs-sorcerer-help { margin:6px 0; padding:9px 12px; border-radius:4px; border-inline-start:4px solid var(--muted); background:var(--surface-2); font-size:.95em; line-height:1.45; }
+.gs-sorcerer-help ol { margin:6px 0; padding-inline-start:20px; }
+.gs-help-btn { min-width:2em; font-weight:700; }
 
 .gs-engine-settings .gs-board-moves { display:flex; align-items:center; gap:6px; font-size:.85em; }

@@ -159,6 +159,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   let analysisDone = false;
   let analysisError = '';
   let guessReportOpen = true;
+  let sorcererHelpOpen = false;
   let analysisRun: { controller: AbortController; completed: number; total: number } | undefined;
   let engine: EngineAdapter | undefined;
   let engineStatus: 'loading' | 'ready' | 'error' | undefined;
@@ -1215,6 +1216,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
   function selectEditorView(view: EditorView): void {
     if (editorView() === view) return;
     stopSorcerer();
+    sorcererHelpOpen = false;
     memoryCorrection = undefined;
     editingSorcererCopy = false;
     if (view === 'original_pgn') {
@@ -1300,6 +1302,12 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
         e.preventDefault();
         closePgnPopup();
       }
+      return;
+    }
+    if (sorcererHelpOpen && e.key === 'Escape') {
+      e.preventDefault();
+      sorcererHelpOpen = false;
+      render();
       return;
     }
     if (engineSettingsOpen && e.key === 'Escape') {
@@ -2070,11 +2078,20 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     const playing = Boolean(firstPass.deadline);
     const finished = state.currentPly === last;
     return h('div.gs-sorcerer-controls', [
-      h('div.gs-row', { attrs: { role: 'group', 'aria-label': msg.sorcerer.stages } }, stages.map((stage) => h('button.gs-btn.small', {
+      h('div.gs-row', { attrs: { role: 'group', 'aria-label': msg.sorcerer.stages } }, [...stages.map((stage) => h('button.gs-btn.small', {
         class: { active: phase === stage.phase },
         attrs: { type: 'button', 'aria-pressed': String(phase === stage.phase) },
         on: { click: () => selectSorcererPhase(stage.phase) },
-      }, stage.label))),
+      }, stage.label)), h('button.gs-btn.small.gs-help-btn', {
+        class: { active: sorcererHelpOpen },
+        attrs: { type: 'button', title: msg.sorcerer.help, 'aria-label': msg.sorcerer.help, 'aria-expanded': String(sorcererHelpOpen) },
+        on: { click: () => { sorcererHelpOpen = !sorcererHelpOpen; render(); } },
+      }, '?')]),
+      sorcererHelpOpen ? h('div.gs-sorcerer-help', { attrs: { role: 'region', 'aria-label': msg.sorcerer.help } }, [
+        h('p', msg.sorcerer.helpIntro),
+        h('ol', msg.sorcerer.helpSteps.map((step) => h('li', step))),
+        h('p.gs-muted', msg.sorcerer.helpClose),
+      ]) : null,
       phase === 'second_pass' && pgnEditor ? renderMarkedMoves(pgnEditor) : null,
       phase === 'first_pass' && last > 0 ? h('div.gs-row.gs-sorcerer-playback', [
         h('button.gs-btn.small', {
@@ -2410,11 +2427,15 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
       h('th', { attrs: { scope: 'row', colspan: 2 } }, label),
       h('td', String(value)),
     ]);
-    return h('div.gs-guess-status.gs-guess-report', [h('details.gs-guess-report-box', {
-      props: { open: guessReportOpen },
-      on: { toggle: (event: Event) => { guessReportOpen = (event.target as HTMLDetailsElement).open; } },
-    }, [
-      h('summary', msg.guess.reportSummary(report.points, report.masterPoints, relative ?? msg.guess.nothingToScore)),
+    return h('div.gs-guess-status.gs-guess-report', [h('div.gs-guess-report-box', [
+      h('div.gs-guess-report-head', [
+        h('strong', msg.guess.reportSummary(report.points, report.masterPoints, relative ?? msg.guess.nothingToScore)),
+        h('button.gs-btn.small', {
+          attrs: { type: 'button', 'aria-expanded': String(guessReportOpen) },
+          on: { click: () => { guessReportOpen = !guessReportOpen; render(); } },
+        }, guessReportOpen ? msg.guess.collapse : msg.guess.expand),
+      ]),
+      ...(guessReportOpen ? [h('div.gs-guess-report-body', [
       h('table.gs-guess-score-table', { attrs: { 'aria-label': msg.guess.table } }, [
         h('thead', [h('tr', [
           h('th', { attrs: { scope: 'col' } }, msg.guess.category),
@@ -2454,7 +2475,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
           ]);
         })),
       ]),
-    ])]);
+    ])] : [])])]);
   }
 
   function renderRightColumn(): VNode {
@@ -2473,9 +2494,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
                 'aria-label': msg.views.sorcerer, 'aria-pressed': String(sorcerer),
               },
               on: { click: () => selectEditorView('sorcerer') },
-            }, [h('svg.gs-toolbar-icon', { attrs: { viewBox: '0 0 24 24', 'aria-hidden': 'true' } }, [
-              h('path', { attrs: { 'stroke-linejoin': 'round', d: 'M7 16l3.5-7.5L16 3l-1.2 6.3 2.7 6.7M7 16c3.3 1.2 7.2 1.2 10.5 0M7 16c-3 .5-5 1.4-5 2.5C2 20.4 6.5 22 12 22s10-1.6 10-3.5c0-1.1-1.8-2-4.5-2.5M4.5 5.5v4M2.5 7.5h4' } }),
-            ])]),
+            }, msg.views.sorcerer),
             h('button.gs-icon-btn.gs-target-toggle', {
               class: { active: guessTheMove },
               attrs: {

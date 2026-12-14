@@ -269,6 +269,10 @@ export const en: Catalog = {
   },
 
   sorcerer: {
+    help: "Help about Sorcerer's Moves",
+    helpIntro: "Sorcerer's Moves is a reading of the game using the method suggested by Bronstein. You go through four stages:",
+    helpSteps: ['1st pass: watch the game move by move without lingering, and press SPACE to mark the moves that catch your attention.', 'Memory: rebuild the game from memory, playing the moves of both White and Black.', 'Notes: write what you noticed, where the game turned and why the players decided as they did.', '2nd pass: review the game with your marks, notes and improvement ideas.'],
+    helpClose: 'Click ? again or press Esc to close this text.',
     stages: 'Sorcerer\'s Moves stages',
     firstPass: '1st pass',
     memory: 'Memory',
@@ -382,6 +386,8 @@ export const en: Catalog = {
       illegal: 'Illegal move',
     },
     reportSummary: (points: number, reference: number, performance: string) => `Scoring: ${points} of ${reference} pts (${performance})`,
+    collapse: '▲ Collapse scoring',
+    expand: '▼ Show scoring',
     cancelling: 'Cancelling…',
     progress: (completed: number, total: number) => `Scoring ${completed}/${total} ${plural(total, 'move', 'moves')}…`,
     cancel: 'Cancel',
