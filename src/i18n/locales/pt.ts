@@ -323,6 +323,7 @@ export const pt = {
     limitsInvalid: 'Os valores precisam ser crescentes: igual < pequena < clara, até 20 peões.',
     limitsRestore: 'Restaurar padrão',
     showBoardMoves: 'Mostrar no tabuleiro os lances que eu lançar',
+    loadingWasm: 'Baixando o Stockfish (1,8 MB). Na primeira vez pode levar até 30 segundos.',
     moveTime: (ms: number) => `Tempo por lance: ${(ms / 1000).toLocaleString('pt-BR')} s`,
     loadFailed: 'Não foi possível carregar a engine.',
     nativeName: 'Engine nativa',

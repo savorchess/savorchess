@@ -322,6 +322,7 @@ export const en: Catalog = {
     limitsInvalid: 'Values must increase: equal < slight < clear, up to 20 pawns.',
     limitsRestore: 'Restore defaults',
     showBoardMoves: 'Show my calculated moves on the board',
+    loadingWasm: 'Downloading Stockfish (1.8 MB). The first time can take up to 30 seconds.',
     moveTime: (ms: number) => `Time per move: ${(ms / 1000).toLocaleString('en')} s`,
     loadFailed: 'The engine could not be loaded.',
     nativeName: 'Native engine',

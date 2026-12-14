@@ -29,7 +29,9 @@ async function serveFile(req, res, file, publicAsset = false) {
       const etag = `W/"${size.toString(16)}-${mtimeMs.toString(16)}"`;
       res.setHeader('ETag', etag);
       // The onboarding script changes with the app; make browsers check it every time (cheap, it has an ETag).
-      res.setHeader('Cache-Control', file === './vincular.js' ? 'no-cache' : 'public, max-age=3600');
+      // The engine files carry their version in the name and weigh 1.8 MB over a long distance: keep them a week.
+      const longLived = /\/stockfish-[\w.-]+\.(js|wasm)$/.test(file);
+      res.setHeader('Cache-Control', file === './vincular.js' ? 'no-cache' : `public, max-age=${longLived ? 604800 : 3600}`);
       if (req.headers['if-none-match']?.split(',').some((tag) => ['*', etag, etag.slice(2)].includes(tag.trim()))) {
         res.writeHead(304).end();
         return;

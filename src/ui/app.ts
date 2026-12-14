@@ -2269,7 +2269,7 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
         engineStatus ? h('small', {
           attrs: { role: 'status' },
           class: { 'gs-muted': engineStatus !== 'error' },
-        }, engineStatus === 'loading' ? msg.engine.loading : engineStatus === 'ready' ? msg.engine.inUse(engine?.label ?? msg.engine.title) : engineError) : null,
+        }, engineStatus === 'loading' ? (engine?.mode === 'wasm' ? msg.engine.loadingWasm : msg.engine.loading) : engineStatus === 'ready' ? msg.engine.inUse(engine?.label ?? msg.engine.title) : engineError) : null,
         h('label.gs-engine-time', [
           h('span', msg.engine.moveTime(engineMoveMs)),
           h('input', {
