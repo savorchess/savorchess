@@ -12,7 +12,7 @@ import { isNormal, type Move, type Role } from 'chessops/types';
 import { Chess } from 'chessops/chess';
 import { makeFen, parseFen } from 'chessops/fen';
 import { makeUci, parseUci } from 'chessops/util';
-import { describeBlindSpot, tokenToRawString, validateCandidateLine } from '../domain/blind-calc';
+import { deleteFromCursor, describeBlindSpot, tokenToRawString, validateCandidateLine } from '../domain/blind-calc';
 import { gameTitle, loadSampleGames, MAX_STUDY_CHAPTERS, parsePgnFile, parseSinglePgn } from '../domain/pgn';
 import { PgnEditor, type MoveDirection, type PgnPath } from '../domain/pgn-editor';
 import { scoreGuessGame, GUESS_CATEGORIES, guessChoices, judgeGuess, linesNeedingEvaluation } from '../domain/guess-the-move';
@@ -606,6 +606,38 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
     }
     syncPgnCursor(pgnEditor);
     savePgnEdit(pgnEditor);
+  }
+
+  /** Backspace removes what the user entered; the moves of the game itself are never touched. */
+  function deleteUserEntry(): boolean {
+    if (inSorcererPhase('memory_replay')) {
+      const attempts = state.session.sorcerer.memoryReplay;
+      if (!attempts?.length) return false;
+      attempts.pop();
+      memoryCorrection = undefined;
+      state.currentPly = attempts.length;
+      board.clearMoveInput();
+      persist();
+      render();
+      return true;
+    }
+    if (pgnEditor) {
+      // The main line is the game; what the user enters lives in the variations.
+      if (pgnEditor.path.every((index) => index === 0)) return false;
+      removePgnMove(pgnEditor.path);
+      return true;
+    }
+    const lines = linesAt(state.currentPly);
+    const next = deleteFromCursor(lines, selectedLinePath(lines), state.lineCursor);
+    if (!next) return false;
+    if (next.line) selectLine(next.line, next.cursor);
+    else {
+      state.selectedLineId = null;
+      board.clearMoveInput();
+    }
+    persist();
+    render();
+    return true;
   }
 
   function openPgnOptions(path: PgnPath, event: MouseEvent | KeyboardEvent): void {
@@ -1335,6 +1367,11 @@ export function startApp(rootEl: HTMLElement, requestedStudyId?: string): void {
           goToPly(state.currentPly + 1, { arrowStep: true, skip: true });
         }
       }
+      return;
+    }
+    // Handled before the SELECT check: the focus stays on the evaluation box after choosing a symbol.
+    if (e.key === 'Backspace' && !e.repeat && deleteUserEntry()) {
+      e.preventDefault();
       return;
     }
     if (tag === 'SELECT') return;

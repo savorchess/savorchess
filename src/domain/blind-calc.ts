@@ -285,3 +285,31 @@ export function validateCandidateLine(
     finalFen: makeFen(pos.toSetup()),
   };
 }
+
+/**
+ * Backspace in the calculated lines: removes the move just before `cursor`, what follows it in the
+ * same line and the variations that depend on it. `path` goes from the root line to the selected one;
+ * alternatives to the removed move are kept. Returns where the cursor goes, or nothing to delete.
+ */
+export function deleteFromCursor(
+  lines: CandidateLine[],
+  path: readonly CandidateLine[],
+  cursor: number,
+): { line?: CandidateLine; cursor: number } | undefined {
+  const cut = cursor - 1;
+  if (cut < 0 || !path.length || path.some((line) => line.suggestion)) return;
+  // In the shared prefix, the move belongs to the ancestor that owns that prefix.
+  let depth = path.length - 1;
+  while (depth > 0 && (path[depth].branchOffset ?? 0) > cut) depth--;
+  const owner = path[depth];
+  if (cut >= owner.tokens.length) return;
+  owner.tokens.length = cut;
+  if (owner.variations) owner.variations = owner.variations.filter((line) => (line.branchOffset ?? 0) <= cut);
+  if (cut > (owner.branchOffset ?? 0)) return { line: owner, cursor: cut };
+
+  // No move of its own is left: any alternative takes the line's place.
+  const parent = path[depth - 1];
+  const siblings = parent ? parent.variations! : lines;
+  siblings.splice(siblings.indexOf(owner), 1, ...(owner.variations ?? []));
+  return { line: parent, cursor: cut };
+}
